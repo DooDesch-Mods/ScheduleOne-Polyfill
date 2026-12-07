@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here.
 
+## [0.14.0] - 2026-12-07
+
+### Added
+- Mods made for 0.4.7 load a save on the 0.4.8 beta: item and effect names, exit to menu, loading, joining a friend
+  and lobby data carry over.
+
+### Fixed
+- On the 0.4.8 beta, the game no longer crashes while a save loads with S1API installed.
+
 ## [0.13.40] - 2026-11-19
 
 ### Fixed
