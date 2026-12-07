@@ -107,6 +107,7 @@ namespace Polyfill.ModFixes
             new VisualAssetsSweepSurvivesSceneChange(),
             new GenericDialoguePerNpc(),
             new ConsumeDoneEvent(),
+            new LocalizedTextOverrides(),
             new WeatherLostEnclosures(),
             new PostOfficeLostSave(),
             new SpeedControlUpdatesById(),

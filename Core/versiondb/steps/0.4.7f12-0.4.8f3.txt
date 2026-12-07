@@ -1,0 +1,880 @@
+# polyfill-versiondb 1
+# from=0.4.7f12
+# to=0.4.8f3
+# counts=R:58 -:726 ?:91
+# op|kind|type|from|to|arity|origin|rule|confidence|note
+R|F|ScheduleOne.Delivery.LoadingDock|OutlineEffect|_outlineEffect|0|derived|name-underscore|high|
+R|F|ScheduleOne.Dialogue.DialogueController_SkateboardSeller|chosenWeapon|_chosenWeapon|0|derived|name-underscore|high|
+R|M|ScheduleOne.Employees.Employee|RpcReader___Observers_SubmitNoWorkReason_15643032|RpcReader___Observers_SubmitNoWorkReason_3103808279|2|derived|rpc-hash|high|
+R|F|ScheduleOne.Employees.EmployeeManager|MALE_EMPLOYEE_CHANCE|MaleEmployeeChance|0|derived|name-screaming-snake|high|
+R|F|ScheduleOne.Interaction.InteractionManager|destroyTime|_destroyTime|0|derived|name-underscore|high|
+R|F|ScheduleOne.Interaction.InteractionManager|itemBeingDestroyed|_itemBeingDestroyed|0|derived|name-underscore|high|
+R|F|ScheduleOne.Interaction.InteractionManager|timeSinceLastInteractStart|_timeSinceLastInteractStart|0|derived|name-underscore|high|
+R|F|ScheduleOne.Map.NPCEnterableBuilding|BuildingName|_legacyName|0|derived|formerly-serialized-as|high|
+R|F|ScheduleOne.Map.NPCEnterableBuilding|Occupants|_occupants|0|derived|name-underscore|high|
+R|F|ScheduleOne.Map.POI|onUICreated|OnUICreated|0|derived|name-case|high|
+R|F|ScheduleOne.Messaging.Message|endOfGroup|EndOfGroup|0|derived|name-case|high|
+R|F|ScheduleOne.Messaging.Message|sender|Sender|0|derived|name-case|high|
+R|M|ScheduleOne.Messaging.MessagingManager|RpcReader___Observers_SendMessage_Client_2134336246|RpcReader___Observers_SendMessage_Client_1992018813|2|derived|rpc-hash|high|
+R|M|ScheduleOne.Messaging.MessagingManager|RpcReader___Server_SendMessage_Server_2134336246|RpcReader___Server_SendMessage_Server_1992018813|3|derived|rpc-hash|high|
+R|F|ScheduleOne.Messaging.Response|disableDefaultResponseBehaviour|DisableDefaultResponseBehaviour|0|derived|name-case|high|
+R|F|ScheduleOne.Messaging.Response|label|Label|0|derived|name-case|high|
+R|F|ScheduleOne.Messaging.SendableMessage|conversation|_conversation|0|derived|name-underscore|high|
+R|F|ScheduleOne.Messaging.SendableMessage|disableDefaultSendBehaviour|DisableDefaultSendBehaviour|0|derived|name-case|high|
+R|F|ScheduleOne.Messaging.SendableMessage|sentIDs|_sentIDs|0|derived|name-underscore|high|
+R|P|ScheduleOne.Money.MoneyManager|SyncAccessor_lifetimeEarnings|SyncAccessor__lifetimeEarnings|0|derived|name-screaming-snake|high|
+R|P|ScheduleOne.Money.MoneyManager|SyncAccessor_onlineBalance|SyncAccessor__onlineBalance|0|derived|name-screaming-snake|high|
+R|F|ScheduleOne.Money.MoneyManager|lifetimeEarnings|_lifetimeEarnings|0|derived|name-underscore|high|
+R|F|ScheduleOne.Money.MoneyManager|syncVar___lifetimeEarnings|syncVar____lifetimeEarnings|0|derived|name-weaver|high|
+R|F|ScheduleOne.Money.MoneyManager|syncVar___onlineBalance|syncVar____onlineBalance|0|derived|name-weaver|high|
+R|P|ScheduleOne.NPCs.Behaviour.VehiclePatrolBehaviour|Agent|_agent|0|derived|name-underscore|high|
+R|P|ScheduleOne.NPCs.Behaviour.VehiclePatrolBehaviour|isDriving|_isDriving|0|derived|name-underscore|high|
+R|F|ScheduleOne.NPCs.Billy|REQUESTED_PRODUCT_AMOUNT|RequestedProductAmount|0|derived|name-screaming-snake|high|
+R|F|ScheduleOne.NPCs.Billy|REQUESTED_PRODUCT_ID|RequestedProductID|0|derived|name-screaming-snake|high|
+R|P|ScheduleOne.NPCs.CharacterClasses.Jeremy.DealershipListing|price|Price|0|derived|name-case|high|
+R|P|ScheduleOne.NPCs.CharacterClasses.Jeremy.DealershipListing|vehicleName|VehicleName|0|derived|name-case|high|
+R|M|ScheduleOne.PlayerScripts.PlayerCrimeData|RpcLogic___SetPursuitLevel_Server_2979171596|RpcLogic___SetPursuitLevel_Server_3601671103|1|derived|rpc-hash|high|
+R|M|ScheduleOne.PlayerScripts.PlayerCrimeData|RpcReader___Server_SetPursuitLevel_Server_2979171596|RpcReader___Server_SetPursuitLevel_Server_3601671103|3|derived|rpc-hash|high|
+R|M|ScheduleOne.PlayerScripts.PlayerCrimeData|RpcWriter___Server_SetPursuitLevel_Server_2979171596|RpcWriter___Server_SetPursuitLevel_Server_3601671103|1|derived|rpc-hash|high|
+R|F|ScheduleOne.Product.ProductManager|ProductPrices|_productPrices|0|derived|name-underscore|high|
+R|F|ScheduleOne.Product.ProductManager|createdProducts|_createdProducts|0|derived|name-underscore|high|
+R|F|ScheduleOne.Product.ProductManager|highestValueProduct|_highestValueProduct|0|derived|name-underscore|high|
+R|F|ScheduleOne.Product.ProductManager|mixRecipes|_mixRecipes|0|derived|name-underscore|high|
+R|F|ScheduleOne.Product.ProductManager|productDataSentTo|_productDataSentTo|0|derived|name-underscore|high|
+R|F|ScheduleOne.Quests.Contract|completedContractsIncremented|_completedContractsIncremented|0|derived|name-underscore|high|
+R|M|ScheduleOne.Quests.QuestManager|RpcReader___Observers_CreateContract_Networked_2526053753|RpcReader___Observers_CreateContract_Networked_1113640585|2|derived|rpc-hash|high|
+R|M|ScheduleOne.Quests.QuestManager|RpcReader___Target_CreateContract_Networked_2526053753|RpcReader___Target_CreateContract_Networked_1113640585|2|derived|rpc-hash|high|
+R|F|ScheduleOne.Registry|ItemDictionary|_itemDictionary|0|derived|name-underscore|high|
+R|F|ScheduleOne.Registry|ItemsAddedAtRuntime|_itemsAddedAtRuntime|0|derived|name-underscore|high|
+R|F|ScheduleOne.UI.DialogueCanvas|currentHandler|_currentHandler|0|derived|name-underscore|high|
+R|F|ScheduleOne.UI.DialogueCanvas|currentNode|_currentNode|0|derived|name-underscore|high|
+R|F|ScheduleOne.UI.DialogueCanvas|dialogueRoutine|_dialogueRoutine|0|derived|name-underscore|high|
+R|F|ScheduleOne.UI.DialogueCanvas|hasChoiceBeenSelected|_hasChoiceBeenSelected|0|derived|name-underscore|high|
+R|F|ScheduleOne.UI.HUD|SampleSize|_sampleSize|0|derived|name-underscore|high|
+R|F|ScheduleOne.UI.HintDisplay|autoCloseRoutine|_autoCloseRoutine|0|derived|name-underscore|high|
+R|F|ScheduleOne.UI.HintDisplay|fadeRoutine|_fadeRoutine|0|derived|name-underscore|high|
+R|F|ScheduleOne.UI.HintDisplay|timeSinceOpened|_timeSinceOpened|0|derived|name-underscore|high|
+R|F|ScheduleOne.UI.Phone.Map.MapApp|opened|_opened|0|derived|name-underscore|high|
+R|F|ScheduleOne.UI.Phone.Map.MapApp|uiPanel|_uiPanel|0|derived|name-underscore|high|
+R|F|ScheduleOne.UI.Phone.Messages.MessageChain|id|Id|0|derived|name-case|high|
+R|F|ScheduleOne.UI.Shop.CategoryButton|shop|_shop|0|derived|name-underscore|high|
+R|P|ScheduleOne.UI.Tooltips.Tooltip|isWorldspace|IsWorldspace|0|derived|name-case|high|
+R|P|ScheduleOne.UI.Tooltips.Tooltip|labelPosition|LabelPosition|0|derived|name-case|high|
+R|F|ScheduleOne.Vehicles.VehicleRecoveryPoint|recoveryPoints|RecoveryPoints|0|derived|name-case|high|
+-|M|ScheduleOne.Audio.PursuitMusicTrack|PursuitLevelChange||2|derived|removed|high|
+-|F|ScheduleOne.AvatarFramework.Animation.AvatarAnimation|OnStandupDone||0|derived|removed|high|
+-|F|ScheduleOne.AvatarFramework.Animation.AvatarAnimation|OnStandupStart||0|derived|removed|high|
+-|M|ScheduleOne.AvatarFramework.EyebrowController|ApplySettings||1|derived|removed|high|
+-|M|ScheduleOne.Casino.RTBGameController|GetQuestionsAndAnswers||3|derived|removed|high|
+-|F|ScheduleOne.Casino.UI.CasinoGamePlayerDisplay|TitleLabel||0|derived|removed|high|
+-|F|ScheduleOne.Casino.UI.RTBInterface|ForfeitLabel||0|derived|removed|high|
+-|M|ScheduleOne.Casino.UI.RTBInterface|QuestionReady||2|derived|removed|high|
+-|F|ScheduleOne.Core.Avatar.AvatarObject|_name||0|derived|removed|high|
+-|M|ScheduleOne.DevUtilities.VehicleDetector|OnTick||0|derived|removed|high|
+-|F|ScheduleOne.DevUtilities.VehicleDetector|collidersEnabled||0|derived|removed|high|
+-|F|ScheduleOne.DevUtilities.VehicleDetector|detectionColliders||0|derived|removed|high|
+-|P|ScheduleOne.Development.DevTesting|ApplicationStrength||0|derived|removed|high|
+-|M|ScheduleOne.Development.DevTesting|ConfigureAppearance||2|derived|removed|high|
+-|F|ScheduleOne.Development.DevTesting|CoveredPixelThreshold||0|derived|removed|high|
+-|M|ScheduleOne.Development.DevTesting|DoFillRoutine||1|derived|removed|high|
+-|M|ScheduleOne.Development.DevTesting|Fill||0|derived|removed|high|
+-|M|ScheduleOne.Development.DevTesting|FillForDuration||1|derived|removed|high|
+-|F|ScheduleOne.Development.DevTesting|FixedScale||0|derived|removed|high|
+-|M|ScheduleOne.Development.DevTesting|GetNormalizedProgress||0|derived|removed|high|
+-|F|ScheduleOne.Development.DevTesting|GrowContainer||0|derived|removed|high|
+-|F|ScheduleOne.Development.DevTesting|Hardness||0|derived|removed|high|
+-|F|ScheduleOne.Development.DevTesting|MeshRenderer||0|derived|removed|high|
+-|M|ScheduleOne.Development.DevTesting|OnCoverageReadback||1|derived|removed|high|
+-|F|ScheduleOne.Development.DevTesting|Opacity||0|derived|removed|high|
+-|F|ScheduleOne.Development.DevTesting|Radius||0|derived|removed|high|
+-|M|ScheduleOne.Development.DevTesting|RequestCoverage||0|derived|removed|high|
+-|M|ScheduleOne.Development.DevTesting|ResetCoverageCount||0|derived|removed|high|
+-|M|ScheduleOne.Development.DevTesting|SetActive||2|derived|removed|high|
+-|M|ScheduleOne.Development.DevTesting|SetFillPosition||1|derived|removed|high|
+-|M|ScheduleOne.Development.DevTesting|Setup||0|derived|removed|high|
+-|F|ScheduleOne.Development.DevTesting|SuccessfulCoverageThreshold||0|derived|removed|high|
+-|F|ScheduleOne.Development.DevTesting|TextureSize||0|derived|removed|high|
+-|F|ScheduleOne.Development.DevTesting|UpdatesPerSecond||0|derived|removed|high|
+-|M|ScheduleOne.Development.DevTesting|WorldToPixel||1|derived|removed|high|
+-|F|ScheduleOne.Development.DevTesting|_coverShader||0|derived|removed|high|
+-|F|ScheduleOne.Development.DevTesting|_coverTexture||0|derived|removed|high|
+-|F|ScheduleOne.Development.DevTesting|_coverageBuffer||0|derived|removed|high|
+-|F|ScheduleOne.Development.DevTesting|_flipX||0|derived|removed|high|
+-|F|ScheduleOne.Development.DevTesting|_flipZ||0|derived|removed|high|
+-|F|ScheduleOne.Development.DevTesting|_isActive||0|derived|removed|high|
+-|F|ScheduleOne.Development.DevTesting|_readbackPending||0|derived|removed|high|
+-|F|ScheduleOne.Development.DevTesting|_updateCo||0|derived|removed|high|
+-|F|ScheduleOne.Development.DevTesting|_worldPosition||0|derived|removed|high|
+-|M|ScheduleOne.Dialogue.DialogueChain|GetMessageChain||0|derived|removed|high|
+-|F|ScheduleOne.Dialogue.DialogueChain|Lines||0|derived|removed|high|
+-|F|ScheduleOne.Dialogue.DialogueController_ArmsDealer|Ammo||0|derived|removed|high|
+-|M|ScheduleOne.Dialogue.DialogueController_ArmsDealer|ChoiceCallback||1|derived|removed|high|
+-|M|ScheduleOne.Dialogue.DialogueController_ArmsDealer|GetWeaponChoices||1|derived|removed|high|
+-|F|ScheduleOne.Dialogue.DialogueController_ArmsDealer|MeleeWeapons||0|derived|removed|high|
+-|M|ScheduleOne.Dialogue.DialogueController_ArmsDealer|ModifyChoiceList||2|derived|removed|high|
+-|F|ScheduleOne.Dialogue.DialogueController_ArmsDealer|RangedWeapons||0|derived|removed|high|
+-|F|ScheduleOne.Dialogue.DialogueController_ArmsDealer|allWeapons||0|derived|removed|high|
+-|F|ScheduleOne.Dialogue.DialogueController_ArmsDealer|chosenWeapon||0|derived|removed|high|
+-|F|ScheduleOne.Dialogue.DialogueController_ArmsDealer.WeaponOption|IsAvailable||0|derived|removed|high|
+-|F|ScheduleOne.Dialogue.DialogueController_ArmsDealer.WeaponOption|Item||0|derived|removed|high|
+-|P|ScheduleOne.Dialogue.DialogueController_ArmsDealer.WeaponOption|Name||0|derived|removed|high|
+-|F|ScheduleOne.Dialogue.DialogueController_ArmsDealer.WeaponOption|NotAvailableReason||0|derived|removed|high|
+-|P|ScheduleOne.Dialogue.DialogueController_ArmsDealer.WeaponOption|Price||0|derived|removed|high|
+-|F|ScheduleOne.Dialogue.DialogueController_Jen|BuyKeyText||0|derived|removed|high|
+-|F|ScheduleOne.Dialogue.DialogueController_Ming|BuyText||0|derived|removed|high|
+-|F|ScheduleOne.Dialogue.DialogueController_Ming|RemindText||0|derived|removed|high|
+-|F|ScheduleOne.Dialogue.DialogueDatabase|GenericEntries||0|derived|removed|high|
+-|M|ScheduleOne.Dialogue.DialogueDatabase|GetChain||2|derived|removed|high|
+-|M|ScheduleOne.Dialogue.DialogueDatabase|GetLine||2|derived|removed|high|
+-|M|ScheduleOne.Dialogue.DialogueDatabase|GetModule||1|derived|removed|high|
+-|M|ScheduleOne.Dialogue.DialogueDatabase|HasChain||2|derived|removed|high|
+-|M|ScheduleOne.Dialogue.DialogueDatabase|HasLine||2|derived|removed|high|
+-|M|ScheduleOne.Dialogue.DialogueDatabase|Initialize||1|derived|removed|high|
+-|F|ScheduleOne.Dialogue.DialogueDatabase|Modules||0|derived|removed|high|
+-|F|ScheduleOne.Dialogue.DialogueDatabase|handler||0|derived|removed|high|
+-|P|ScheduleOne.Dialogue.DialogueDatabase|runtimeModules||0|derived|removed|high|
+-|P|ScheduleOne.Dialogue.DialogueHandler|Database||0|derived|removed|high|
+-|M|ScheduleOne.Dialogue.DialogueHandler|PlayReaction||3|derived|removed|high|
+-|P|ScheduleOne.Dialogue.DialogueHandler|RuntimeModules||0|derived|removed|high|
+-|M|ScheduleOne.Dialogue.DialogueHandler|StopOverride||0|derived|removed|high|
+-|F|ScheduleOne.Dialogue.DialogueHandler|_genericModule||0|derived|removed|high|
+-|M|ScheduleOne.Dialogue.DialogueHandler_VehicleSalesman|DialogueCallback||1|derived|removed|high|
+-|F|ScheduleOne.Dialogue.DialogueHandler_VehicleSalesman|selectedVehicle||0|derived|removed|high|
+-|M|ScheduleOne.Dialogue.DialogueList|GetRandomLine||0|derived|removed|high|
+-|F|ScheduleOne.Dialogue.DialogueList|Lines||0|derived|removed|high|
+-|P|ScheduleOne.Dialogue.DialogueManager|DefaultDialogueDatabase||0|derived|removed|high|
+-|M|ScheduleOne.Dialogue.DialogueManager|Get||1|derived|removed|high|
+-|M|ScheduleOne.Dialogue.DialogueManager|GetFormalAddress||2|derived|removed|high|
+-|M|ScheduleOne.Dialogue.DialogueManager|GetThirdPersonAddress||2|derived|removed|high|
+-|M|ScheduleOne.Dialogue.DialogueManager|GetThirdPersonPronoun||2|derived|removed|high|
+-|F|ScheduleOne.Dialogue.DialogueManager|_defaultDialogueDatabase||0|derived|removed|high|
+-|F|ScheduleOne.Dialogue.DialogueManager|_defaultModules||0|derived|removed|high|
+-|F|ScheduleOne.Dialogue.DialogueModule|Entries||0|derived|removed|high|
+-|M|ScheduleOne.Dialogue.DialogueModule|GetChain||1|derived|removed|high|
+-|M|ScheduleOne.Dialogue.DialogueModule|GetEntry||1|derived|removed|high|
+-|M|ScheduleOne.Dialogue.DialogueModule|GetLine||1|derived|removed|high|
+-|M|ScheduleOne.Dialogue.DialogueModule|GetWordCount||0|derived|removed|high|
+-|M|ScheduleOne.Dialogue.DialogueModule|HasChain||1|derived|removed|high|
+-|M|ScheduleOne.Dialogue.DialogueModule|HasLine||1|derived|removed|high|
+-|F|ScheduleOne.Dialogue.DialogueModule|ModuleType||0|derived|removed|high|
+-|F|ScheduleOne.Dialogue.Entry|Chains||0|derived|removed|high|
+-|M|ScheduleOne.Dialogue.Entry|GetRandomChain||0|derived|removed|high|
+-|M|ScheduleOne.Dialogue.Entry|GetRandomLine||0|derived|removed|high|
+-|F|ScheduleOne.Dialogue.Entry|Key||0|derived|removed|high|
+-|M|ScheduleOne.Economy.Customer|GetSaveString||0|derived|removed|high|
+-|P|ScheduleOne.Economy.Customer|HasChanged||0|derived|removed|high|
+-|M|ScheduleOne.Economy.Customer|InitializeSaveable||0|derived|removed|high|
+-|P|ScheduleOne.Economy.Customer|Loader||0|derived|removed|high|
+-|P|ScheduleOne.Economy.Customer|LocalExtraFiles||0|derived|removed|high|
+-|P|ScheduleOne.Economy.Customer|LocalExtraFolders||0|derived|removed|high|
+-|M|ScheduleOne.Economy.Customer|NotifyPlayerOfContract||5|derived|removed|high|
+-|F|ScheduleOne.Economy.Customer|PlayerAcceptMessages||0|derived|removed|high|
+-|F|ScheduleOne.Economy.Customer|PlayerRejectMessages||0|derived|removed|high|
+-|M|ScheduleOne.Economy.Customer|RecommendCustomer||1|derived|removed|high|
+-|P|ScheduleOne.Economy.Customer|SaveFileName||0|derived|removed|high|
+-|P|ScheduleOne.Economy.Customer|SaveFolderName||0|derived|removed|high|
+-|P|ScheduleOne.Economy.Customer|ShouldSaveUnderFolder||0|derived|removed|high|
+-|M|ScheduleOne.Economy.Customer|WriteData||1|derived|removed|high|
+-|P|ScheduleOne.Economy.Customer|dialogueDatabase||0|derived|removed|high|
+-|M|ScheduleOne.Economy.DeliveryLocation|GetDescription||0|derived|removed|high|
+-|F|ScheduleOne.Economy.Supplier|DeaddropItemLimit||0|derived|removed|high|
+-|F|ScheduleOne.Economy.SupplierLocation|LocationName||0|derived|removed|high|
+-|M|ScheduleOne.Employees.Employee|RpcLogic___SubmitNoWorkReason_15643032||3|derived|removed|high|
+-|M|ScheduleOne.Employees.Employee|RpcWriter___Observers_SubmitNoWorkReason_15643032||3|derived|removed|high|
+-|M|ScheduleOne.Employees.Employee|SubmitNoWorkReason||3|derived|removed|high|
+-|F|ScheduleOne.Employees.EmployeeHome|HomeType||0|derived|removed|high|
+-|F|ScheduleOne.Employees.EmployeeHome|onAssignedEmployeeChanged||0|derived|removed|high|
+-|F|ScheduleOne.Employees.EmployeeManager|FemaleFirstNames||0|derived|removed|high|
+-|F|ScheduleOne.Employees.EmployeeManager|LastNames||0|derived|removed|high|
+-|F|ScheduleOne.Employees.EmployeeManager|MaleFirstNames||0|derived|removed|high|
+-|F|ScheduleOne.Employees.EmployeeManager.EmployeeAppearance|Settings||0|derived|removed|high|
+-|M|ScheduleOne.EntityFramework.BuildableItem|GetSaveString||0|derived|removed|high|
+-|M|ScheduleOne.EntityFramework.BuildableItem|InitializeSaveable||0|derived|removed|high|
+-|M|ScheduleOne.EntityFramework.BuildableItem|WriteData||1|derived|removed|high|
+-|P|ScheduleOne.Equipping.Equippable_Pourable|InteractionLabel||0|derived|removed|high|
+-|P|ScheduleOne.Equipping.Equippable_SprayBottle|InteractionLabel||0|derived|removed|high|
+-|P|ScheduleOne.Equipping.MushroomSpawnEquipped|InteractionLabel||0|derived|removed|high|
+-|F|ScheduleOne.FX.EnvironmentFX|distanceTreeColorCurve||0|derived|removed|high|
+-|F|ScheduleOne.FX.EnvironmentFX|distanceTreeMat||0|derived|removed|high|
+-|F|ScheduleOne.FX.EnvironmentFX|grassColorGradient||0|derived|removed|high|
+-|F|ScheduleOne.FX.EnvironmentFX|grassMat||0|derived|removed|high|
+-|M|ScheduleOne.GameTime.TimeManager|GetMinutesToDisplayTime||1|derived|removed|high|
+-|F|ScheduleOne.Gamepad.GamepadSettings|DEFAULT_SENSITIVITY||0|derived|removed|high|
+-|F|ScheduleOne.Gamepad.GamepadSettings|MAX_SENSITIVITY||0|derived|removed|high|
+-|F|ScheduleOne.Gamepad.GamepadSettings|MIN_SENSITIVITY||0|derived|removed|high|
+-|F|ScheduleOne.Interaction.IUsableInteractableObject|_defaultMessage||0|derived|removed|high|
+-|M|ScheduleOne.Interaction.InteractableObject|SetInteractionType||1|derived|removed|high|
+-|F|ScheduleOne.Interaction.InteractableObject|message||0|derived|removed|high|
+-|F|ScheduleOne.Interaction.InteractableToggleable|ActivateMessage||0|derived|removed|high|
+-|F|ScheduleOne.Interaction.InteractableToggleable|DeactivateMessage||0|derived|removed|high|
+-|P|ScheduleOne.Interaction.InteractionManager|CanDestroy||0|derived|removed|high|
+-|F|ScheduleOne.Interaction.InteractionManager|InteractInput||0|derived|removed|high|
+-|P|ScheduleOne.Interaction.InteractionManager|InteractKeyStr||0|derived|removed|high|
+-|M|ScheduleOne.Interaction.InteractionManager|SetCanDestroy||1|derived|removed|high|
+-|F|ScheduleOne.Interaction.InteractionManager|iconColor_Default||0|derived|removed|high|
+-|F|ScheduleOne.Interaction.InteractionManager|iconColor_Default_Key||0|derived|removed|high|
+-|F|ScheduleOne.Interaction.InteractionManager|iconColor_Invalid||0|derived|removed|high|
+-|F|ScheduleOne.Interaction.InteractionManager|icon_Cross||0|derived|removed|high|
+-|F|ScheduleOne.Interaction.InteractionManager|icon_Key||0|derived|removed|high|
+-|F|ScheduleOne.Interaction.InteractionManager|icon_LeftMouse||0|derived|removed|high|
+-|F|ScheduleOne.Interaction.InteractionManager|interactCooldown||0|derived|removed|high|
+-|F|ScheduleOne.Interaction.InteractionManager|messageColor_Default||0|derived|removed|high|
+-|F|ScheduleOne.Interaction.InteractionManager|messageColor_Invalid||0|derived|removed|high|
+-|F|ScheduleOne.Interaction.InteractionManager|rightClickRange||0|derived|removed|high|
+-|F|ScheduleOne.Interaction.InteractionManager|timeToDestroy||0|derived|removed|high|
+-|F|ScheduleOne.Interaction.NetworkedInteractableToggleable|ActivateMessage||0|derived|removed|high|
+-|F|ScheduleOne.Interaction.NetworkedInteractableToggleable|DeactivateMessage||0|derived|removed|high|
+-|F|ScheduleOne.Law.CurfewManager|CURFEW_MESSAGE||0|derived|removed|high|
+-|F|ScheduleOne.Law.CurfewManager|NORMAL_MESSAGE||0|derived|removed|high|
+-|F|ScheduleOne.Law.CurfewManager|WARNING_MESSAGE||0|derived|removed|high|
+-|F|ScheduleOne.Law.CurfewManager|onCurfewHint||0|derived|removed|high|
+-|M|ScheduleOne.Law.PenaltyHandler|ProcessCrimeList||1|derived|removed|high|
+-|F|ScheduleOne.Levelling.LevelManager|onRankChanged||0|derived|removed|high|
+-|F|ScheduleOne.Levelling.LevelManager|onRankUp||0|derived|removed|high|
+-|M|ScheduleOne.Management.EntityConfiguration|.ctor||3|derived|removed|high|
+-|F|ScheduleOne.Management.ManagementInterface|PANEL_SLIDE_TIME||0|derived|removed|high|
+-|M|ScheduleOne.Management.StringField|Configure||2|derived|removed|high|
+-|F|ScheduleOne.Map.NPCEnterableBuilding|DOOR_SOUND_DISTANCE_LIMIT||0|derived|removed|high|
+-|M|ScheduleOne.Messaging.MSGConversation|.ctor||2|derived|removed|high|
+-|M|ScheduleOne.Messaging.MSGConversation|CreateSendableMessage||1|derived|removed|high|
+-|P|ScheduleOne.Messaging.MSGConversation|HasChanged||0|derived|removed|high|
+-|P|ScheduleOne.Messaging.MSGConversation|Loader||0|derived|removed|high|
+-|P|ScheduleOne.Messaging.MSGConversation|LocalExtraFiles||0|derived|removed|high|
+-|P|ScheduleOne.Messaging.MSGConversation|LocalExtraFolders||0|derived|removed|high|
+-|P|ScheduleOne.Messaging.MSGConversation|SaveFileName||0|derived|removed|high|
+-|P|ScheduleOne.Messaging.MSGConversation|SaveFolderName||0|derived|removed|high|
+-|M|ScheduleOne.Messaging.MSGConversation|SendMessage||3|derived|removed|high|
+-|P|ScheduleOne.Messaging.MSGConversation|ShouldSaveUnderFolder||0|derived|removed|high|
+-|M|ScheduleOne.Messaging.Message|.ctor||4|derived|removed|high|
+-|F|ScheduleOne.Messaging.Message|text||0|derived|removed|high|
+-|M|ScheduleOne.Messaging.MessageContactInfo|.ctor||1|derived|removed|high|
+-|M|ScheduleOne.Messaging.MessagingManager|RpcLogic___SendMessage_Client_2134336246||3|derived|removed|high|
+-|M|ScheduleOne.Messaging.MessagingManager|RpcLogic___SendMessage_Server_2134336246||3|derived|removed|high|
+-|M|ScheduleOne.Messaging.MessagingManager|RpcWriter___Observers_SendMessage_Client_2134336246||3|derived|removed|high|
+-|M|ScheduleOne.Messaging.MessagingManager|RpcWriter___Server_SendMessage_Server_2134336246||3|derived|removed|high|
+-|M|ScheduleOne.Messaging.MessagingManager|SendMessage_Client||3|derived|removed|high|
+-|M|ScheduleOne.Messaging.MessagingManager|SendMessage_Server||3|derived|removed|high|
+-|M|ScheduleOne.Messaging.Response|.ctor||4|derived|removed|high|
+-|F|ScheduleOne.Messaging.Response|callback||0|derived|removed|high|
+-|M|ScheduleOne.Messaging.SendableMessage|.ctor||2|derived|removed|high|
+-|F|ScheduleOne.Messaging.SendableMessage|Text||0|derived|removed|high|
+-|F|ScheduleOne.Messaging.SendableMessage|onSelected||0|derived|removed|high|
+-|F|ScheduleOne.Messaging.SendableMessage|onSent||0|derived|removed|high|
+-|P|ScheduleOne.Money.MoneyManager|cashInstance||0|derived|removed|high|
+-|F|ScheduleOne.Money.MoneyManager|ledger||0|derived|removed|high|
+-|F|ScheduleOne.Money.MoneyManager|onNetworthCalculation||0|derived|removed|high|
+-|M|ScheduleOne.Money.MoneyManager.FloatContainer|ChangeValue||1|derived|removed|high|
+-|P|ScheduleOne.Money.MoneyManager.FloatContainer|value||0|derived|removed|high|
+-|P|ScheduleOne.NPCs.Behaviour.BodySearchBehaviour|dialogueDatabase||0|derived|removed|high|
+-|P|ScheduleOne.NPCs.Behaviour.CheckpointBehaviour|dialogueDatabase||0|derived|removed|high|
+-|M|ScheduleOne.NPCs.Behaviour.MoveItemBehaviour|IsDestinationValid||3|derived|removed|high|
+-|M|ScheduleOne.NPCs.Behaviour.MoveItemBehaviour|IsTransitRouteValid||3|derived|removed|high|
+-|M|ScheduleOne.NPCs.Behaviour.MoveItemBehaviour|IsTransitRouteValid||3|derived|removed|high|
+-|M|ScheduleOne.NPCs.Behaviour.NPCBehaviour|GetEnabledBehaviour||0|derived|removed|high|
+-|M|ScheduleOne.NPCs.Behaviour.VehiclePatrolBehaviour|Awake_UserLogic_ScheduleOne_002ENPCs_002EBehaviour_002EVehiclePatrolBehaviour_Assembly_002DCSharp_002Edll||0|derived|removed|high|
+-|F|ScheduleOne.NPCs.Behaviour.VehiclePatrolBehaviour|CurrentWaypoint||0|derived|removed|high|
+-|M|ScheduleOne.NPCs.Behaviour.VehiclePatrolBehaviour|IsAsCloseAsPossible||2|derived|removed|high|
+-|F|ScheduleOne.NPCs.Behaviour.VehiclePatrolBehaviour|MAX_CONSECUTIVE_PATHING_FAILURES||0|derived|removed|high|
+-|F|ScheduleOne.NPCs.Behaviour.VehiclePatrolBehaviour|PROGRESSION_THRESHOLD||0|derived|removed|high|
+-|F|ScheduleOne.NPCs.Behaviour.VehiclePatrolBehaviour|Route||0|derived|removed|high|
+-|F|ScheduleOne.NPCs.Behaviour.VehiclePatrolBehaviour|Vehicle||0|derived|removed|high|
+-|F|ScheduleOne.NPCs.CharacterClasses.Dan|OrderCompletedLines||0|derived|removed|high|
+-|F|ScheduleOne.NPCs.CharacterClasses.Fiona|OrderCompletedLines||0|derived|removed|high|
+-|M|ScheduleOne.NPCs.CharacterClasses.Herbert|OrderCompleted||0|derived|removed|high|
+-|F|ScheduleOne.NPCs.CharacterClasses.Herbert|OrderCompletedLines||0|derived|removed|high|
+-|F|ScheduleOne.NPCs.CharacterClasses.Herbert|ShopInterface||0|derived|removed|high|
+-|F|ScheduleOne.NPCs.CharacterClasses.Steve|OrderCompletedLines||0|derived|removed|high|
+-|F|ScheduleOne.NPCs.CharacterClasses.UncleNelson|InitialMessage||0|derived|removed|high|
+-|F|ScheduleOne.NPCs.Framework.BasicInfo|FirstName||0|derived|removed|high|
+-|P|ScheduleOne.NPCs.Framework.BasicInfo|FullName||0|derived|removed|high|
+-|F|ScheduleOne.NPCs.Framework.BasicInfo|LastName||0|derived|removed|high|
+-|F|ScheduleOne.NPCs.Framework.Dialogue|DialogueDatabase||0|derived|removed|high|
+-|P|ScheduleOne.NPCs.NPC|HasChanged||0|derived|removed|high|
+-|M|ScheduleOne.NPCs.NPC|InitializeSaveable||0|derived|removed|high|
+-|P|ScheduleOne.NPCs.NPC|Loader||0|derived|removed|high|
+-|M|ScheduleOne.NPCs.NPC|PlayWorldspaceDialogueReaction||2|derived|removed|high|
+-|M|ScheduleOne.NPCs.NPC|RpcLogic___PlayWorldspaceDialogueReaction_606697822||2|derived|removed|high|
+-|M|ScheduleOne.NPCs.NPC|RpcLogic___SendWorldSpaceDialogue_606697822||2|derived|removed|high|
+-|M|ScheduleOne.NPCs.NPC|RpcLogic___SendWorldspaceDialogueReaction_606697822||2|derived|removed|high|
+-|M|ScheduleOne.NPCs.NPC|RpcLogic___ShowWorldSpaceDialogue_606697822||2|derived|removed|high|
+-|M|ScheduleOne.NPCs.NPC|RpcReader___Observers_PlayWorldspaceDialogueReaction_606697822||2|derived|removed|high|
+-|M|ScheduleOne.NPCs.NPC|RpcReader___Observers_ShowWorldSpaceDialogue_606697822||2|derived|removed|high|
+-|M|ScheduleOne.NPCs.NPC|RpcReader___Server_SendWorldSpaceDialogue_606697822||3|derived|removed|high|
+-|M|ScheduleOne.NPCs.NPC|RpcReader___Server_SendWorldspaceDialogueReaction_606697822||3|derived|removed|high|
+-|M|ScheduleOne.NPCs.NPC|RpcWriter___Observers_PlayWorldspaceDialogueReaction_606697822||2|derived|removed|high|
+-|M|ScheduleOne.NPCs.NPC|RpcWriter___Observers_ShowWorldSpaceDialogue_606697822||2|derived|removed|high|
+-|M|ScheduleOne.NPCs.NPC|RpcWriter___Server_SendWorldSpaceDialogue_606697822||2|derived|removed|high|
+-|M|ScheduleOne.NPCs.NPC|RpcWriter___Server_SendWorldspaceDialogueReaction_606697822||2|derived|removed|high|
+-|M|ScheduleOne.NPCs.NPC|SendWorldSpaceDialogue||2|derived|removed|high|
+-|M|ScheduleOne.NPCs.NPC|SendWorldspaceDialogueReaction||2|derived|removed|high|
+-|P|ScheduleOne.NPCs.NPC|ShouldSaveUnderFolder||0|derived|removed|high|
+-|M|ScheduleOne.NPCs.NPC|ShowWorldSpaceDialogue||2|derived|removed|high|
+-|F|ScheduleOne.NPCs.NPCMovement|ragdollStaticTime||0|derived|removed|high|
+-|F|ScheduleOne.NPCs.Relation.RelationshipCategory|Friendly_Color||0|derived|removed|high|
+-|M|ScheduleOne.NPCs.Relation.RelationshipCategory|GetCategory||1|derived|removed|high|
+-|M|ScheduleOne.NPCs.Relation.RelationshipCategory|GetColor||1|derived|removed|high|
+-|F|ScheduleOne.NPCs.Relation.RelationshipCategory|Hostile_Color||0|derived|removed|high|
+-|F|ScheduleOne.NPCs.Relation.RelationshipCategory|Loyal_Color||0|derived|removed|high|
+-|F|ScheduleOne.NPCs.Relation.RelationshipCategory|Neutral_Color||0|derived|removed|high|
+-|F|ScheduleOne.NPCs.Relation.RelationshipCategory|Unfriendly_Color||0|derived|removed|high|
+-|F|ScheduleOne.NPCs.Stan|OrderCompletedLines||0|derived|removed|high|
+-|M|ScheduleOne.Networking.ILobbyService|GetLobbyData||1|derived|removed|high|
+-|M|ScheduleOne.Networking.ILobbyService|SendMessage||1|derived|removed|high|
+-|M|ScheduleOne.Networking.ILobbyService|SetLobbyData||2|derived|removed|high|
+-|P|ScheduleOne.Networking.IStaggeredReplicator|IsDoneReplicating||0|derived|removed|high|
+-|M|ScheduleOne.Networking.IStaggeredReplicator|SetIsDoneReplicating||0|derived|removed|high|
+-|M|ScheduleOne.Networking.Lobby|GetSessionConnectionIdentifier||0|derived|removed|high|
+-|F|ScheduleOne.Networking.Lobby|HostLoadingMessage||0|derived|removed|high|
+-|F|ScheduleOne.Networking.Lobby|JoinReadyMessage||0|derived|removed|high|
+-|F|ScheduleOne.Networking.Lobby|LoadTutorialMessage||0|derived|removed|high|
+-|M|ScheduleOne.Networking.Lobby|SendLobbyMessage||1|derived|removed|high|
+-|M|ScheduleOne.Networking.Lobby|SetLobbyData||2|derived|removed|high|
+-|M|ScheduleOne.Networking.MockLobbyService|CloseInviteUI||0|derived|removed|high|
+-|M|ScheduleOne.Networking.MockLobbyService|GetLobbyData||1|derived|removed|high|
+-|M|ScheduleOne.Networking.MockLobbyService|OnLobbyMessageReceived||1|derived|removed|high|
+-|M|ScheduleOne.Networking.MockLobbyService|SendMessage||1|derived|removed|high|
+-|M|ScheduleOne.Networking.MockLobbyService|SetLobbyData||2|derived|removed|high|
+-|M|ScheduleOne.Networking.SteamLobbyService|JoinAsClient||1|derived|removed|high|
+-|M|ScheduleOne.Networking.SteamLobbyService|OnLobbyChatMessage||1|derived|removed|high|
+-|M|ScheduleOne.Networking.SteamLobbyService|SendMessage||1|derived|removed|high|
+-|F|ScheduleOne.Networking.SteamLobbyService|_lobbyChatMessageCallback||0|derived|removed|high|
+-|M|ScheduleOne.ObjectScripts.Bed|Awake_UserLogic_ScheduleOne_002EObjectScripts_002EBed_Assembly_002DCSharp_002Edll||0|derived|removed|high|
+-|F|ScheduleOne.ObjectScripts.Bed|BlanketMesh||0|derived|removed|high|
+-|F|ScheduleOne.ObjectScripts.Bed|BotanistBlanket||0|derived|removed|high|
+-|F|ScheduleOne.ObjectScripts.Bed|ChemistBlanket||0|derived|removed|high|
+-|F|ScheduleOne.ObjectScripts.Bed|CleanerBlanket||0|derived|removed|high|
+-|F|ScheduleOne.ObjectScripts.Bed|DefaultBlanket||0|derived|removed|high|
+-|F|ScheduleOne.ObjectScripts.Bed|EmployeeStationThing||0|derived|removed|high|
+-|F|ScheduleOne.ObjectScripts.Bed|MIN_SLEEP_TIME||0|derived|removed|high|
+-|F|ScheduleOne.ObjectScripts.Bed|PackagerBlanket||0|derived|removed|high|
+-|M|ScheduleOne.ObjectScripts.Bed|UpdateMaterial||0|derived|removed|high|
+-|F|ScheduleOne.ObjectScripts.Bed|intObj||0|derived|removed|high|
+-|F|ScheduleOne.ObjectScripts.BedItem|Bed||0|derived|removed|high|
+-|F|ScheduleOne.ObjectScripts.BedItem|Briefcase||0|derived|removed|high|
+-|M|ScheduleOne.ObjectScripts.BedItem|IsBedValid||2|derived|removed|high|
+-|M|ScheduleOne.ObjectScripts.BedItem|NetworkInitializeIfDisabled||0|derived|removed|high|
+-|M|ScheduleOne.ObjectScripts.BedItem|NetworkInitialize__Late||0|derived|removed|high|
+-|F|ScheduleOne.ObjectScripts.BedItem|NetworkInitialize__LateScheduleOne_002EObjectScripts_002EBedItemAssembly_002DCSharp_002Edll_Excuted||0|derived|removed|high|
+-|M|ScheduleOne.ObjectScripts.BedItem|NetworkInitialize___Early||0|derived|removed|high|
+-|F|ScheduleOne.ObjectScripts.BedItem|NetworkInitialize___EarlyScheduleOne_002EObjectScripts_002EBedItemAssembly_002DCSharp_002Edll_Excuted||0|derived|removed|high|
+-|F|ScheduleOne.ObjectScripts.BedItem|Storage||0|derived|removed|high|
+-|M|ScheduleOne.ObjectScripts.BedItem|UpdateBriefcase||0|derived|removed|high|
+-|M|ScheduleOne.ObjectScripts.MushroomBed|CheckShowTemperatureHint||0|derived|removed|high|
+-|F|ScheduleOne.ObjectScripts.Recycler|ProcessingLabel||0|derived|removed|high|
+-|M|ScheduleOne.Persistence.Datas.ContractData|.ctor||15|derived|removed|high|
+-|M|ScheduleOne.Persistence.Datas.DeaddropQuestData|.ctor||9|derived|removed|high|
+-|M|ScheduleOne.Persistence.Datas.ItemSet|GetJSON||0|derived|removed|high|
+-|M|ScheduleOne.Persistence.Datas.QuestData|.ctor||8|derived|removed|high|
+-|F|ScheduleOne.Persistence.Datas.QuestData|Description||0|derived|removed|high|
+-|F|ScheduleOne.Persistence.Datas.QuestData|Title||0|derived|removed|high|
+-|M|ScheduleOne.Persistence.Datas.QuestEntryData|.ctor||2|derived|removed|high|
+-|F|ScheduleOne.Persistence.Datas.QuestEntryData|Name||0|derived|removed|high|
+-|M|ScheduleOne.Persistence.Datas.TextMessageData|.ctor||4|derived|removed|high|
+-|M|ScheduleOne.Persistence.Datas.TextResponseData|.ctor||2|derived|removed|high|
+-|P|ScheduleOne.Persistence.ISaveable|HasChanged||0|derived|removed|high|
+-|M|ScheduleOne.Persistence.LoadManager|AddStaggeredReplicator||1|derived|removed|high|
+-|M|ScheduleOne.Persistence.LoadManager|ExitToMenu||3|derived|removed|high|
+-|M|ScheduleOne.Persistence.LoadManager|GetLoadStatusText||0|derived|removed|high|
+-|M|ScheduleOne.Persistence.LoadManager|StartGame||3|derived|removed|high|
+-|F|ScheduleOne.Persistence.LoadManager|staggeredReplicators||0|derived|removed|high|
+-|V|ScheduleOne.Persistence.LoadManager.ELoadStatus|Initializing||0|derived|removed|high|
+-|V|ScheduleOne.Persistence.LoadManager.ELoadStatus|LoadingData||0|derived|removed|high|
+-|V|ScheduleOne.Persistence.LoadManager.ELoadStatus|LoadingScene||0|derived|removed|high|
+-|V|ScheduleOne.Persistence.LoadManager.ELoadStatus|None||0|derived|removed|high|
+-|V|ScheduleOne.Persistence.LoadManager.ELoadStatus|SpawningPlayer||0|derived|removed|high|
+-|V|ScheduleOne.Persistence.LoadManager.ELoadStatus|WaitingForAuth||0|derived|removed|high|
+-|V|ScheduleOne.Persistence.LoadManager.ELoadStatus|WaitingForHost||0|derived|removed|high|
+-|M|ScheduleOne.Persistence.Loaders.EmployeeLoader|Load||1|derived|removed|high|
+-|F|ScheduleOne.Persistence.SaveManager|ApprovedBaseLevelPaths||0|derived|removed|high|
+-|M|ScheduleOne.Persistence.SaveManager|CheckSaveFolderInitialized||0|derived|removed|high|
+-|M|ScheduleOne.Persistence.SaveManager|GetVersionNumber||1|derived|removed|high|
+-|F|ScheduleOne.Persistence.SaveManager|saveFolderInitialized||0|derived|removed|high|
+-|M|ScheduleOne.PlayerScripts.Player|GetNetworth||1|derived|removed|high|
+-|M|ScheduleOne.PlayerScripts.Player|IsPointVisibleToPlayer||3|derived|removed|high|
+-|M|ScheduleOne.PlayerScripts.Player|RpcLogic___SendWorldSpaceDialogue_606697822||2|derived|removed|high|
+-|M|ScheduleOne.PlayerScripts.Player|RpcLogic___ShowWorldSpaceDialogue_606697822||2|derived|removed|high|
+-|M|ScheduleOne.PlayerScripts.Player|RpcWriter___Observers_ShowWorldSpaceDialogue_606697822||2|derived|removed|high|
+-|M|ScheduleOne.PlayerScripts.Player|RpcWriter___Server_SendWorldSpaceDialogue_606697822||2|derived|removed|high|
+-|M|ScheduleOne.PlayerScripts.Player|SendWorldSpaceDialogue||2|derived|removed|high|
+-|M|ScheduleOne.PlayerScripts.Player|ShowWorldSpaceDialogue||2|derived|removed|high|
+-|F|ScheduleOne.PlayerScripts.PlayerCrimeData|Collisions||0|derived|removed|high|
+-|P|ScheduleOne.PlayerScripts.PlayerCrimeData|CurrentBodySearchProgress||0|derived|removed|high|
+-|F|ScheduleOne.PlayerScripts.PlayerCrimeData|Player||0|derived|removed|high|
+-|F|ScheduleOne.PlayerScripts.PlayerCrimeData|Pursuers||0|derived|removed|high|
+-|M|ScheduleOne.PlayerScripts.PlayerCrimeData|SetBodySearchProgress||1|derived|removed|high|
+-|F|ScheduleOne.PlayerScripts.PlayerCrimeData|onPursuitEscapedSound||0|derived|removed|high|
+-|F|ScheduleOne.PlayerScripts.PlayerCrimeData|onPursuitLevelChange||0|derived|removed|high|
+-|V|ScheduleOne.PlayerScripts.PlayerCrimeData.EPursuitLevel|Arresting||0|derived|removed|high|
+-|V|ScheduleOne.PlayerScripts.PlayerCrimeData.EPursuitLevel|Investigating||0|derived|removed|high|
+-|V|ScheduleOne.PlayerScripts.PlayerCrimeData.EPursuitLevel|Lethal||0|derived|removed|high|
+-|V|ScheduleOne.PlayerScripts.PlayerCrimeData.EPursuitLevel|NonLethal||0|derived|removed|high|
+-|V|ScheduleOne.PlayerScripts.PlayerCrimeData.EPursuitLevel|None||0|derived|removed|high|
+-|M|ScheduleOne.PlayerScripts.PlayerMovement|GetIsGrounded||0|derived|removed|high|
+-|F|ScheduleOne.Police.PoliceOfficer|DeactivationBlockingBehaviours||0|derived|removed|high|
+-|M|ScheduleOne.Police.PoliceOfficer|GetNameAddress||0|derived|removed|high|
+-|F|ScheduleOne.Police.PoliceOfficer|timeSinceReadyToPool||0|derived|removed|high|
+-|M|ScheduleOne.Product.CocaineDefinition|Initialize||3|derived|removed|high|
+-|V|ScheduleOne.Product.EProperty|Addictive||0|derived|removed|high|
+-|V|ScheduleOne.Product.EProperty|Calming||0|derived|removed|high|
+-|V|ScheduleOne.Product.EProperty|Cerebral||0|derived|removed|high|
+-|V|ScheduleOne.Product.EProperty|Dissociative||0|derived|removed|high|
+-|V|ScheduleOne.Product.EProperty|Euphoric||0|derived|removed|high|
+-|V|ScheduleOne.Product.EProperty|Focused||0|derived|removed|high|
+-|V|ScheduleOne.Product.EProperty|Hallucinogenic||0|derived|removed|high|
+-|V|ScheduleOne.Product.EProperty|HighlyAddictive||0|derived|removed|high|
+-|V|ScheduleOne.Product.EProperty|Mild||0|derived|removed|high|
+-|V|ScheduleOne.Product.EProperty|Overwhelming||0|derived|removed|high|
+-|V|ScheduleOne.Product.EProperty|Physical||0|derived|removed|high|
+-|V|ScheduleOne.Product.EProperty|Potent||0|derived|removed|high|
+-|V|ScheduleOne.Product.EProperty|Psychedelic||0|derived|removed|high|
+-|V|ScheduleOne.Product.EProperty|Refreshing||0|derived|removed|high|
+-|V|ScheduleOne.Product.EProperty|Sedating||0|derived|removed|high|
+-|V|ScheduleOne.Product.EProperty|Stimulating||0|derived|removed|high|
+-|V|ScheduleOne.Product.EProperty|Uplifting||0|derived|removed|high|
+-|M|ScheduleOne.Product.MethDefinition|Initialize||3|derived|removed|high|
+-|M|ScheduleOne.Product.ProductDefinition|GetSaveString||0|derived|removed|high|
+-|P|ScheduleOne.Product.ProductDefinition|HasChanged||0|derived|removed|high|
+-|M|ScheduleOne.Product.ProductDefinition|Initialize||2|derived|removed|high|
+-|P|ScheduleOne.Product.ProductDefinition|Loader||0|derived|removed|high|
+-|P|ScheduleOne.Product.ProductDefinition|LocalExtraFiles||0|derived|removed|high|
+-|P|ScheduleOne.Product.ProductDefinition|LocalExtraFolders||0|derived|removed|high|
+-|P|ScheduleOne.Product.ProductDefinition|ShouldSaveUnderFolder||0|derived|removed|high|
+-|M|ScheduleOne.Product.ProductList|GetCommaSeperatedString||0|derived|removed|high|
+-|P|ScheduleOne.Product.ProductManager|CurrentMixOperation||0|derived|removed|high|
+-|F|ScheduleOne.Product.ProductManager|ListForSaleOnStart||0|derived|removed|high|
+-|F|ScheduleOne.Product.ProductManager|ProductNames||0|derived|removed|high|
+-|F|ScheduleOne.Product.ProductManager|onContractReceiptRecorded||0|derived|removed|high|
+-|F|ScheduleOne.Product.ProductManager|onFirstSampleRejection||0|derived|removed|high|
+-|F|ScheduleOne.Product.ProductManager|onMixCompleted||0|derived|removed|high|
+-|F|ScheduleOne.Product.ProductManager|onMixRecipeAdded||0|derived|removed|high|
+-|F|ScheduleOne.Product.ProductManager|onNewProductCreated||0|derived|removed|high|
+-|F|ScheduleOne.Product.ProductManager|onProductDataSentToConnection||0|derived|removed|high|
+-|F|ScheduleOne.Product.ProductManager|onProductDelisted||0|derived|removed|high|
+-|F|ScheduleOne.Product.ProductManager|onProductDiscovered||0|derived|removed|high|
+-|F|ScheduleOne.Product.ProductManager|onProductFavourited||0|derived|removed|high|
+-|F|ScheduleOne.Product.ProductManager|onProductListed||0|derived|removed|high|
+-|F|ScheduleOne.Product.ProductManager|onProductUnfavourited||0|derived|removed|high|
+-|F|ScheduleOne.Product.ProductManager|onSecondUniqueProductCreated||0|derived|removed|high|
+-|F|ScheduleOne.Product.PropertyContainer|Property||0|derived|removed|high|
+-|M|ScheduleOne.Product.PropertyMethods|GetColor||1|derived|removed|high|
+-|M|ScheduleOne.Product.PropertyMethods|GetDescription||1|derived|removed|high|
+-|M|ScheduleOne.Product.PropertyMethods|GetName||1|derived|removed|high|
+-|F|ScheduleOne.Product.PropertyUtility|AllProperties||0|derived|removed|high|
+-|F|ScheduleOne.Product.PropertyUtility|DrugTypeDatas||0|derived|removed|high|
+-|M|ScheduleOne.Product.PropertyUtility|GetDrugTypeData||1|derived|removed|high|
+-|M|ScheduleOne.Product.PropertyUtility|GetOrderedPropertyColors||1|derived|removed|high|
+-|M|ScheduleOne.Product.PropertyUtility|GetProperties||1|derived|removed|high|
+-|M|ScheduleOne.Product.PropertyUtility|GetProperties||1|derived|removed|high|
+-|M|ScheduleOne.Product.PropertyUtility|GetPropertyData||1|derived|removed|high|
+-|F|ScheduleOne.Product.PropertyUtility|Products||0|derived|removed|high|
+-|F|ScheduleOne.Product.PropertyUtility|Properties||0|derived|removed|high|
+-|F|ScheduleOne.Product.PropertyUtility|PropertiesDict||0|derived|removed|high|
+-|F|ScheduleOne.Product.PropertyUtility|PropertyDatas||0|derived|removed|high|
+-|F|ScheduleOne.Product.PropertyUtility.DrugTypeData|Color||0|derived|removed|high|
+-|F|ScheduleOne.Product.PropertyUtility.DrugTypeData|DrugType||0|derived|removed|high|
+-|F|ScheduleOne.Product.PropertyUtility.DrugTypeData|Name||0|derived|removed|high|
+-|F|ScheduleOne.Product.PropertyUtility.PropertyData|Color||0|derived|removed|high|
+-|F|ScheduleOne.Product.PropertyUtility.PropertyData|Description||0|derived|removed|high|
+-|F|ScheduleOne.Product.PropertyUtility.PropertyData|Name||0|derived|removed|high|
+-|F|ScheduleOne.Product.PropertyUtility.PropertyData|Property||0|derived|removed|high|
+-|M|ScheduleOne.Product.ShroomDefinition|Initialize||3|derived|removed|high|
+-|P|ScheduleOne.Product.ShroomInstance|Name||0|derived|removed|high|
+-|M|ScheduleOne.Product.WeedDefinition|Initialize||3|derived|removed|high|
+-|M|ScheduleOne.Property.Business|GetNetworth||1|derived|removed|high|
+-|F|ScheduleOne.Property.Property|AvailableInDemo||0|derived|removed|high|
+-|M|ScheduleOne.Property.Property|GetNetworth||1|derived|removed|high|
+-|P|ScheduleOne.Property.Property|HasChanged||0|derived|removed|high|
+-|F|ScheduleOne.Property.Property|propertyName||0|derived|removed|high|
+-|F|ScheduleOne.Property.Property|savedEmployeePaths||0|derived|removed|high|
+-|F|ScheduleOne.Property.Property|savedObjectPaths||0|derived|removed|high|
+-|M|ScheduleOne.Quests.Contract|InitializeContract||11|derived|removed|high|
+-|P|ScheduleOne.Quests.Contract|PickupScheduleIndex||0|derived|removed|high|
+-|M|ScheduleOne.Quests.Contract|SendExpiredNotification||0|derived|removed|high|
+-|M|ScheduleOne.Quests.Contract|SendExpiryReminder||0|derived|removed|high|
+-|M|ScheduleOne.Quests.Contract|ShouldSave||0|derived|removed|high|
+-|M|ScheduleOne.Quests.Contract|SilentlyInitializeContract||11|derived|removed|high|
+-|M|ScheduleOne.Quests.Contract.BonusPayment|.ctor||2|derived|removed|high|
+-|F|ScheduleOne.Quests.Contract.BonusPayment|Title||0|derived|removed|high|
+-|M|ScheduleOne.Quests.ContractInfo|ProcessMessage||1|derived|removed|high|
+-|M|ScheduleOne.Quests.Quest|GetExpiryText||0|derived|removed|high|
+-|M|ScheduleOne.Quests.Quest|GetQuestTitle||0|derived|removed|high|
+-|P|ScheduleOne.Quests.Quest|HasChanged||0|derived|removed|high|
+-|M|ScheduleOne.Quests.Quest|InitializeQuest||4|derived|removed|high|
+-|P|ScheduleOne.Quests.Quest|Loader||0|derived|removed|high|
+-|P|ScheduleOne.Quests.Quest|LocalExtraFiles||0|derived|removed|high|
+-|P|ScheduleOne.Quests.Quest|LocalExtraFolders||0|derived|removed|high|
+-|F|ScheduleOne.Quests.Quest|MAX_HUD_ENTRY_LABELS||0|derived|removed|high|
+-|P|ScheduleOne.Quests.Quest|ShouldSaveUnderFolder||0|derived|removed|high|
+-|F|ScheduleOne.Quests.Quest|onSubtitleChanged||0|derived|removed|high|
+-|M|ScheduleOne.Quests.QuestEntry|SetEntryTitle||1|derived|removed|high|
+-|M|ScheduleOne.Quests.QuestManager|CreateContract_Local||15|derived|removed|high|
+-|M|ScheduleOne.Quests.QuestManager|CreateContract_Networked||10|derived|removed|high|
+-|M|ScheduleOne.Quests.QuestManager|RpcLogic___CreateContract_Networked_2526053753||10|derived|removed|high|
+-|M|ScheduleOne.Quests.QuestManager|RpcWriter___Observers_CreateContract_Networked_2526053753||10|derived|removed|high|
+-|M|ScheduleOne.Quests.QuestManager|RpcWriter___Target_CreateContract_Networked_2526053753||10|derived|removed|high|
+-|M|ScheduleOne.Quests.Quest_SinkOrSwim|CheckArrival||0|derived|removed|high|
+-|F|ScheduleOne.Quests.Quest_SinkOrSwim|DAYS_TO_COMPLETE||0|derived|removed|high|
+-|M|ScheduleOne.Quests.Quest_SinkOrSwim|HourPass||0|derived|removed|high|
+-|F|ScheduleOne.Quests.Quest_SinkOrSwim|LoanSharkGraves||0|derived|removed|high|
+-|F|ScheduleOne.Quests.Quest_SinkOrSwim|LoanSharkVehiclePosition||0|derived|removed|high|
+-|F|ScheduleOne.Quests.Quest_SinkOrSwim|NelsonCallTime||0|derived|removed|high|
+-|F|ScheduleOne.Quests.Quest_SinkOrSwim|QuestName||0|derived|removed|high|
+-|M|ScheduleOne.Quests.Quest_SinkOrSwim|SetQuestState||2|derived|removed|high|
+-|M|ScheduleOne.Quests.Quest_SinkOrSwim|SleepStart||0|derived|removed|high|
+-|M|ScheduleOne.Quests.Quest_SinkOrSwim|SpawnLoanSharkVehicle||0|derived|removed|high|
+-|M|ScheduleOne.Quests.Quest_SinkOrSwim|UpdateName||0|derived|removed|high|
+-|M|ScheduleOne.Quests.Quest_WelcomeToHylandPoint|SetQuestState||2|derived|removed|high|
+-|M|ScheduleOne.Registry|LogOrderedUnlocks||0|derived|removed|high|
+-|F|ScheduleOne.Reporting.ReportSubmission|description||0|derived|removed|high|
+-|F|ScheduleOne.Reporting.ReportSubmission|metadata||0|derived|removed|high|
+-|F|ScheduleOne.Reporting.ReportSubmission|tags||0|derived|removed|high|
+-|F|ScheduleOne.Reporting.ReportSubmission|ticket||0|derived|removed|high|
+-|F|ScheduleOne.Reporting.ReportSubmission|title||0|derived|removed|high|
+-|F|ScheduleOne.ScriptableObjects.PhoneCallData.Stage|Text||0|derived|removed|high|
+-|F|ScheduleOne.SpecialCustomers.SpecialCustomerData|ArrivalMessage||0|derived|removed|high|
+-|F|ScheduleOne.SpecialCustomers.SpecialCustomerData|GroupDescription||0|derived|removed|high|
+-|F|ScheduleOne.SpecialCustomers.SpecialCustomerData|IncomingMessage||0|derived|removed|high|
+-|F|ScheduleOne.SpecialCustomers.SpecialCustomerData|_groupName||0|derived|removed|high|
+-|M|ScheduleOne.Storage.StorageEntity|GetNetworth||1|derived|removed|high|
+-|M|ScheduleOne.Storage.WorldStorageEntity|GetSaveString||0|derived|removed|high|
+-|P|ScheduleOne.Storage.WorldStorageEntity|HasChanged||0|derived|removed|high|
+-|M|ScheduleOne.Storage.WorldStorageEntity|InitializeSaveable||0|derived|removed|high|
+-|P|ScheduleOne.Storage.WorldStorageEntity|Loader||0|derived|removed|high|
+-|P|ScheduleOne.Storage.WorldStorageEntity|LocalExtraFiles||0|derived|removed|high|
+-|P|ScheduleOne.Storage.WorldStorageEntity|LocalExtraFolders||0|derived|removed|high|
+-|P|ScheduleOne.Storage.WorldStorageEntity|SaveFileName||0|derived|removed|high|
+-|P|ScheduleOne.Storage.WorldStorageEntity|SaveFolderName||0|derived|removed|high|
+-|P|ScheduleOne.Storage.WorldStorageEntity|ShouldSaveUnderFolder||0|derived|removed|high|
+-|M|ScheduleOne.Temperature.TemperatureUtility|FormatCelsiusTemperature||2|derived|removed|high|
+-|M|ScheduleOne.Temperature.TemperatureUtility|FormatFahrenheitTemperature||2|derived|removed|high|
+-|F|ScheduleOne.Tools.CountdownText|Day||0|derived|removed|high|
+-|M|ScheduleOne.Tools.CountdownText|FormatTime||1|derived|removed|high|
+-|F|ScheduleOne.Tools.CountdownText|Hour||0|derived|removed|high|
+-|F|ScheduleOne.Tools.CountdownText|Minute||0|derived|removed|high|
+-|F|ScheduleOne.Tools.CountdownText|Month||0|derived|removed|high|
+-|F|ScheduleOne.Tools.CountdownText|Second||0|derived|removed|high|
+-|F|ScheduleOne.Tools.CountdownText|TimeLabel||0|derived|removed|high|
+-|M|ScheduleOne.Tools.CountdownText|UpdateCountdown||0|derived|removed|high|
+-|F|ScheduleOne.Tools.CountdownText|Year||0|derived|removed|high|
+-|F|ScheduleOne.Tools.CountdownText|targetPDTDate||0|derived|removed|high|
+-|M|ScheduleOne.Tools.HintTool|QueueHint_10s||1|derived|removed|high|
+-|M|ScheduleOne.Tools.HintTool|QueueHint_20s||1|derived|removed|high|
+-|M|ScheduleOne.Tools.HintTool|ShowHint_10s||1|derived|removed|high|
+-|M|ScheduleOne.Tools.HintTool|ShowHint_20s||1|derived|removed|high|
+-|F|ScheduleOne.Tools.PlayerDetector|ACTIVATION_DISTANCE_SQ||0|derived|removed|high|
+-|M|ScheduleOne.Tools.SmoothedVelocityCalculator|ZeroOut||1|derived|removed|high|
+-|M|ScheduleOne.Trash.TrashGenerator|GetSaveString||0|derived|removed|high|
+-|P|ScheduleOne.Trash.TrashGenerator|HasChanged||0|derived|removed|high|
+-|M|ScheduleOne.Trash.TrashGenerator|InitializeSaveable||0|derived|removed|high|
+-|P|ScheduleOne.Trash.TrashGenerator|Loader||0|derived|removed|high|
+-|P|ScheduleOne.Trash.TrashGenerator|LocalExtraFiles||0|derived|removed|high|
+-|P|ScheduleOne.Trash.TrashGenerator|LocalExtraFolders||0|derived|removed|high|
+-|P|ScheduleOne.Trash.TrashGenerator|SaveFileName||0|derived|removed|high|
+-|P|ScheduleOne.Trash.TrashGenerator|SaveFolderName||0|derived|removed|high|
+-|P|ScheduleOne.Trash.TrashGenerator|ShouldSaveUnderFolder||0|derived|removed|high|
+-|M|ScheduleOne.Trash.TrashManager|OnTick||0|derived|removed|high|
+-|F|ScheduleOne.UI.ATMInterface|amountSelectorTitle||0|derived|removed|high|
+-|F|ScheduleOne.UI.ATMInterface|menu_TitleText||0|derived|removed|high|
+-|F|ScheduleOne.UI.ATMInterface|successScreenSubtitle||0|derived|removed|high|
+-|F|ScheduleOne.UI.CharacterCustomization.CharacterCustomizationUI|Title||0|derived|removed|high|
+-|P|ScheduleOne.UI.Compass.CompassManager.Element|Group||0|derived|removed|high|
+-|F|ScheduleOne.UI.Compass.CompassManager.Notch|Group||0|derived|removed|high|
+-|F|ScheduleOne.UI.DailySummary|TitleLabel||0|derived|removed|high|
+-|F|ScheduleOne.UI.DailySummary|XPGainedLabel||0|derived|removed|high|
+-|F|ScheduleOne.UI.DealCompletionPopup|Title||0|derived|removed|high|
+-|F|ScheduleOne.UI.DealCompletionPopup|_specialCustomerDealTitle||0|derived|removed|high|
+-|M|ScheduleOne.UI.DialogueCanvas|ChoiceSelectionResidual||2|derived|removed|high|
+-|F|ScheduleOne.UI.DialogueCanvas|Container||0|derived|removed|high|
+-|F|ScheduleOne.UI.DialogueCanvas|canvas||0|derived|removed|high|
+-|F|ScheduleOne.UI.DialogueCanvas|continueChoice||0|derived|removed|high|
+-|F|ScheduleOne.UI.DialogueCanvas|dialogueChoices||0|derived|removed|high|
+-|F|ScheduleOne.UI.DialogueCanvas|dialogueText||0|derived|removed|high|
+-|P|ScheduleOne.UI.DialogueChoiceEntry|Button||0|derived|removed|high|
+-|P|ScheduleOne.UI.DialogueChoiceEntry|CanvasGroup||0|derived|removed|high|
+-|F|ScheduleOne.UI.DialogueChoiceEntry|GameObject||0|derived|removed|high|
+-|M|ScheduleOne.UI.DialogueChoiceEntry|Init||0|derived|removed|high|
+-|P|ScheduleOne.UI.DialogueChoiceEntry|InputLabel||0|derived|removed|high|
+-|P|ScheduleOne.UI.DialogueChoiceEntry|Label||0|derived|removed|high|
+-|P|ScheduleOne.UI.DialogueChoiceEntry|NotPossibleGameObject||0|derived|removed|high|
+-|P|ScheduleOne.UI.DialogueChoiceEntry|NotPossibleText||0|derived|removed|high|
+-|P|ScheduleOne.UI.DialogueChoiceEntry|UISelectable||0|derived|removed|high|
+-|F|ScheduleOne.UI.HUD|CurfewPrompt||0|derived|removed|high|
+-|F|ScheduleOne.UI.HUD|NotificationsCanvasGroup||0|derived|removed|high|
+-|F|ScheduleOne.UI.HUD|SleepPrompt||0|derived|removed|high|
+-|F|ScheduleOne.UI.HUD|onlineBalanceContainer||0|derived|removed|high|
+-|F|ScheduleOne.UI.HUD|raycaster||0|derived|removed|high|
+-|F|ScheduleOne.UI.HUD|topScreenText||0|derived|removed|high|
+-|F|ScheduleOne.UI.HUD|topScreenText_Background||0|derived|removed|high|
+-|M|ScheduleOne.UI.Handover.HandoverScreen|SetDoneButtonLabel||1|derived|removed|high|
+-|M|ScheduleOne.UI.Handover.HandoverScreen|SetError||1|derived|removed|high|
+-|M|ScheduleOne.UI.Handover.HandoverScreen|SetWarning||1|derived|removed|high|
+-|F|ScheduleOne.UI.Handover.HandoverScreen|_doneLabel||0|derived|removed|high|
+-|F|ScheduleOne.UI.Handover.HandoverScreen|_vehicleSubtitle||0|derived|removed|high|
+-|M|ScheduleOne.UI.Handover.HandoverScreenContractMode|GetError||1|derived|removed|high|
+-|M|ScheduleOne.UI.Handover.HandoverScreenContractMode|GetWarning||1|derived|removed|high|
+-|M|ScheduleOne.UI.Handover.HandoverScreenOfferMode|GetError||1|derived|removed|high|
+-|M|ScheduleOne.UI.Handover.HandoverScreenOfferMode|GetWarning||1|derived|removed|high|
+-|F|ScheduleOne.UI.Handover.HandoverScreenOfferMode|_fairPriceLabel||0|derived|removed|high|
+-|M|ScheduleOne.UI.Handover.HandoverScreenSampleMode|GetError||1|derived|removed|high|
+-|M|ScheduleOne.UI.Handover.HandoverScreenSampleMode|GetWarning||1|derived|removed|high|
+-|M|ScheduleOne.UI.Handover.HandoverScreenSpecialCustomerMode|GetError||1|derived|removed|high|
+-|M|ScheduleOne.UI.Handover.HandoverScreenSpecialCustomerMode|GetWarning||1|derived|removed|high|
+-|F|ScheduleOne.UI.HintDisplay|Padding||0|derived|removed|high|
+-|M|ScheduleOne.UI.HintDisplay|QueueHint_10s||1|derived|removed|high|
+-|M|ScheduleOne.UI.HintDisplay|QueueHint_20s||1|derived|removed|high|
+-|M|ScheduleOne.UI.HintDisplay|SetHint||1|derived|removed|high|
+-|M|ScheduleOne.UI.HintDisplay|ShowHint_10s||2|derived|removed|high|
+-|M|ScheduleOne.UI.HintDisplay|ShowHint_20s||2|derived|removed|high|
+-|F|ScheduleOne.UI.HintDisplay|hintQueue||0|derived|removed|high|
+-|M|ScheduleOne.UI.HintDisplay.Hint|.ctor||3|derived|removed|high|
+-|F|ScheduleOne.UI.HintDisplay.Hint|Duration||0|derived|removed|high|
+-|F|ScheduleOne.UI.HintDisplay.Hint|GamepadText||0|derived|removed|high|
+-|F|ScheduleOne.UI.HintDisplay.Hint|StandardText||0|derived|removed|high|
+-|F|ScheduleOne.UI.LoadingScreen|LoadingMessageLabel||0|derived|removed|high|
+-|F|ScheduleOne.UI.LoadingScreen|loadingMessages||0|derived|removed|high|
+-|F|ScheduleOne.UI.MainMenu.ConfirmExitScreen|TimeSinceSaveLabel||0|derived|removed|high|
+-|F|ScheduleOne.UI.MainMenu.Disclaimer|Group||0|derived|removed|high|
+-|F|ScheduleOne.UI.MainMenu.Disclaimer|TextGroup||0|derived|removed|high|
+-|F|ScheduleOne.UI.Management.ClipboardScreen|ClosedOffset||0|derived|removed|high|
+-|M|ScheduleOne.UI.Management.ClipboardScreen|Lerp||2|derived|removed|high|
+-|F|ScheduleOne.UI.Management.ClipboardScreen|lerpRoutine||0|derived|removed|high|
+-|F|ScheduleOne.UI.Management.MushroomBedConfigPanel|SpawnUI||0|derived|removed|high|
+-|F|ScheduleOne.UI.Management.ObjectListFieldUI|FieldText||0|derived|removed|high|
+-|M|ScheduleOne.UI.Management.ObjectSelector|Open||9|derived|removed|high|
+-|F|ScheduleOne.UI.Management.ObjectSelector|changesMade||0|derived|removed|high|
+-|F|ScheduleOne.UI.Management.RecipeSelector|lerpRoutine||0|derived|removed|high|
+-|F|ScheduleOne.UI.Management.RouteEntryUI|onDeleteClicked||0|derived|removed|high|
+-|F|ScheduleOne.UI.Management.RouteListFieldUI|FieldText||0|derived|removed|high|
+-|M|ScheduleOne.UI.Management.TransitEntitySelector|Open||9|derived|removed|high|
+-|F|ScheduleOne.UI.Multiplayer.LobbyInterface|LobbyTitle||0|derived|removed|high|
+-|M|ScheduleOne.UI.Multiplayer.LobbyInterface|SetVisible||1|derived|removed|high|
+-|F|ScheduleOne.UI.NewCustomerPopup|Title||0|derived|removed|high|
+-|M|ScheduleOne.UI.NewMixScreen|GenerateUniqueName||2|derived|removed|high|
+-|F|ScheduleOne.UI.NewMixScreen|MaxDisplayedProperties||0|derived|removed|high|
+-|F|ScheduleOne.UI.NewMixScreen|marketValueLabel||0|derived|removed|high|
+-|F|ScheduleOne.UI.NewMixScreen|name1Library||0|derived|removed|high|
+-|F|ScheduleOne.UI.NewMixScreen|name2Library||0|derived|removed|high|
+-|M|ScheduleOne.UI.OffenceNoticeUI|Close||0|derived|removed|high|
+-|M|ScheduleOne.UI.OffenceNoticeUI|ShowOffenceNotice||1|derived|removed|high|
+-|F|ScheduleOne.UI.OffenceNoticeUI|charges||0|derived|removed|high|
+-|F|ScheduleOne.UI.OffenceNoticeUI|container||0|derived|removed|high|
+-|F|ScheduleOne.UI.OffenceNoticeUI|penalties||0|derived|removed|high|
+-|F|ScheduleOne.UI.PawnShopInterface|AcceptCounterButtonLabel||0|derived|removed|high|
+-|F|ScheduleOne.UI.PawnShopInterface|AcceptLines||0|derived|removed|high|
+-|F|ScheduleOne.UI.PawnShopInterface|AngeredLines||0|derived|removed|high|
+-|F|ScheduleOne.UI.PawnShopInterface|CounterLines||0|derived|removed|high|
+-|F|ScheduleOne.UI.PawnShopInterface|CrashOutLines||0|derived|removed|high|
+-|F|ScheduleOne.UI.PawnShopInterface|DealFinalizedLines||0|derived|removed|high|
+-|F|ScheduleOne.UI.PawnShopInterface|OfferLines||0|derived|removed|high|
+-|F|ScheduleOne.UI.PawnShopInterface|RefusalLines||0|derived|removed|high|
+-|F|ScheduleOne.UI.PawnShopInterface|ThinkLines||0|derived|removed|high|
+-|F|ScheduleOne.UI.PawnShopInterface|TotalValueLabel||0|derived|removed|high|
+-|F|ScheduleOne.UI.Phone.ContactsApp.ContactsApp|InfluenceText||0|derived|removed|high|
+-|F|ScheduleOne.UI.Phone.ContactsApp.ContactsApp|RegionLocked_CartelInfluence_Text||0|derived|removed|high|
+-|F|ScheduleOne.UI.Phone.CounterofferInterface|FairPriceLabel||0|derived|removed|high|
+-|F|ScheduleOne.UI.Phone.CounterofferInterface|TitleLabel||0|derived|removed|high|
+-|F|ScheduleOne.UI.Phone.Delivery.DeliveryReceiptDisplay|_loadingDockLabel||0|derived|removed|high|
+-|F|ScheduleOne.UI.Phone.Delivery.DeliveryShop|DestinationDropdown||0|derived|removed|high|
+-|F|ScheduleOne.UI.Phone.Delivery.DeliveryShop|LoadingDockDropdown||0|derived|removed|high|
+-|F|ScheduleOne.UI.Phone.Delivery.DeliveryShop|ShopColor||0|derived|removed|high|
+-|F|ScheduleOne.UI.Phone.Delivery.DeliveryStatusDisplay|_loadingDockLabel||0|derived|removed|high|
+-|F|ScheduleOne.UI.Phone.Map.MapApp|KeyMoveSpeed||0|derived|removed|high|
+-|F|ScheduleOne.UI.Phone.Map.MapApp|uiScreen||0|derived|removed|high|
+-|F|ScheduleOne.UI.Phone.Messages.DealerManagementApp|CustomerTitleLabel||0|derived|removed|high|
+-|F|ScheduleOne.UI.Phone.Messages.DealerManagementApp|HomeLabel||0|derived|removed|high|
+-|F|ScheduleOne.UI.Phone.Messages.DealerManagementApp|SelectorTitle||0|derived|removed|high|
+-|M|ScheduleOne.UI.Phone.Messages.MessageChain|Combine||2|derived|removed|high|
+-|F|ScheduleOne.UI.Phone.PhoneShopInterface|ItemLimitContainer||0|derived|removed|high|
+-|F|ScheduleOne.UI.Phone.PhoneShopInterface|ItemLimitLabel||0|derived|removed|high|
+-|M|ScheduleOne.UI.Phone.PhoneShopInterface|Open||7|derived|removed|high|
+-|F|ScheduleOne.UI.Phone.PhoneShopInterface|SubtitleLabel||0|derived|removed|high|
+-|F|ScheduleOne.UI.Phone.PhoneShopInterface|TitleLabel||0|derived|removed|high|
+-|F|ScheduleOne.UI.Phone.ProductManagerApp.ProductAppDetailPanel|DescLabel||0|derived|removed|high|
+-|F|ScheduleOne.UI.Phone.ProductManagerApp.ProductAppDetailPanel|SuggestedPriceLabel||0|derived|removed|high|
+-|F|ScheduleOne.UI.PickpocketScreen|ActionButtonLabel||0|derived|removed|high|
+-|M|ScheduleOne.UI.QuestHUDUI|UpdateMainLabel||0|derived|removed|high|
+-|F|ScheduleOne.UI.RankUpCanvas|ProgressLabel||0|derived|removed|high|
+-|F|ScheduleOne.UI.RegionUnlockedCanvas|RegionDescription||0|derived|removed|high|
+-|M|ScheduleOne.UI.Settings.CameraBobSlider|OnDragEnd||1|derived|removed|high|
+-|F|ScheduleOne.UI.Settings.ConfirmDisplaySettings|SubtitleLabel||0|derived|removed|high|
+-|M|ScheduleOne.UI.Settings.PointerSensitivitySlider|InverseMapSensitivity||1|derived|removed|high|
+-|F|ScheduleOne.UI.Settings.PointerSensitivitySlider|MULTIPLIER||0|derived|removed|high|
+-|M|ScheduleOne.UI.Settings.PointerSensitivitySlider|MapSensitivity||1|derived|removed|high|
+-|F|ScheduleOne.UI.Settings.SensitivitySlider|Multiplier||0|derived|removed|high|
+-|M|ScheduleOne.UI.Settings.SettingsSlider|OnDragEnd||1|derived|removed|high|
+-|F|ScheduleOne.UI.Shop.Cart|TotalText||0|derived|removed|high|
+-|F|ScheduleOne.UI.Shop.CartEntry|ModifyButton||0|derived|removed|high|
+-|M|ScheduleOne.UI.Shop.CartEntry|SetAmount||1|derived|removed|high|
+-|F|ScheduleOne.UI.Shop.ListingUI|DropdownAnchor||0|derived|removed|high|
+-|F|ScheduleOne.UI.Shop.ListingUI|DropdownButton||0|derived|removed|high|
+-|M|ScheduleOne.UI.Shop.ListingUI|DropdownClicked||0|derived|removed|high|
+-|M|ScheduleOne.UI.Shop.ListingUI|SetAmount||1|derived|removed|high|
+-|F|ScheduleOne.UI.Shop.ListingUI|TopDropdownAnchor||0|derived|removed|high|
+-|M|ScheduleOne.UI.Shop.ShopInterface|DropdownClicked||1|derived|removed|high|
+-|M|ScheduleOne.UI.Shop.ShopInterface|GetSaveString||0|derived|removed|high|
+-|P|ScheduleOne.UI.Shop.ShopInterface|HasChanged||0|derived|removed|high|
+-|M|ScheduleOne.UI.Shop.ShopInterface|Hint||0|derived|removed|high|
+-|M|ScheduleOne.UI.Shop.ShopInterface|InitializeSaveable||0|derived|removed|high|
+-|P|ScheduleOne.UI.Shop.ShopInterface|Loader||0|derived|removed|high|
+-|P|ScheduleOne.UI.Shop.ShopInterface|LocalExtraFiles||0|derived|removed|high|
+-|P|ScheduleOne.UI.Shop.ShopInterface|LocalExtraFolders||0|derived|removed|high|
+-|M|ScheduleOne.UI.Shop.ShopInterface|OpenAmountSelector||1|derived|removed|high|
+-|M|ScheduleOne.UI.Shop.ShopInterface|QuantitySelectedNew||1|derived|removed|high|
+-|P|ScheduleOne.UI.Shop.ShopInterface|SaveFileName||0|derived|removed|high|
+-|P|ScheduleOne.UI.Shop.ShopInterface|SaveFolderName||0|derived|removed|high|
+-|P|ScheduleOne.UI.Shop.ShopInterface|ShouldSaveUnderFolder||0|derived|removed|high|
+-|F|ScheduleOne.UI.Shop.ShopInterface|ShowCurrencyHint||0|derived|removed|high|
+-|F|ScheduleOne.UI.Shop.ShopInterface|loader||0|derived|removed|high|
+-|F|ScheduleOne.UI.Shop.ShopInterfaceDetailPanel|UnlockLabel||0|derived|removed|high|
+-|F|ScheduleOne.UI.Shop.ShopListing|EnforceMinimumGameCreationVersion||0|derived|removed|high|
+-|F|ScheduleOne.UI.Shop.ShopListing|MinimumGameCreationVersion||0|derived|removed|high|
+-|F|ScheduleOne.UI.SleepMenu|EndTimeLabel||0|derived|removed|high|
+-|F|ScheduleOne.UI.SleepMenu|TimeLabel||0|derived|removed|high|
+-|F|ScheduleOne.UI.SleepMenu|WaitingForHostLabel||0|derived|removed|high|
+-|F|ScheduleOne.UI.SleepMenu|WakeLabel||0|derived|removed|high|
+-|F|ScheduleOne.UI.Stations.DryingRackInterface|InstructionLabel||0|derived|removed|high|
+-|F|ScheduleOne.UI.Tooltips.Tooltip|canvas||0|derived|removed|high|
+-|M|ScheduleOne.UI.Tooltips.TooltipManager|ShowTooltip||4|derived|removed|high|
+-|F|ScheduleOne.UI.VehicleModMenu|confirmText_Online||0|derived|removed|high|
+-|F|ScheduleOne.UIOption|nameText||0|derived|removed|high|
+-|F|ScheduleOne.UIOption|optionName||0|derived|removed|high|
+-|F|ScheduleOne.UIToggle|OFFTEXT||0|derived|removed|high|
+-|F|ScheduleOne.UIToggle|ONTEXT||0|derived|removed|high|
+-|M|ScheduleOne.Vehicles.AI.Sensor|Check||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.AI.Sensor|Enabled||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.AI.Sensor|calculatedDetectionRange||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.AI.Sensor|checkMask||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.AI.Sensor|checkRadius||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.AI.Sensor|checkRate||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.AI.Sensor|hit||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.AI.Sensor|hits||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.AI.Sensor|maxDetectionRange||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.AI.Sensor|minDetectionRange||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.AI.Sensor|obstruction||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.AI.Sensor|obstructionDistance||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.AI.Sensor|vehicle||0|derived|removed|high|
+-|M|ScheduleOne.Vehicles.AI.VehicleAgent|GetPathLateralDirection||0|derived|removed|high|
+-|M|ScheduleOne.Vehicles.AI.VehicleAgent|GetWheelSweepCollision||5|derived|removed|high|
+-|M|ScheduleOne.Vehicles.AI.VehicleAgent|UpdateOvertaking||0|derived|removed|high|
+-|M|ScheduleOne.Vehicles.AI.VehicleAgent|UpdateSweep||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.AI.VehicleAgent|lateralOffset||0|derived|removed|high|
+-|M|ScheduleOne.Vehicles.LandVehicle|DeregisterPusher||1|derived|removed|high|
+-|M|ScheduleOne.Vehicles.LandVehicle|GetNetworth||1|derived|removed|high|
+-|P|ScheduleOne.Vehicles.LandVehicle|HasChanged||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.LandVehicle|HumanoidColliderContainer||0|derived|removed|high|
+-|M|ScheduleOne.Vehicles.LandVehicle|InitializeSaveable||0|derived|removed|high|
+-|P|ScheduleOne.Vehicles.LandVehicle|Loader||0|derived|removed|high|
+-|P|ScheduleOne.Vehicles.LandVehicle|LocalExtraFiles||0|derived|removed|high|
+-|P|ScheduleOne.Vehicles.LandVehicle|LocalExtraFolders||0|derived|removed|high|
+-|M|ScheduleOne.Vehicles.LandVehicle|RegisterPusher||1|derived|removed|high|
+-|P|ScheduleOne.Vehicles.LandVehicle|SaveFileName||0|derived|removed|high|
+-|P|ScheduleOne.Vehicles.LandVehicle|SaveFolderName||0|derived|removed|high|
+-|P|ScheduleOne.Vehicles.LandVehicle|ShouldSaveUnderFolder||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.LandVehicle|UseHumanoidCollider||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.LandVehicle|loader||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.LandVehicle|pushers||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.LandVehicle|vehicleName||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.PlayerPusher|MaxPushForce||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.PlayerPusher|MaxPushSpeed||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.PlayerPusher|MinPushForce||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.PlayerPusher|MinSpeedToPush||0|derived|removed|high|
+-|M|ScheduleOne.Vehicles.PlayerPusher|OnTriggerStay||1|derived|removed|high|
+-|M|ScheduleOne.Vehicles.PlayerPusher|SetEnabled||1|derived|removed|high|
+-|F|ScheduleOne.Vehicles.PlayerPusher|collider||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.PlayerPusher|veh||0|derived|removed|high|
+-|M|ScheduleOne.Vehicles.VehicleHumanoidCollider|OnCollisionStay||1|derived|removed|high|
+-|P|ScheduleOne.Vehicles.VehicleHumanoidCollider|Vehicle||0|derived|removed|high|
+-|F|ScheduleOne.Vision.EntityVisibility|hits||0|derived|removed|high|
+-|F|ScheduleOne.VoiceOver.VOEmitter|_defaultVODatabase||0|derived|removed|high|
+-|F|ScheduleOne.Weather.EnvironmentManager|_windVelocity||0|derived|removed|high|
+?|M|ScheduleOne.AvatarFramework.Animation.AvatarLookController|LerpTargetTransform||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|F|ScheduleOne.DevUtilities.Settings|_thisPlatformDefaultSettings||0|derived|ambiguous|high|1->4 of that shape moved at once
+?|M|ScheduleOne.Development.DevTesting|ResetCover||0|derived|ambiguous|high|2->3 of that shape moved at once
+?|M|ScheduleOne.Development.DevTesting|UpdateFill||0|derived|ambiguous|high|2->3 of that shape moved at once
+?|F|ScheduleOne.Development.DevTesting|_activationDelay||0|derived|ambiguous|high|4->2 of that shape moved at once
+?|F|ScheduleOne.Development.DevTesting|_applicationStrength||0|derived|ambiguous|high|4->2 of that shape moved at once
+?|F|ScheduleOne.Development.DevTesting|_clearKernel||0|derived|ambiguous|high|4->1 of that shape moved at once
+?|F|ScheduleOne.Development.DevTesting|_countKernel||0|derived|ambiguous|high|4->1 of that shape moved at once
+?|F|ScheduleOne.Development.DevTesting|_coverage||0|derived|ambiguous|high|4->2 of that shape moved at once
+?|F|ScheduleOne.Development.DevTesting|_pourKernel||0|derived|ambiguous|high|4->1 of that shape moved at once
+?|F|ScheduleOne.Development.DevTesting|_resetCountKernel||0|derived|ambiguous|high|4->1 of that shape moved at once
+?|F|ScheduleOne.Development.DevTesting|_updateTimer||0|derived|ambiguous|high|4->2 of that shape moved at once
+?|M|ScheduleOne.Dialogue.DialogueHandler|CreateTempLink||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|M|ScheduleOne.Dialogue.DialogueHandler|OverrideShownDialogue||0|derived|ambiguous|high|4->1 of that shape moved at once
+?|M|ScheduleOne.Dialogue.DialogueHandler|PlayReaction_Local||0|derived|ambiguous|high|4->1 of that shape moved at once
+?|M|ScheduleOne.Dialogue.DialogueHandler|PlayReaction_Networked||0|derived|ambiguous|high|4->1 of that shape moved at once
+?|M|ScheduleOne.Dialogue.DialogueHandler|ShowWorldspaceDialogue_5s||0|derived|ambiguous|high|4->1 of that shape moved at once
+?|F|ScheduleOne.Dialogue.DialogueHandler|TimePerChar||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|F|ScheduleOne.Economy.SupplierStash|locationDescription||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|M|ScheduleOne.GameTime.TimeManager|Get12HourTime||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|M|ScheduleOne.Growing.GrowContainer|RefreshSoilVisuals||0|derived|ambiguous|high|1->2 of that shape moved at once
+?|P|ScheduleOne.Interaction.InteractionManager|Interaction_SearchMask||0|derived|ambiguous|high|2->1 of that shape moved at once
+?|F|ScheduleOne.Interaction.InteractionManager|interaction_SearchMask||0|derived|ambiguous|high|2->1 of that shape moved at once
+?|M|ScheduleOne.Management.ConfigurableType|GetTypeName||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|F|ScheduleOne.Messaging.Message|messageId||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|F|ScheduleOne.Messaging.Response|text||0|derived|ambiguous|high|2->1 of that shape moved at once
+?|F|ScheduleOne.NPCs.Behaviour.VehiclePatrolBehaviour|aggressiveDrivingEnabled||0|derived|ambiguous|high|2->1 of that shape moved at once
+?|F|ScheduleOne.NPCs.Behaviour.VehiclePatrolBehaviour|consecutivePathingFailures||0|derived|ambiguous|high|1->2 of that shape moved at once
+?|F|ScheduleOne.NPCs.Billy|customerComp||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|M|ScheduleOne.NPCs.CharacterClasses.Ming|GetNameAddress||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|F|ScheduleOne.NPCs.Framework.DealerNPCData|HomeName||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|F|ScheduleOne.NPCs.Framework.SupplierNPCData|SupplierRecommendMessage||0|derived|ambiguous|high|2->1 of that shape moved at once
+?|F|ScheduleOne.NPCs.Framework.SupplierNPCData|SupplierUnlockHint||0|derived|ambiguous|high|2->1 of that shape moved at once
+?|P|ScheduleOne.NPCs.NPC|FullName||0|derived|ambiguous|high|3->3 of that shape moved at once
+?|M|ScheduleOne.NPCs.NPC|GetNameAddress||0|derived|ambiguous|high|1->3 of that shape moved at once
+?|P|ScheduleOne.NPCs.NPC|SaveFileName||0|derived|ambiguous|high|3->3 of that shape moved at once
+?|P|ScheduleOne.NPCs.NPC|SaveFolderName||0|derived|ambiguous|high|3->3 of that shape moved at once
+?|M|ScheduleOne.NPCs.NPCMovement|UpdateRagdoll||0|derived|ambiguous|high|2->1 of that shape moved at once
+?|M|ScheduleOne.NPCs.NPCMovement|UpdateRagdollStaticCounter||0|derived|ambiguous|high|2->1 of that shape moved at once
+?|M|ScheduleOne.Networking.ILobbyService|GetSessionConnectionIdentifier||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|E|ScheduleOne.Networking.ILobbyService|OnLobbyChanged||0|derived|ambiguous|high|1->6 of that shape moved at once
+?|E|ScheduleOne.Networking.ILobbyService|OnLobbyMessage||0|derived|ambiguous|high|1->3 of that shape moved at once
+?|M|ScheduleOne.Networking.Lobby|IsSessionReadyForClient||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|M|ScheduleOne.Networking.MockLobbyService|GetSessionConnectionIdentifier||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|E|ScheduleOne.Networking.MockLobbyService|OnLobbyChanged||0|derived|ambiguous|high|1->6 of that shape moved at once
+?|E|ScheduleOne.Networking.MockLobbyService|OnLobbyMessage||0|derived|ambiguous|high|1->3 of that shape moved at once
+?|M|ScheduleOne.Networking.SteamLobbyService|GetSessionConnectionIdentifier||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|E|ScheduleOne.Networking.SteamLobbyService|OnLobbyChanged||0|derived|ambiguous|high|1->6 of that shape moved at once
+?|M|ScheduleOne.Networking.SteamLobbyService|OnLobbyCreated||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|M|ScheduleOne.Networking.SteamLobbyService|OnLobbyEntered||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|E|ScheduleOne.Networking.SteamLobbyService|OnLobbyMessage||0|derived|ambiguous|high|1->3 of that shape moved at once
+?|M|ScheduleOne.Persistence.LoadManager|LoadAsClient||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|M|ScheduleOne.Persistence.LoadManager|LoadLastSave||0|derived|ambiguous|high|2->1 of that shape moved at once
+?|M|ScheduleOne.Persistence.LoadManager|SetWaitingForHostLoad||0|derived|ambiguous|high|2->1 of that shape moved at once
+?|P|ScheduleOne.Persistence.SaveManager|AccessPermissionIssueDetected||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|P|ScheduleOne.Persistence.SaveManager|BackupFolderPath||0|derived|ambiguous|high|4->2 of that shape moved at once
+?|M|ScheduleOne.Persistence.SaveManager|HasWritePermissionOnDir||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|P|ScheduleOne.Persistence.SaveManager|IndividualSavesContainerPath||0|derived|ambiguous|high|4->2 of that shape moved at once
+?|P|ScheduleOne.Persistence.SaveManager|PlayersSavePath||0|derived|ambiguous|high|4->2 of that shape moved at once
+?|P|ScheduleOne.Persistence.SaveManager|SaveName||0|derived|ambiguous|high|4->2 of that shape moved at once
+?|V|ScheduleOne.Platform.EHardwarePlatform|Desktop||0|derived|ambiguous|high|1->6 of that shape moved at once
+?|M|ScheduleOne.PlayerScripts.Player|RpcLogic___SetVisible_Networked_1140765316||0|derived|ambiguous|high|3->6 of that shape moved at once
+?|M|ScheduleOne.PlayerScripts.Player|RpcReader___Observers_SetVisible_Networked_1140765316||0|derived|ambiguous|high|2->1 of that shape moved at once
+?|M|ScheduleOne.PlayerScripts.Player|RpcReader___Observers_ShowWorldSpaceDialogue_606697822||0|derived|ambiguous|high|2->1 of that shape moved at once
+?|M|ScheduleOne.PlayerScripts.Player|RpcReader___Server_SendWorldSpaceDialogue_606697822||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|M|ScheduleOne.PlayerScripts.Player|RpcWriter___Observers_SetVisible_Networked_1140765316||0|derived|ambiguous|high|3->6 of that shape moved at once
+?|M|ScheduleOne.PlayerScripts.Player|SetVisible_Networked||0|derived|ambiguous|high|3->6 of that shape moved at once
+?|M|ScheduleOne.Product.ProductDefinition|InitializeSaveable||0|derived|ambiguous|high|1->2 of that shape moved at once
+?|P|ScheduleOne.Product.ProductDefinition|SaveFileName||0|derived|ambiguous|high|2->1 of that shape moved at once
+?|P|ScheduleOne.Product.ProductDefinition|SaveFolderName||0|derived|ambiguous|high|2->1 of that shape moved at once
+?|M|ScheduleOne.Product.ProductManager|OnMinPass||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|M|ScheduleOne.Quests.Quest|InitializeSaveable||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|P|ScheduleOne.Quests.Quest|SaveFileName||0|derived|ambiguous|high|4->3 of that shape moved at once
+?|P|ScheduleOne.Quests.Quest|SaveFolderName||0|derived|ambiguous|high|4->3 of that shape moved at once
+?|M|ScheduleOne.Quests.Quest|SetSubtitle||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|F|ScheduleOne.Quests.Quest|Subtitle||0|derived|ambiguous|high|4->3 of that shape moved at once
+?|P|ScheduleOne.Quests.Quest|Title||0|derived|ambiguous|high|4->3 of that shape moved at once
+?|P|ScheduleOne.Quests.QuestEntry|Title||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|F|ScheduleOne.Tools.SmoothedVelocityCalculator|zeroOut||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|F|ScheduleOne.UI.Handover.HandoverScreenCustomerInfoPanel|StandardsLabel||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|M|ScheduleOne.UI.HintDisplay|Hide||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|M|ScheduleOne.UI.HintDisplay|ProcessHint||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|F|ScheduleOne.UI.Phone.Delivery.DeliveryShop|MatchingShopInterfaceName||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|M|ScheduleOne.UI.Settings.IntefaceScaleSlider|OnDragEnd||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|P|ScheduleOne.UI.Settings.SensitivitySlider|_sensitivity||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|M|ScheduleOne.UI.Settings.TargetFPSSlider|OnDragEnd||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|F|ScheduleOne.Weather.DayNightController|_currentMoonRotation||0|derived|ambiguous|high|2->6 of that shape moved at once
+?|F|ScheduleOne.Weather.DayNightController|_currentSunRotation||0|derived|ambiguous|high|2->6 of that shape moved at once
+?|M|ScheduleOne.Weather.EnvironmentManager|CalculateWeatherBlendsFromVolumes||0|derived|ambiguous|high|3->1 of that shape moved at once
+?|M|ScheduleOne.Weather.EnvironmentManager|DetermineWeatherVolumeWithTarget||0|derived|ambiguous|high|3->1 of that shape moved at once
+?|M|ScheduleOne.Weather.EnvironmentManager|UpdateVolumes||0|derived|ambiguous|high|3->1 of that shape moved at once

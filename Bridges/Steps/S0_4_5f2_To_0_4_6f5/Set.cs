@@ -3227,16 +3227,24 @@ namespace Polyfill.Bridges.Steps.S0_4_5f2_To_0_4_6f5
         ///
         /// So the guard is the repair: no NPCData, or no BasicInfo behind it, answers the empty string -
         /// which is what the fields held at that moment - and everything else is the game's own FullName.
+        ///
+        /// 0.4.8 dropped FullName for <c>LongDisplayName</c>, which builds the same "first last" string out
+        /// of the same NPCData (NPC.cs:812-818 on 0.4.8f4) and throws the same way before it is set, so the
+        /// guard stays and the name it reads is whichever of the two the build has. The 0.4.8 step puts
+        /// <c>get_FullName</c> back through this same body.
         /// </remarks>
-        private static MethodDefinition EmitNpcFullName(ModuleDefinition module, TypeDefinition npc)
+        internal static MethodDefinition EmitNpcFullName(ModuleDefinition module, TypeDefinition npc)
+            => EmitNpcName(module, npc, "get_fullName");
+
+        internal static MethodDefinition EmitNpcName(ModuleDefinition module, TypeDefinition npc, string name)
         {
             var data = Getter(npc, "NPCData");
-            var full = Getter(npc, "FullName");
+            var full = Getter(npc, "FullName") ?? Getter(npc, "LongDisplayName");
             var basic = Getter(data?.ReturnType?.Resolve(), "BasicInfo");
             if (data == null || full == null || basic == null) return null;
             if (full.ReturnType.MetadataType != MetadataType.String) return null;
 
-            var method = new MethodDefinition("get_fullName",
+            var method = new MethodDefinition(name,
                 MethodAttributes.Public | MethodAttributes.HideBySig | MethodAttributes.SpecialName,
                 module.TypeSystem.String);
 

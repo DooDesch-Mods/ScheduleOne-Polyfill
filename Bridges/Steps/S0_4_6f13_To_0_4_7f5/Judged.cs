@@ -75,7 +75,8 @@ namespace Polyfill.Bridges.Steps.S0_4_6f13_To_0_4_7f5
             {
                 Assembly = "Assembly-CSharp", DeclaringType = Messaging, OldName = "ReceiveMessage", ParameterCount = 3,
                 Because = "0.4.6's ReceiveMessage was the ObserversRpc that delivered a message on every client; its "
-                        + "0.4.7 successor is SendMessage_Client(m, notify, id) (MessagingManager.cs:93 on 0.4.7f6). "
+                        + "0.4.7 successor is SendMessage_Client(m, notify, id) (MessagingManager.cs:93 on 0.4.7f6), "
+                        + "and 0.4.8 put a delay before the flag, given 0 here (MessagingManager.cs:110 on 0.4.8f4). "
                         + ByConversation,
                 Emit = (module, manager) => EmitDeliverToNpc(module, manager, "ReceiveMessage", "SendMessage_Client"),
             },
@@ -84,7 +85,8 @@ namespace Polyfill.Bridges.Steps.S0_4_6f13_To_0_4_7f5
                 Assembly = "Assembly-CSharp", DeclaringType = Messaging, OldName = "SendMessage", ParameterCount = 3,
                 Because = "0.4.6's SendMessage was the ServerRpc that fanned a message out through ReceiveMessage; its "
                         + "0.4.7 successor is SendMessage_Server(m, notify, id), which calls SendMessage_Client "
-                        + "(MessagingManager.cs:86, :242 on 0.4.7f6). " + ByConversation,
+                        + "(MessagingManager.cs:86, :242 on 0.4.7f6), and 0.4.8 put a delay before the flag, given 0 "
+                        + "here (MessagingManager.cs:103 on 0.4.8f4). " + ByConversation,
                 Emit = (module, manager) => EmitDeliverToNpc(module, manager, "SendMessage", "SendMessage_Server"),
             },
 
@@ -298,7 +300,12 @@ namespace Polyfill.Bridges.Steps.S0_4_6f13_To_0_4_7f5
             var npc = getNpc?.ReturnType?.Resolve();
             var getConversation = Getter(npc, "MSGConversation");
             var getId = Getter(getConversation?.ReturnType?.Resolve(), "ConversationId");
-            var send = Method(manager, successor, 3);
+            // 0.4.8 put a delay between the message and the flag: SendMessage_Server(m, delay, notify, id) and
+            // SendMessage_Client the same (MessagingManager.cs:103, :110 on 0.4.8f4). 0.4.7 delivered at once,
+            // so the delay passed there is 0, the value MSGConversation.SendMessage defaults it to.
+            var send = Method(manager, successor, 3) ?? Method(manager, successor, 4);
+            bool delayed = send?.Parameters.Count == 4;
+            if (delayed && send.Parameters[1].ParameterType.MetadataType != MetadataType.Single) return null;
             if (getNpc == null || !getNpc.IsStatic || getConversation == null || getId == null || send == null)
                 return null;
 
@@ -333,6 +340,7 @@ namespace Polyfill.Bridges.Steps.S0_4_6f13_To_0_4_7f5
             // this.<successor>(m, notify, c.ConversationId);
             il.Append(found);
             il.Emit(OpCodes.Ldarg, message);
+            if (delayed) il.Emit(OpCodes.Ldc_R4, 0f);
             il.Emit(OpCodes.Ldarg, notify);
             il.Emit(OpCodes.Ldloc, conversation);
             il.Emit(OpCodes.Call, getId);

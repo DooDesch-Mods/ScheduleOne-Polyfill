@@ -62,6 +62,41 @@ namespace Polyfill.Contract
                 Because = "0.4.7's SetMovementSpeed(normalizedSpeed) is the game's; the three-argument form "
                         + "beside it is the one Polyfill puts back for callers",
             },
+            new Entry
+            {
+                Type = "Il2CppScheduleOne.Persistence.LoadManager",
+                Name = "ExitToMenu",
+                Parameters = new[] { "SaveInfo", "Data", "Boolean" },
+                Because = "0.4.7 had one ExitToMenu(SaveInfo, MainMenuPopup.Data, bool) (LoadManager.cs:890 on "
+                        + "0.4.7f12) and a patch on it may name all three arguments; 0.4.8 has the body in a private "
+                        + "ExitToMenu(SaveInfo, bool) (LoadManager.cs:885-900 on 0.4.8f4), so the patch goes on the "
+                        + "old form Polyfill puts back and runs from there whenever the game exits to the menu",
+            },
+            new Entry
+            {
+                Type = "Il2CppScheduleOne.Persistence.LoadManager",
+                Name = "StartGame",
+                Parameters = new[] { "SaveInfo", "Boolean" },
+                Because = "0.4.8's StartGame(SaveInfo, bool useTugboat) is the game's (LoadManager.cs:337 on 0.4.8f4) "
+                        + "and the one every load goes through; the three-argument form beside it is the one Polyfill "
+                        + "puts back for callers",
+            },
+            new Entry
+            {
+                Type = "Il2CppScheduleOne.Messaging.MSGConversation",
+                Name = "SendMessage",
+                Parameters = new[] { "Message", "Single", "Boolean", "Boolean" },
+                Because = "0.4.8's SendMessage(Message, float, bool, bool) is the game's (MSGConversation.cs:425 on "
+                        + "0.4.8f4); the three-argument form beside it is the one Polyfill puts back for callers",
+            },
+            new Entry
+            {
+                Type = "Il2CppScheduleOne.Messaging.MSGConversation",
+                Name = "CreateSendableMessage",
+                Parameters = new[] { "ResolvableText" },
+                Because = "0.4.8's CreateSendableMessage(ResolvableText) is the game's (MSGConversation.cs:728 on "
+                        + "0.4.8f4); the string form beside it is the one Polyfill puts back for callers",
+            },
         };
 
         /// <summary>The entry for this name on this type, or null.</summary>

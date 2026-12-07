@@ -43,6 +43,7 @@ namespace Polyfill.Report
             // times. Every mod ASSEMBLY is already loaded at this moment, so the type is findable - what
             // is not available yet is the game, which is why an early fix may only read metadata.
             ModFixes.Fixes.RunEarly(LoggerInstance);
+            ModFixes.PatchesOnFoldedCode.GuardAtFirstScene(LoggerInstance);
 
             if (ReportReader.Mods.Count == 0)
             {
