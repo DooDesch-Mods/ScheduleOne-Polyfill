@@ -184,6 +184,36 @@ namespace Polyfill.Contract
                         + "in 0.4.2f4 (s1-codearchiver ac4c2cb); on 0.4.7f12 it is the loop that walks the "
                         + "employee to the rack and starts the work (StartDryingRackBehaviour.cs:76)",
             },
+
+            // The two Steam callbacks lost their "On" when 0.4.8 gave the service events of the same names
+            // (OnLobbyCreated, OnLobbyEntered... are events on 0.4.8f4). Same parameter, same first lines.
+            new Entry
+            {
+                Type = "Il2CppScheduleOne.Networking.SteamLobbyService",
+                OldName = "OnLobbyCreated",
+                NewName = "LobbyCreated",
+                Because = "0.4.7f12 OnLobbyCreated(LobbyCreated_t result) handled Steam's lobby-created callback "
+                        + "(SteamLobbyService.cs:200); 0.4.8f4 LobbyCreated(LobbyCreated_t result) is the same "
+                        + "handler, starting with the same \"Lobby created\" log (SteamLobbyService.cs:214)",
+            },
+            new Entry
+            {
+                Type = "Il2CppScheduleOne.Networking.SteamLobbyService",
+                OldName = "OnLobbyEntered",
+                NewName = "LobbyEntered",
+                Because = "0.4.7f12 OnLobbyEntered(LobbyEnter_t result) handled Steam's lobby-entered callback and "
+                        + "checked the version key (SteamLobbyService.cs:222); 0.4.8f4 LobbyEntered(LobbyEnter_t "
+                        + "result) does the same (SteamLobbyService.cs:239)",
+            },
+            new Entry
+            {
+                Type = "Il2CppScheduleOne.Persistence.LoadManager",
+                OldName = "LoadAsClient",
+                NewName = "JoinGame",
+                Because = "0.4.7f12 LoadAsClient(string steamId64) joined the host's game (LoadManager.cs:693); 0.4.8f4 "
+                        + "JoinGame(string joinCode) has the same body, and Lobby calls it with the lobby owner's "
+                        + "Steam ID (LoadManager.cs:691, Lobby.cs:308)",
+            },
         };
 
         /// <summary>What this name became on the type, or null when nothing is on record.</summary>

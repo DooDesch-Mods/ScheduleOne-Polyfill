@@ -54,6 +54,15 @@ namespace Polyfill.ModFixes
             /// <summary>What every caller of the old method passed, given the parameter's type.</summary>
             internal Func<Type, object> Value;
 
+            /// <summary>Old parameter names a patch may use, and the game's name for the same argument now.</summary>
+            internal Dictionary<string, string> Renamed;
+
+            /// <summary>
+            /// The game builds before the change still have only the old form, so a missing new form there is
+            /// the expected state and not a fault.
+            /// </summary>
+            internal bool NewFormOnlyOnLaterBuilds;
+
             internal string Because;
         }
 
@@ -117,6 +126,22 @@ namespace Polyfill.ModFixes
                 Dropped = "startKinematic",
                 Value = _ => false,
                 Because = "0.4.7 creates every item as a physics object, which is the old call with false",
+            },
+
+            // 0.4.8 took the popup out of ExitToMenu and renamed preventLeaveLobby to stayInLobby: the body went
+            // into a private ExitToMenu(autoLoadSave, stayInLobby) that ExitToMenu(bool) and
+            // ExitToMenuAndLoadSave both call (LoadManager.cs:885-900 on 0.4.8f4). NACops 2.1.3 runs its cleanup
+            // from a prefix on the old form that names all three arguments.
+            new Entry
+            {
+                Type = "Il2CppScheduleOne.Persistence.LoadManager",
+                Name = "ExitToMenu",
+                StandInArity = 3,
+                Dropped = "mainMenuPopup",
+                Value = _ => null,
+                Renamed = new Dictionary<string, string> { ["preventLeaveLobby"] = "stayInLobby" },
+                NewFormOnlyOnLaterBuilds = true,
+                Because = "0.4.8 shows no popup on the way out, which is the old call without one",
             },
         };
 
@@ -187,6 +212,11 @@ namespace Polyfill.ModFixes
                     log.Msg($"[fix] {Id}: {label}: no mod needed the old form, so nothing patches it.");
                     continue;
                 }
+                if (real == null && entry.NewFormOnlyOnLaterBuilds)
+                {
+                    log.Msg($"[fix] {Id}: {label}: this build still calls the old form, so there is nothing to relay.");
+                    continue;
+                }
                 if (real == null) { log.Warning($"[fix] {Id}: {label}: the method the game calls now is not here."); continue; }
 
                 var droppedParameter = standIn.GetParameters().FirstOrDefault(p => p.Name == entry.Dropped);
@@ -248,6 +278,7 @@ namespace Polyfill.ModFixes
             if (info == null) { _log.Msg($"[fix] patches-on-dropped-arguments: {label}: nothing patches the old form."); return false; }
 
             var names = new HashSet<string>(relay.RealNames, StringComparer.Ordinal) { "__instance", relay.Entry.Dropped };
+            if (relay.Entry.Renamed != null) names.UnionWith(relay.Entry.Renamed.Keys);
             for (int i = 0; i < relay.Entry.StandInArity; i++) names.Add("__" + i);   // by position, as Harmony allows
             void Take(IEnumerable<HarmonyLib.Patch> patches, List<MethodInfo> into, string kind)
             {
@@ -360,6 +391,7 @@ namespace Polyfill.ModFixes
                 if (position == relay.DroppedPosition) return -1;
                 return position < relay.DroppedPosition ? position : position - 1;
             }
+            if (relay.Entry.Renamed != null && relay.Entry.Renamed.TryGetValue(name, out string now)) name = now;
             int at = Array.IndexOf(relay.RealNames, name);
             return at < 0 ? -2 : at;
         }

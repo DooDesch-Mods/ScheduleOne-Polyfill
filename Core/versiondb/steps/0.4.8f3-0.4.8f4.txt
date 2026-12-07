@@ -1,0 +1,10 @@
+# polyfill-versiondb 1
+# from=0.4.8f3
+# to=0.4.8f4
+# counts=R:1 -:3 ?:1
+# op|kind|type|from|to|arity|origin|rule|confidence|note
+R|F|ScheduleOne.AvatarFramework.Animation.AvatarLookController|defaultIKWeight|_defaultIKWeight|0|derived|name-underscore|high|
+-|F|ScheduleOne.AvatarFramework.Animation.AvatarLookController|LookForwardTarget||0|derived|removed|high|
+-|F|ScheduleOne.UI.NotificationsManager|coroutines||0|derived|removed|high|
+-|F|ScheduleOne.UI.NotificationsManager|entries||0|derived|removed|high|
+?|F|ScheduleOne.AvatarFramework.Animation.AvatarLookController|AimIKWeight||0|derived|ambiguous|high|1->1 of that shape moved at once

@@ -309,7 +309,8 @@ namespace Polyfill.Bridges.Steps.S0_4_6f13_To_0_4_7f5
                         + "(MSGConversation.cs:111-119, MessagingManager.cs:78-88 on 0.4.6f13); 0.4.7 builds it "
                         + "from the NPC's contact info and registers it under an id, and names that id after "
                         + "the NPC's network object (MSGConversation.cs:113-120, MessagingManager.cs:67-78, "
-                        + "NPC.cs:618 on 0.4.7f6)",
+                        + "NPC.cs:618 on 0.4.7f6); 0.4.8 builds the contact from its parts and passes the NPC "
+                        + "to the conversation too (NPC.cs:607 on 0.4.8f4)",
                 Emit = EmitConversationForNpc,
             },
 
@@ -557,7 +558,8 @@ namespace Polyfill.Bridges.Steps.S0_4_6f13_To_0_4_7f5
                 Because = "0.4.7 has no SendTextMessage; 0.4.6's sent new Message(message, ESenderType.Other, "
                         + "endOfGroup: true) through the NPC's conversation (NPC.cs:415-418 on 0.4.6f13), and "
                         + "0.4.7's conversation still takes that message (MSGConversation.SendMessage), so the "
-                        + "old call does the same",
+                        + "old call does the same; on 0.4.8 the text goes in as a literal ResolvableText and "
+                        + "SendMessage gets no delay (Message.cs:39-45, MSGConversation.cs:425 on 0.4.8f4)",
                 Emit = EmitSendTextMessage,
             },
 
@@ -823,20 +825,39 @@ namespace Polyfill.Bridges.Steps.S0_4_6f13_To_0_4_7f5
         /// <remarks>
         /// Nothing when the NPC has no conversation yet - 0.4.7 assigns one once the local player exists
         /// (NPC.CreateMessageConversationWhenLocalPlayerExists), and a text sent before that has nowhere to go.
+        ///
+        /// 0.4.8 built the same call out of different parts: the message holds a ResolvableText, made from
+        /// the string as a literal, and <c>new Message(text, sender)</c> already ends its group
+        /// (Message.cs:39-45 on 0.4.8f4); SendMessage took a delay before the flags, which 0.4.7 did not
+        /// have and which is 0 here (MSGConversation.cs:425).
         /// </remarks>
         private static MethodDefinition EmitSendTextMessage(ModuleDefinition module, TypeDefinition npc)
         {
             var getConversation = Getter(npc, "MSGConversation");
             var conversation = getConversation?.ReturnType?.Resolve();
             var send = Method(conversation, "SendMessage", 3);
-            var message = send?.Parameters[0].ParameterType.Resolve();
+            bool resolvable = false;
+            if (send == null)
+            {
+                send = Method(conversation, "SendMessage", 4);
+                if (send == null || send.Parameters[1].ParameterType.MetadataType != MetadataType.Single) return null;
+                resolvable = true;
+            }
+            var message = send.Parameters[0].ParameterType.Resolve();
+            var literal = resolvable ? S0_4_7f12_To_0_4_8f3.Text.Literal(module) : default;
             MethodDefinition create = null;
             if (message != null)
                 foreach (var candidate in message.Methods)
-                    if (candidate.IsConstructor && !candidate.IsStatic && candidate.Parameters.Count == 4
+                {
+                    if (!candidate.IsConstructor || candidate.IsStatic) continue;
+                    if (!resolvable && candidate.Parameters.Count == 4
                         && candidate.Parameters[0].ParameterType.MetadataType == MetadataType.String)
                     { create = candidate; break; }
-            if (getConversation == null || send == null || create == null) return null;
+                    if (resolvable && literal.wrap != null && candidate.Parameters.Count == 2
+                        && candidate.Parameters[0].ParameterType.FullName == literal.wrap.DeclaringType.FullName)
+                    { create = candidate; break; }
+                }
+            if (getConversation == null || create == null) return null;
 
             var method = new MethodDefinition("SendTextMessage",
                 MethodAttributes.Public | MethodAttributes.HideBySig, module.TypeSystem.Void);
@@ -856,10 +877,21 @@ namespace Polyfill.Bridges.Steps.S0_4_6f13_To_0_4_7f5
             il.Emit(OpCodes.Pop);
             il.Emit(OpCodes.Ret);
             il.Append(have);
-            il.Emit(OpCodes.Ldc_I4_1);                                   // ESenderType.Other
-            il.Emit(OpCodes.Ldc_I4_1);                                   // _endOfGroup: true, as 0.4.6 passed
-            il.Emit(OpCodes.Ldc_I4_M1);                                  // _messageId: -1
-            il.Emit(OpCodes.Newobj, create);
+            if (resolvable)
+            {
+                // new Message(new ResolvableText(Arg.Literal.Create(message)), ESenderType.Other), 0f
+                S0_4_7f12_To_0_4_8f3.Text.Wrap(module, il, literal);
+                il.Emit(OpCodes.Ldc_I4_1);                               // ESenderType.Other
+                il.Emit(OpCodes.Newobj, create);
+                il.Emit(OpCodes.Ldc_R4, 0f);                             // delay: none, as before 0.4.8
+            }
+            else
+            {
+                il.Emit(OpCodes.Ldc_I4_1);                               // ESenderType.Other
+                il.Emit(OpCodes.Ldc_I4_1);                               // _endOfGroup: true, as 0.4.6 passed
+                il.Emit(OpCodes.Ldc_I4_M1);                              // _messageId: -1
+                il.Emit(OpCodes.Newobj, create);
+            }
             il.Emit(OpCodes.Ldc_I4_1);                                   // notify: true
             il.Emit(OpCodes.Ldc_I4_1);                                   // network: true
             il.Emit(send.IsVirtual ? OpCodes.Callvirt : OpCodes.Call, send);
@@ -1167,6 +1199,7 @@ namespace Polyfill.Bridges.Steps.S0_4_6f13_To_0_4_7f5
                 if (candidate.IsConstructor && candidate.Parameters.Count == 2
                     && candidate.Parameters[0].ParameterType.FullName == contact?.FullName)
                     target = candidate;
+            if (fromData == null && target == null) return EmitConversationForNpc048(module, conversation, npc, contact);
             var setName = Method(contact, "set__name", 1);
             if (npc == null || getData == null || fromData == null || target == null || setName == null) return null;
 
@@ -1213,6 +1246,98 @@ namespace Polyfill.Bridges.Steps.S0_4_6f13_To_0_4_7f5
             il.Emit(OpCodes.Call, module.ImportReference(toText));
             il.Emit(OpCodes.Call, module.ImportReference(concat));
             // : this(info, id)
+            il.Emit(OpCodes.Call, module.ImportReference(target));
+            il.Emit(OpCodes.Ret);
+            return method;
+        }
+
+        /// <summary>
+        /// The same conversation on 0.4.8, which builds the contact from its parts and hands the NPC to the
+        /// conversation itself.
+        /// </summary>
+        /// <remarks>
+        /// 0.4.8 dropped <c>MessageContactInfo(NPCData)</c> and gave the conversation the NPC as a second
+        /// argument. Its own NPCs are built as <c>new MSGConversation(new MessageContactInfo(LongDisplayName,
+        /// ID, MugshotSprite, NPCData.Messaging.ConversationCanBeHidden,
+        /// NPCData.Relationship.DisplayRelationshipValue), this, "messageconversation_" + ObjectId)</c>
+        /// (NPC.cs:607 on 0.4.8f4), and so is this one, with the contact name the old constructor was given
+        /// in place of LongDisplayName.
+        /// </remarks>
+        private static MethodDefinition EmitConversationForNpc048(ModuleDefinition module, TypeDefinition conversation,
+                                                                  TypeDefinition npc, TypeDefinition contact)
+        {
+            MethodDefinition build = null, target = null;
+            foreach (var candidate in contact?.Methods ?? new Mono.Collections.Generic.Collection<MethodDefinition>())
+                if (candidate.IsConstructor && candidate.Parameters.Count == 5) build = candidate;
+            foreach (var candidate in conversation.Methods)
+                if (candidate.IsConstructor && candidate.Parameters.Count == 3
+                    && candidate.Parameters[0].ParameterType.FullName == contact?.FullName
+                    && candidate.Parameters[1].ParameterType.FullName == npc?.FullName)
+                    target = candidate;
+            var getId = Getter(npc, "ID");
+            var getMugshot = Getter(npc, "MugshotSprite");
+            var getData = Getter(npc, "NPCData");
+            var data = getData?.ReturnType.Resolve();
+            var getMessaging = Getter(data, "Messaging");
+            var getHidden = Getter(getMessaging?.ReturnType.Resolve(), "ConversationCanBeHidden");
+            var getRelationship = Getter(data, "Relationship");
+            var getDisplay = Getter(getRelationship?.ReturnType.Resolve(), "DisplayRelationshipValue");
+            if (build == null || target == null || getId == null || getMugshot == null || getHidden == null
+                || getDisplay == null) return null;
+
+            TypeReference behaviour = null, networkObject = null;
+            foreach (var reference in module.GetTypeReferences())
+            {
+                if (reference.FullName == "Il2CppFishNet.Object.NetworkBehaviour") behaviour = reference;
+                if (reference.FullName == "Il2CppFishNet.Object.NetworkObject") networkObject = reference;
+            }
+            if (behaviour == null || networkObject == null) return null;
+            var getNetworkObject = new MethodReference("get_NetworkObject", networkObject, behaviour) { HasThis = true };
+            var getObjectId = new MethodReference("get_ObjectId", module.TypeSystem.Int32, networkObject) { HasThis = true };
+            var toText = new MethodReference("ToString", module.TypeSystem.String, module.TypeSystem.Int32) { HasThis = true };
+            var concat = new MethodReference("Concat", module.TypeSystem.String, module.TypeSystem.String);
+            concat.Parameters.Add(new ParameterDefinition(module.TypeSystem.String));
+            concat.Parameters.Add(new ParameterDefinition(module.TypeSystem.String));
+
+            var method = new MethodDefinition(".ctor",
+                MethodAttributes.Public | MethodAttributes.HideBySig | MethodAttributes.SpecialName
+                | MethodAttributes.RTSpecialName, module.TypeSystem.Void);
+            method.Parameters.Add(new ParameterDefinition("_npc", ParameterAttributes.None, module.ImportReference(npc)));
+            method.Parameters.Add(new ParameterDefinition("_contactName", ParameterAttributes.None, module.TypeSystem.String));
+            var id = new VariableDefinition(module.TypeSystem.Int32);
+            method.Body.Variables.Add(id);
+            method.Body.InitLocals = true;
+
+            var il = method.Body.GetILProcessor();
+            il.Emit(OpCodes.Ldarg_0);
+            // new MessageContactInfo(contactName, npc.ID, npc.MugshotSprite,
+            //     npc.NPCData.Messaging.ConversationCanBeHidden, npc.NPCData.Relationship.DisplayRelationshipValue)
+            il.Emit(OpCodes.Ldarg_2);
+            il.Emit(OpCodes.Ldarg_1);
+            il.Emit(OpCodes.Callvirt, module.ImportReference(getId));
+            il.Emit(OpCodes.Ldarg_1);
+            il.Emit(OpCodes.Callvirt, module.ImportReference(getMugshot));
+            il.Emit(OpCodes.Ldarg_1);
+            il.Emit(OpCodes.Callvirt, module.ImportReference(getData));
+            il.Emit(OpCodes.Callvirt, module.ImportReference(getMessaging));
+            il.Emit(OpCodes.Callvirt, module.ImportReference(getHidden));
+            il.Emit(OpCodes.Ldarg_1);
+            il.Emit(OpCodes.Callvirt, module.ImportReference(getData));
+            il.Emit(OpCodes.Callvirt, module.ImportReference(getRelationship));
+            il.Emit(OpCodes.Callvirt, module.ImportReference(getDisplay));
+            il.Emit(OpCodes.Newobj, module.ImportReference(build));
+            // npc
+            il.Emit(OpCodes.Ldarg_1);
+            // "messageconversation_" + npc.NetworkObject.ObjectId
+            il.Emit(OpCodes.Ldstr, "messageconversation_");
+            il.Emit(OpCodes.Ldarg_1);
+            il.Emit(OpCodes.Callvirt, module.ImportReference(getNetworkObject));
+            il.Emit(OpCodes.Callvirt, module.ImportReference(getObjectId));
+            il.Emit(OpCodes.Stloc, id);
+            il.Emit(OpCodes.Ldloca_S, id);
+            il.Emit(OpCodes.Call, module.ImportReference(toText));
+            il.Emit(OpCodes.Call, module.ImportReference(concat));
+            // : this(info, npc, id)
             il.Emit(OpCodes.Call, module.ImportReference(target));
             il.Emit(OpCodes.Ret);
             return method;
