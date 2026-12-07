@@ -130,7 +130,7 @@ namespace Polyfill.Check
             foreach (var type in _types.Chain(declaring))
             {
                 var hits = NameHeuristics.ForMethod(type, wanted.Name, wanted)
-                    .Select(h => (h.NewName, h.Rule)).Concat(AccessorsOfFields(type, wanted.Name))
+                    .Select(h => (h.NewName, h.Rule)).Concat(AccessorsOfFields(type, wanted))
                     .Where(h => !_types.LacksAccessor(type, h.NewName)).ToList();
                 if (hits.Count == 1) return $"spelling: forwarded to {hits[0].NewName} [{hits[0].Rule}]";
                 if (hits.Count > 1) break;
@@ -185,17 +185,41 @@ namespace Polyfill.Check
         /// the field and not the accessor, and without this the checker called that call open while the
         /// player's game forwards it.
         /// </remarks>
-        private static IEnumerable<(string NewName, string Rule)> AccessorsOfFields(TypeDefinition type, string wanted)
+        private static IEnumerable<(string NewName, string Rule)> AccessorsOfFields(TypeDefinition type, MethodReference call)
         {
+            string wanted = call.Name;
             if (!wanted.StartsWith("get_", StringComparison.Ordinal) && !wanted.StartsWith("set_", StringComparison.Ordinal))
                 yield break;
             string prefix = wanted.Substring(0, 4);
             foreach (var field in type.Fields)
             {
                 string accessor = prefix + field.Name;
-                if (accessor != wanted && NameHeuristics.IsNameVariant(wanted, accessor, out string rule))
+                if (accessor != wanted && NameHeuristics.IsNameVariant(wanted, accessor, out string rule)
+                    && SameValueType(call, field))
                     yield return (accessor, rule);
             }
+        }
+
+        /// <summary>
+        /// False when the call's value is a System type and the field holds something else.
+        /// </summary>
+        /// <remarks>
+        /// The plugin does not forward an accessor onto a field of another type. 0.4.8 turned the item's
+        /// string Name into a LocalizedString _name, and without this the checker called set_Name forwarded to
+        /// set__name while the player's game threw MissingMethodException there. Only System types are
+        /// compared: the dump spells game types the game's way and a mod the interop way, and judging those
+        /// here would turn real forwards into open names.
+        /// </remarks>
+        private static bool SameValueType(MethodReference call, FieldDefinition field)
+        {
+            var value = call.Name.StartsWith("set_", StringComparison.Ordinal)
+                ? (call.Parameters.Count == 1 ? call.Parameters[0].ParameterType : null)
+                : call.ReturnType;
+            string wanted = value?.FullName;
+            if (wanted == null || !wanted.StartsWith("System.", StringComparison.Ordinal)) return true;
+            string held = field.FieldType?.FullName ?? "";
+            if (held.StartsWith("Il2Cpp", StringComparison.Ordinal)) held = held.Substring(6);
+            return held == wanted;
         }
 
         /// <summary>The version history's answer, spelled the way the plugin's AliasDb spells it.</summary>

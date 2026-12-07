@@ -129,6 +129,17 @@ namespace Polyfill.Check
                     return 2;
                 }
                 game[read.Assembly.Name.Name] = read;
+
+                // The dump is named after the game's assembly (ScheduleOne.Core, FishNet.Runtime), and an
+                // IL2CPP mod names the interop one, which carries an Il2Cpp prefix for every assembly but
+                // Assembly-CSharp and Unity's own. Without the second key every reference into those
+                // assemblies was skipped as "not the game", and BaseItemDefinition.set_Name, gone in 0.4.8,
+                // read as fine while it threw in every mod that names an item.
+                string dumped = read.Assembly.Name.Name;
+                if (!dumped.StartsWith("Il2Cpp", StringComparison.Ordinal)
+                    && !dumped.StartsWith("Assembly-CSharp", StringComparison.Ordinal)
+                    && !dumped.StartsWith("Unity", StringComparison.Ordinal))
+                    game["Il2Cpp" + dumped] = read;
             }
 
             if (game.Count == 0)

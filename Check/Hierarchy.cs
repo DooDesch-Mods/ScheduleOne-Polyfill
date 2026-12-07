@@ -23,7 +23,9 @@ namespace Polyfill.Check
 
         internal Hierarchy(IEnumerable<AssemblyDefinition> assemblies, IEnumerable<string> dumpFiles)
         {
-            foreach (var assembly in assemblies)
+            // The report lists one dump under two names (ScheduleOne.Core and Il2CppScheduleOne.Core); counted
+            // twice, every type in it had two homes by simple name and no longer read as "moved".
+            foreach (var assembly in assemblies.Distinct())
                 foreach (var type in assembly.MainModule.Types)
                     Add(type);
 
