@@ -90,6 +90,18 @@ namespace Polyfill.ModFixes
         private static readonly Dictionary<MethodBase, PatchStats> Stats = new();
         private static readonly IntPtr AnyObject = new IntPtr(-1);
 
+        /// <summary>
+        /// Stands in for the class of a call whose first word is no class IL2CPP knows: a struct's <c>this</c>
+        /// points at the struct's fields, so what is read there is data, and no runtime call may be given it.
+        /// </summary>
+        private static readonly IntPtr NotAnObject = new IntPtr(-2);
+
+        /// <summary>Every class in every loaded image, read with the shared functions; never written after that.</summary>
+        private static HashSet<IntPtr> _known;
+
+        /// <summary>Native function -> every method compiled to it, for the functions in <see cref="_shared"/>.</summary>
+        private static Dictionary<IntPtr, List<IntPtr>> _sharedMethods;
+
         /// <summary>A patch stood down this many times without once running for its own class is reported.</summary>
         private const int WarnAfterStandDowns = 100;
 
@@ -117,6 +129,40 @@ namespace Polyfill.ModFixes
             return guarded > 0 || Folded.Count > 0;
         }
 
+        /// <summary>
+        /// Guard the patches already in place as the first scene loads, before any mod's scene code runs.
+        /// </summary>
+        /// <remarks>
+        /// The fix itself runs once prefabs are live, and on 0.4.8f4 that is too late: NPC.ShouldSave is one
+        /// function with 70 other methods there, S1API 3.2.5 prefixes it and reads <c>__instance.gameObject</c>,
+        /// and the first foreign call during the Bootstrap scene (a pourable instantiated by SuperGrow) handed it
+        /// another class's object and killed the process in coreclr. Every mod's own patches are applied by
+        /// then, so guarding at the first scene load covers them; the fix's own run later only adds the rest.
+        /// </remarks>
+        internal static void GuardAtFirstScene(MelonLogger.Instance log)
+        {
+            MelonEvents.OnSceneWasLoaded.Subscribe((_, scene) =>
+            {
+                if (Fixes.IsOff("patches-on-folded-code"))
+                {
+                    log.Msg("[fix] patches-on-folded-code is off, so patches on shared code are not guarded at the first scene.");
+                    return;
+                }
+                try
+                {
+                    _log ??= log;
+                    _harmony ??= new HarmonyLib.Harmony(HarmonyId);
+                    int guarded = new PatchesOnFoldedCode().Guard();
+                    log.Msg($"[fix] patches-on-folded-code: {guarded} mod patch(es) on shared code guarded as {scene} loaded.");
+                }
+                catch (Exception e)
+                {
+                    log.Error("[fix] patches-on-folded-code: could not guard patches at the first scene; they are guarded "
+                            + "once the game is up, and a call before that can still reach a foreign object: " + e);
+                }
+            }, int.MinValue, true);
+        }
+
         private int Guard()
         {
             var candidates = new List<(MethodBase method, IntPtr function, IntPtr klass)>();
@@ -140,17 +186,34 @@ namespace Polyfill.ModFixes
             int guarded = 0;
             foreach (var (method, function, klass) in candidates)
             {
+                string label = method.DeclaringType.Name + "." + method.Name;
                 if (!_shared.TryGetValue(function, out var classes)) continue;
                 var foreign = classes.FirstOrDefault(other => other != klass && !IL2CPP.il2cpp_class_is_assignable_from(klass, other));
                 if (foreign == IntPtr.Zero) continue;   // folded only within its own class hierarchy
 
-                string label = method.DeclaringType.Name + "." + method.Name;
                 if (classes.Any(other => other != klass && IL2CPP.il2cpp_class_is_valuetype(other)))
                 {
-                    // A struct method's `this` is a pointer into the struct, not an object: its first word is not a class.
-                    ReportOnce(label, $"{label} shares its code with a struct's method, whose object cannot be told from a class's; "
-                                    + "mod patches on it are left to run for every caller.");
-                    continue;
+                    var structs = string.Join(", ", _sharedMethods != null && _sharedMethods.TryGetValue(function, out var all)
+                        ? all.Where(m => IL2CPP.il2cpp_class_is_valuetype(IL2CPP.il2cpp_method_get_class(m))).Select(MethodName).Take(5)
+                        : Enumerable.Empty<string>());
+
+                    // Il2CppInterop's trampoline wraps every object argument before any prefix runs, so a struct's
+                    // call with an argument that is no object kills the process where no guard can stand it down.
+                    // Only where it was seen to: 0.4.7f12 runs S1API's patch on LoadingDock.SetStaticOccupant through
+                    // the same kind of shared code and plays, 0.4.8f4 dies in il2cpp_object_get_class as the main
+                    // scene loads, and plays once that patch is off.
+                    if (StructArgumentsCrash()
+                        && method.GetParameters().Any(p => !p.ParameterType.IsValueType && !p.ParameterType.IsByRef))
+                    {
+                        RemoveModPatches(method, label, $"a struct's method ({structs}) runs it with arguments read from the struct");
+                        continue;
+                    }
+
+                    // A struct method's `this` is a pointer into the struct, not an object: its first word is data.
+                    // Enter only accepts a first word that is a class IL2CPP listed, so a struct's call stands down.
+                    // On 0.4.8f4 NPC.ShouldSave is such a function, and S1API's prefix on it took the process down.
+                    _log.Msg($"[fix] {Id}: {label} shares its code with a struct's method ({structs}); "
+                           + "a call whose object is not of a known class counts as foreign.");
                 }
                 try
                 {
@@ -200,6 +263,64 @@ namespace Polyfill.ModFixes
                 }
             }
             return guarded;
+        }
+
+        private static bool? _structArgumentsCrash;
+
+        /// <summary>True on the builds where a struct's call through a patched object method crashed Il2CppInterop.</summary>
+        private static bool StructArgumentsCrash()
+        {
+            if (_structArgumentsCrash is { } known) return known;
+            string game = "";
+            try { game = UnityEngine.Application.version; }
+            catch (Exception e) { _log?.Warning($"[fix] patches-on-folded-code: could not read the game version ({e.Message}); patches on code shared with a struct stay."); }
+            bool crash = Polyfill.Contract.VersionRange.TryParse(">=0.4.8", out var range, out string problem) && range.Allows(game);
+            if (problem != null) _log?.Error($"[fix] patches-on-folded-code: the range >=0.4.8 does not parse ({problem}).");
+            _structArgumentsCrash = crash;
+            return crash;
+        }
+
+        private static string MethodName(IntPtr method)
+        {
+            try
+            {
+                return ClassName(IL2CPP.il2cpp_method_get_class(method)) + "."
+                     + (Marshal.PtrToStringAnsi(IL2CPP.il2cpp_method_get_name(method)) ?? "?");
+            }
+            catch (Exception e)
+            {
+                ReportOnce("methodname", $"could not read a method name ({e.GetType().Name}: {e.Message}); logged as \"?\".");
+                return "?";
+            }
+        }
+
+        /// <summary>Takes every other mod's patch off a method no guard can make safe, and says whose and why.</summary>
+        private static void RemoveModPatches(MethodBase method, string label, string clash)
+        {
+            var info = HarmonyLib.Harmony.GetPatchInfo(method);
+            if (info == null) return;
+            var patches = info.Prefixes.Concat(info.Postfixes).Concat(info.Finalizers).Concat(info.Transpilers)
+                              .Where(p => p.owner != HarmonyId).ToList();
+            foreach (var patch in patches)
+            {
+                try
+                {
+                    _harmony.Unpatch(method, patch.PatchMethod);
+                    _log.Warning($"[fix] patches-on-folded-code: removed {patch.owner}'s {patch.PatchMethod.DeclaringType?.Name}."
+                               + $"{patch.PatchMethod.Name} from {label}. IL2CPP runs {label} as one function with other "
+                               + $"methods, and {clash}, which crashes the game before any patch could tell the calls apart. "
+                               + $"Please report this to the author of {patch.owner}.");
+                }
+                catch (Exception e)
+                {
+                    _log.Error($"[fix] patches-on-folded-code: could not remove {patch.owner}'s patch from {label} ({clash}); "
+                             + $"the game can crash when that code runs: {e}");
+                }
+            }
+            if (HarmonyLib.Harmony.GetPatchInfo(method) is { } left && (left.Prefixes.Count + left.Postfixes.Count
+                    + left.Finalizers.Count + left.Transpilers.Count) > 0)
+                _log.Warning($"[fix] patches-on-folded-code: {label} still has patches after the removal, so its calls "
+                           + "still pass through the managed trampoline.");
         }
 
         /// <summary>Notes a mod patch for guarding; false when it is ours or already guarded.</summary>
@@ -304,6 +425,9 @@ namespace Polyfill.ModFixes
         {
             methods = 0;
             var first = new Dictionary<IntPtr, IntPtr>();
+            var known = new HashSet<IntPtr>();
+            var firstMethod = new Dictionary<IntPtr, IntPtr>();
+            var sharedMethods = new Dictionary<IntPtr, List<IntPtr>>();
             var shared = new Dictionary<IntPtr, List<IntPtr>>();
             UIntPtr count = UIntPtr.Zero;
             var assemblies = DomainAssemblies(IL2CPP.il2cpp_domain_get(), ref count);
@@ -315,19 +439,32 @@ namespace Polyfill.ModFixes
                 {
                     var klass = IL2CPP.il2cpp_image_get_class(image, c);
                     if (klass == IntPtr.Zero) continue;
+                    known.Add(klass);
                     IntPtr iter = IntPtr.Zero, method;
                     while ((method = IL2CPP.il2cpp_class_get_methods(klass, ref iter)) != IntPtr.Zero)
                     {
                         methods++;
                         var function = Marshal.ReadIntPtr(method);
                         if (function == IntPtr.Zero) continue;
-                        if (!first.TryGetValue(function, out var owner)) { first[function] = klass; continue; }
+                        if (!first.TryGetValue(function, out var owner))
+                        {
+                            first[function] = klass;
+                            firstMethod[function] = method;
+                            continue;
+                        }
+                        // Every method on the function, its own class's too: an argument read wrongly kills the
+                        // process whichever class the method belongs to.
+                        if (!sharedMethods.TryGetValue(function, out var methodList))
+                            sharedMethods[function] = methodList = new List<IntPtr> { firstMethod[function] };
+                        methodList.Add(method);
                         if (owner == klass) continue;
                         if (!shared.TryGetValue(function, out var list)) shared[function] = list = new List<IntPtr> { owner };
                         if (!list.Contains(klass)) list.Add(klass);
                     }
                 }
             }
+            _known = known;
+            _sharedMethods = sharedMethods;
             return shared;
         }
 
@@ -354,7 +491,8 @@ namespace Polyfill.ModFixes
         /// the <c>this</c> argument unconditionally), so taking it here adds no wrapping; typed as
         /// <c>object</c> or as an interop type HarmonyX emits the same <c>ldarg.0</c>. A struct's <c>this</c> would
         /// reach that trampoline as a pointer into the struct, not an object - the same hazard for the mod's own
-        /// patch - which is why code shared with a value type's method is not guarded at all (see <see cref="Guard"/>).
+        /// patch - which is why a first word that is no class IL2CPP listed is never handed to the runtime and counts
+        /// as foreign (<see cref="NotAnObject"/>).
         /// </remarks>
         private static void Enter(object __instance)
         {
@@ -377,7 +515,20 @@ namespace Polyfill.ModFixes
                             _lastWanted = wanted;
                         }
                         IntPtr actual = wanted == IntPtr.Zero ? IntPtr.Zero : Marshal.ReadIntPtr(ptr);
-                        if (actual != IntPtr.Zero && actual != wanted) foreign = Foreign(wanted, actual, type);
+                        if (actual != IntPtr.Zero && actual != wanted)
+                        {
+                            if (_known != null && !_known.Contains(actual))
+                            {
+                                // Generic instances are made at runtime and are in no image, but they are never
+                                // one of the patched classes either: foreign without asking the runtime.
+                                foreign = true;
+                                actual = NotAnObject;
+                                ReportOnce("notobject:" + type.FullName, $"a {type.Name} method was called on something whose "
+                                         + "first word is no class IL2CPP lists (a struct sharing the code, or a generic "
+                                         + "instance); mod patches written for the one class stood down for it.");
+                            }
+                            else foreign = Foreign(wanted, actual, type);
+                        }
                         actualClass = actual;
                     }
                 }
@@ -465,7 +616,8 @@ namespace Polyfill.ModFixes
             if (!down)
             {
                 var actual = _actual?[_depth - 1] ?? IntPtr.Zero;
-                down = actual != IntPtr.Zero && !IL2CPP.il2cpp_class_is_assignable_from(stats.Accepts, actual);
+                down = actual == NotAnObject
+                    || (actual != IntPtr.Zero && !IL2CPP.il2cpp_class_is_assignable_from(stats.Accepts, actual));
             }
             if (down) NoteStoodDown(stats);
             return down;
@@ -478,6 +630,12 @@ namespace Polyfill.ModFixes
         private static bool StandsDownMoved(PatchStats stats)
         {
             var actual = _depth > 0 && _depth <= 64 ? _actual?[_depth - 1] ?? IntPtr.Zero : IntPtr.Zero;
+            if (actual == NotAnObject)
+            {
+                if (stats.Blind && Volatile.Read(ref stats.Own) == 0) return false;
+                NoteStoodDown(stats);
+                return true;
+            }
             if (actual == IntPtr.Zero || IsA(actual, stats.Aimed))
             {
                 Interlocked.Increment(ref stats.Own);
