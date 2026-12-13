@@ -87,6 +87,17 @@ changed sits next to it as `<name>.dll.polyfill-orig`.
 
 - `Enabled` - off means nothing is read and nothing is changed
 - `DryRun` - work out what is missing, write the report, leave the game alone
+- `KeepTieredCompilation` - on means Polyfill leaves `MelonLoader/net6/MelonLoader.runtimeconfig.json` alone
+
+## Start crash fix
+
+MelonLoader 0.7.3 can crash at random while the game starts ([MelonLoader#1241](https://github.com/LavaGang/MelonLoader/issues/1241)).
+The crash log then names whichever mod was starting, not the cause.
+
+- Polyfill sets `System.Runtime.TieredCompilation` and `System.Runtime.TieredPGO` to `false` in
+  `MelonLoader/net6/MelonLoader.runtimeconfig.json`.
+- Applies from the next launch.
+- A value you set yourself stays as it is.
 
 ## What it cannot fix
 
