@@ -63,6 +63,9 @@ namespace Polyfill.Boot
         /// </remarks>
         internal static bool HelpHarmonyFind { get; private set; } = true;
 
+        /// <summary>Leave MelonLoader's runtimeconfig alone. See TieredCompilationOff.</summary>
+        internal static bool KeepTieredCompilation { get; private set; }
+
         public override void OnPreInitialization()
         {
             Log = LoggerInstance;
@@ -76,6 +79,9 @@ namespace Polyfill.Boot
             // raised once the game is up can land behind a fullscreen surface and freeze it; at this
             // point the process has no game window at all, so the dialog is the only window there is.
             if (Enabled) FirstAsk.Once(LoggerInstance);
+
+            // Before any mod runs, so a player who crashed at start once is protected from the next launch.
+            if (Enabled && !DryRun && !DebugOff("jit")) TieredCompilationOff.Apply(LoggerInstance, KeepTieredCompilation);
         }
 
         public override void OnPreModsLoaded()
@@ -155,7 +161,7 @@ namespace Polyfill.Boot
         /// <summary>
         /// A boot layer left out on purpose, for narrowing a crash down to one of them. Debug builds only:
         /// POLYFILL_DEBUG_OFF holds comma separated ids (declared, isolation, native, bulk, shape, result,
-        /// reflect, folded, chemtile, sweep).
+        /// reflect, folded, chemtile, sweep, jit).
         /// </summary>
         internal static bool DebugOff(string id)
         {
@@ -230,8 +236,19 @@ namespace Polyfill.Boot
                                        "Lets a mod's patch find a method whose type this game renamed. Off "
                                        + "if a mod misbehaves and you want to rule this out; the repairs "
                                        + "themselves are unaffected.")).Value;
+
+                KeepTieredCompilation = (category.GetEntry<bool>("KeepTieredCompilation")
+                                         ?? category.CreateEntry("KeepTieredCompilation", false,
+                                             "Keep .NET tiered compilation",
+                                             "Off: Polyfill turns tiered compilation off in MelonLoader's "
+                                             + "runtimeconfig, which stops a random crash at game start "
+                                             + "(MelonLoader#1241). On: the file is left as it is.")).Value;
             }
-            catch { Enabled = true; DryRun = false; HelpHarmonyFind = true; }
+            catch (Exception e)
+            {
+                Enabled = true; DryRun = false; HelpHarmonyFind = true; KeepTieredCompilation = false;
+                Log?.Warning("[boot] MelonPreferences could not be read, using defaults: " + e.Message);
+            }
         }
     }
 }
