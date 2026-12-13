@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [0.14.1] - 2026-12-13
+
+### Fixed
+- No more random crash while the game starts on MelonLoader 0.7.3, from your second start with this version on.
+  `KeepTieredCompilation` turns the fix off.
+
 ## [0.14.0] - 2026-12-07
 
 ### Added
