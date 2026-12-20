@@ -32,7 +32,8 @@ namespace Polyfill.Boot
     /// patch on the base method.
     ///
     /// Only that one construction is taken out. If <c>DetourTo</c> is not shaped as read here, it is left
-    /// as it is and the log says so.
+    /// as it is and the log says so. Il2CppInterop as shipped with MelonLoader 0.7.4 builds no MonoMod
+    /// <c>Detour</c> at all; that shape needs no rewrite and is reported as such.
     /// </remarks>
     internal static class InteropPatchesStayNative
     {
@@ -43,6 +44,7 @@ namespace Polyfill.Boot
 
         private static MelonLogger.Instance _log;
         private static bool _rewritten;
+        private static bool _alreadyNative;
         private static int _skipped;
 
         internal static void Install(MelonLogger.Instance log)
@@ -69,7 +71,10 @@ namespace Polyfill.Boot
                 new HarmonyLib.Harmony(Id).Patch(
                     target, transpiler: new HarmonyMethod(typeof(InteropPatchesStayNative), nameof(Rewrite)));
 
-                if (_rewritten)
+                if (_alreadyNative)
+                    log.Msg("[harmony] this Il2CppInterop builds no managed shortcut over a patched game method "
+                          + "(MelonLoader 0.7.4 and later), so there is nothing to leave out.");
+                else if (_rewritten)
                     log.Msg("[harmony] patches on game methods hook the game's native code only; Il2CppInterop's "
                           + "managed shortcut is left out.");
             }
@@ -104,6 +109,12 @@ namespace Polyfill.Boot
                         break;
                     }
 
+            if (creates == 0 && !list.Any(UsesDetour))
+            {
+                _alreadyNative = true;
+                return list;
+            }
+
             if (creates != 1 || apply < 0)
             {
                 _log?.Warning($"[harmony] Il2CppInterop's DetourTo is not the shape this reads ({creates} managed "
@@ -123,6 +134,9 @@ namespace Polyfill.Boot
             _rewritten = true;
             return list;
         }
+
+        private static bool UsesDetour(CodeInstruction ins) =>
+            (ins.operand as MemberInfo)?.DeclaringType?.FullName == DetourType;
 
         private static void Skip(MethodBase original, MethodBase replacement)
         {
