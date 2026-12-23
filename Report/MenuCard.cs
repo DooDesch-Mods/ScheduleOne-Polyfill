@@ -17,6 +17,8 @@ namespace Polyfill.Report
     internal static class MenuCard
     {
         private const float Width = 440f, Height = 104f, Margin = 32f;
+        // Clears the row of social links in the bottom right corner of the menu.
+        private const float Bottom = 96f;
         private const float Delay = 1.5f, SlideIn = 0.45f, CountFrom = 0.25f, CountFor = 0.8f;
         private const float Hold = 7f, SlideOut = 0.35f;
 
@@ -113,7 +115,7 @@ namespace Polyfill.Report
                 if (t >= 1f) { Destroy(); return; }
                 x = Mathf.Lerp(-Margin, Width + Margin, t * t);
             }
-            _card.anchoredPosition = new Vector2(x, Margin);
+            _card.anchoredPosition = new Vector2(x, Bottom);
 
             float counted = Mathf.Clamp01((_time - CountFrom) / CountFor);
             _headline.text = _sentence(Mathf.RoundToInt(_count * (1f - (1f - counted) * (1f - counted))));
@@ -184,7 +186,7 @@ namespace Polyfill.Report
             _card = Box("Card", _root.transform, Panel, Rounded(14));
             _card.anchorMin = _card.anchorMax = _card.pivot = new Vector2(1f, 0f);
             _card.sizeDelta = new Vector2(Width, Height);
-            _card.anchoredPosition = new Vector2(Width + Margin, Margin);
+            _card.anchoredPosition = new Vector2(Width + Margin, Bottom);
 
             _badge = Box("Badge", _card, accent, Rounded(28));
             Place(_badge, new Vector2(50f, Height / 2f), new Vector2(56f, 56f));
@@ -208,6 +210,7 @@ namespace Polyfill.Report
             var image = go.AddComponent<Image>();
             image.color = color;
             image.sprite = sprite;
+            image.type = sprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
             image.raycastTarget = false;
             return go.GetComponent<RectTransform>();
         }
