@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here.
 
+## [0.15.0] - 2026-12-23
+
+### Added
+- A card in the main menu shows how many of your mods Polyfill repaired and how many still need an update.
+  - Switch it off with `ShowMenuCard = false` under `[Polyfill]` in `UserData/MelonPreferences.cfg`.
+
+### Fixed
+- On MelonLoader 0.7.4, your log no longer warns that a start crash guard is off.
+
 ## [0.14.1] - 2026-12-13
 
 ### Fixed
