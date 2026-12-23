@@ -91,6 +91,10 @@
     <Reference Include="UnityEngine.TerrainModule"><HintPath>$(GameManagedPath)/UnityEngine.TerrainModule.dll</HintPath><Private>false</Private></Reference>
     <!-- VerticalLayoutGroup and the rest of uGUI. See MediaPlayerAppLayout. -->
     <Reference Include="UnityEngine.UI"><HintPath>$(GameManagedPath)/UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+    <!-- AudioClip and AudioSource, for the chime of the main menu card. See MenuCard. -->
+    <Reference Include="UnityEngine.AudioModule"><HintPath>$(GameManagedPath)/UnityEngine.AudioModule.dll</HintPath><Private>false</Private></Reference>
+    <!-- Canvas and CanvasScaler. See MenuCard. -->
+    <Reference Include="UnityEngine.UIModule"><HintPath>$(GameManagedPath)/UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
     <!-- Font is here, not in UI. See MoreRealisticSleepingPhoneFonts. -->
     <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(GameManagedPath)/UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
     <!-- GUI and ScaleMode are here, not in CoreModule. See GuiDrawTexture. -->

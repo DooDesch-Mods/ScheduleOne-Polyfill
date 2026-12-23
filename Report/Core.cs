@@ -36,6 +36,7 @@ namespace Polyfill.Report
             if (clash != null) LoggerInstance.Warning(clash);
 
             ReportReader.Load();
+            MenuCard.Declare();
 
             // BEFORE the other mods initialise, and that is the whole point of it being here rather than
             // in OnUpdate with the rest. A guard around another mod startup code has to be in place while
@@ -96,11 +97,15 @@ namespace Polyfill.Report
         /// is taken here and read as a flag.
         /// </remarks>
         public override void OnSceneWasLoaded(int buildIndex, string sceneName)
-            => ModFixes.MainSceneLatch.Note(sceneName);
+            {
+            ModFixes.MainSceneLatch.Note(sceneName);
+            MenuCard.OnScene(sceneName);
+        }
 
         public override void OnUpdate()
         {
             LogCheck.OnUpdate();
+            MenuCard.OnUpdate();
             if (_fixesRun) return;
             var live = PrefabLookup.Names();
             if (live == null || live.Count == 0) return;

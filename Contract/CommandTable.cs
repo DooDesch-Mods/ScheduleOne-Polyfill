@@ -41,6 +41,7 @@ namespace Polyfill.Contract
 #if DEBUG
             // Debug only, and the table is what the console consults - a handler nothing routes to is a
             // command that silently does not exist, which is how the first attempt at this failed.
+            C("polyfillcard",    "show the main menu card again", "polyfillcard"),
             C("polyfillapp",     "open a vanilla phone app, to look at a UI repair", "polyfillapp messages"),
             C("polyfillpanel",   "open an employee's management panel, to look at a UI repair", "polyfillpanel packager"),
             C("polyfillrack",    "list, fill or empty a storage-rack slot, to watch a restock mod", "polyfillrack fill pseudo 5 largestoragerack"),

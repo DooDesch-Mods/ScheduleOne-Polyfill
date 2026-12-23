@@ -9,6 +9,8 @@
 ![MelonLoader](https://img.shields.io/badge/MelonLoader-0.7.3+-green)
 [![Discord](https://mods.doodesch.de/img/badge.svg)](https://mods.doodesch.de) [![Polyfill](https://polyfill.doomods.com/badge/polyfill.svg)](https://polyfill.doomods.com/mod/polyfill)
 
+![Polyfill](https://raw.githubusercontent.com/DooDesch-Mods/ScheduleOne-Polyfill/main/docs/img/header.jpg)
+
 [![MLVScan Polyfill.Boot.dll](https://mlvscan.com/attestations/att_bKJYwZVk1l-gfCRErhYEqWhv/badge.svg)](https://mlvscan.com/attestations/att_bKJYwZVk1l-gfCRErhYEqWhv) [![MLVScan Polyfill.dll](https://mlvscan.com/attestations/att_hMSlVk-RWruXhzo1T4wurn6H/badge.svg)](https://mlvscan.com/attestations/att_hMSlVk-RWruXhzo1T4wurn6H)
 
 > ### Do your mods still work?
@@ -26,6 +28,10 @@ It patches the game, not your mods. Your own files are never changed, and `polyf
 patch back out.
 
 It cannot save every mod. The index tells you which ones.
+
+![The card in the main menu](https://raw.githubusercontent.com/DooDesch-Mods/ScheduleOne-Polyfill/main/docs/img/menu-card.jpg)
+
+The main menu card shows how many mods I repaired. Switch it off with `ShowMenuCard = false` under `[Polyfill]` in `UserData/MelonPreferences.cfg`.
 
 ## Requirements
 

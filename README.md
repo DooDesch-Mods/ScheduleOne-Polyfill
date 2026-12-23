@@ -11,6 +11,8 @@
 ![MelonLoader](https://img.shields.io/badge/MelonLoader-0.7.3+-green)
 [![Discord](https://mods.doodesch.de/img/badge.svg)](https://mods.doodesch.de) [![Polyfill](https://polyfill.doomods.com/badge/polyfill.svg)](https://polyfill.doomods.com/mod/polyfill)
 
+![Polyfill](https://raw.githubusercontent.com/DooDesch-Mods/ScheduleOne-Polyfill/main/docs/img/header.jpg)
+
 [![MLVScan Polyfill.Boot.dll](https://mlvscan.com/attestations/att_bKJYwZVk1l-gfCRErhYEqWhv/badge.svg)](https://mlvscan.com/attestations/att_bKJYwZVk1l-gfCRErhYEqWhv) [![MLVScan Polyfill.dll](https://mlvscan.com/attestations/att_hMSlVk-RWruXhzo1T4wurn6H/badge.svg)](https://mlvscan.com/attestations/att_hMSlVk-RWruXhzo1T4wurn6H)
 
 > ### Do your mods still work?
@@ -28,6 +30,12 @@ It patches the game, not your mods. Your own files are never changed, and `polyf
 patch back out.
 
 It cannot save every mod. The index tells you which ones.
+
+## Screenshots
+
+| Main menu card | Compatibility index |
+|---|---|
+| ![The card in the main menu](https://raw.githubusercontent.com/DooDesch-Mods/ScheduleOne-Polyfill/main/docs/img/menu-card.jpg) | ![The compatibility index](https://raw.githubusercontent.com/DooDesch-Mods/ScheduleOne-Polyfill/main/docs/img/index.jpg) |
 
 ## Requirements
 
@@ -56,6 +64,11 @@ Download the zip from [GitHub Releases](https://github.com/DooDesch-Mods/Schedul
 
 Keep both files installed. The plugin restores compatibility before mods load; the mod runs repairs
 that need the running game and adds the console commands. MelonLoader ignores the plugin in `Mods/`.
+
+## Main menu card
+
+Once per start, a short card in the main menu shows how many of your mods Polyfill repaired and how many still
+need an update. Switch it off with `ShowMenuCard = false` under `[Polyfill]` in `UserData/MelonPreferences.cfg`.
 
 ## Console
 
