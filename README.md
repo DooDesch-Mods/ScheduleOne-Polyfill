@@ -57,6 +57,11 @@ Download the zip from [GitHub Releases](https://github.com/DooDesch-Mods/Schedul
 Keep both files installed. The plugin restores compatibility before mods load; the mod runs repairs
 that need the running game and adds the console commands. MelonLoader ignores the plugin in `Mods/`.
 
+## Main menu card
+
+Once per start, a short card in the main menu shows how many of your mods Polyfill repaired and how many still
+need an update. Switch it off with `ShowMenuCard = false` under `[Polyfill]` in `UserData/MelonPreferences.cfg`.
+
 ## Console
 
 Needs the developer console enabled in the game's settings.

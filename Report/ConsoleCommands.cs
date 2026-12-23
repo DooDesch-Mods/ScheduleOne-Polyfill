@@ -45,6 +45,7 @@ namespace Polyfill.Report
 #if DEBUG
             // A UI repair cannot be checked without the screen it repairs, and the game has no command
             // that opens one. Debug only: it opens a screen the player did not ask for.
+            ["polyfillcard"] = _ => MenuCard.Replay(),
             ["polyfillapp"] = PhoneApp.Open,
             ["polyfillpanel"] = ManagementPanel.Open,
             ["polyfillrack"] = RackSlot.Run,
