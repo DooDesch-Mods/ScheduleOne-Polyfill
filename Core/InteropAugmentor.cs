@@ -325,6 +325,8 @@ namespace Polyfill.Core
                             // avoid.
                             string what = (shadow.IsEnum
                                     ? "a copy of " + forward.TargetFullName + "'s members"
+                                    : shadow.IsAbstract && shadow.IsSealed
+                                    ? "a static class calling " + forward.TargetFullName
                                     : "a class deriving from " + forward.TargetFullName)
                                         + (incomplete == null ? "" : ", but without its native class: " + incomplete);
 
@@ -669,7 +671,9 @@ namespace Polyfill.Core
             // own parameters, or the call throws the first time it runs.
             il.Emit(OpCodes.Call, ShadowTypes.Itself(module, target));
 
-            if (shadow != null && !ShadowTypes.EmitRewrap(module, il, shadow, out string cannot))
+            // An enum that moved is a copy with the same underlying type and the same numbers (ShadowTypes.Enum),
+            // so the value already on the stack is the answer under either name.
+            if (shadow != null && !shadow.IsEnum && !ShadowTypes.EmitRewrap(module, il, shadow, out string cannot))
             { Refuse(result, member, label, "its answer cannot be handed back under the old name: " + cannot); return false; }
 
             if (reshadowed != null

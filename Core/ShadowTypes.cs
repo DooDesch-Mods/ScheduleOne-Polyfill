@@ -45,6 +45,12 @@ namespace Polyfill.Core
             }
             if (target.IsInterface || target.IsValueType)
             { refusal = $"{target.FullName} is not a class"; return null; }
+            if (target.IsAbstract && target.IsSealed)
+            {
+                var holder = Static(module, oldNamespace, oldName, target, nestedIn, out string cannot);
+                if (holder == null) { refusal = cannot; return null; }
+                return Register(module, holder, nestedIn, out refusal) ? holder : null;
+            }
             if (target.IsSealed)
             { refusal = $"{target.FullName} is sealed, so nothing can stand in for it"; return null; }
             if (target.HasGenericParameters)
@@ -497,6 +503,45 @@ namespace Polyfill.Core
                             | TypeAttributes.NestedPublic;
             outer.NestedTypes.Add(type);
             return true;
+        }
+
+        /// <summary>A static class that was renamed, written back as a static class calling the new one.</summary>
+        /// <remarks>
+        /// Nothing derives from a static class, and nothing has to: no object is ever of it and no signature
+        /// names it, so the only thing a caller needs is its methods under the old name.
+        /// </remarks>
+        private static TypeDefinition Static(ModuleDefinition module, string oldNamespace, string oldName,
+                                             TypeDefinition target, string nestedIn, out string refusal)
+        {
+            refusal = null;
+            if (target.HasGenericParameters) { refusal = $"{target.FullName} is generic"; return null; }
+
+            var holder = new TypeDefinition(nestedIn == null ? oldNamespace : "", oldName,
+                TypeAttributes.Public | TypeAttributes.Class | TypeAttributes.Abstract | TypeAttributes.Sealed
+                    | TypeAttributes.BeforeFieldInit,
+                module.TypeSystem.Object);
+
+            foreach (var method in target.Methods)
+            {
+                if (!method.IsStatic || !method.IsPublic || method.IsConstructor || method.HasGenericParameters) continue;
+                var forward = new MethodDefinition(method.Name,
+                    MethodAttributes.Public | MethodAttributes.Static | MethodAttributes.HideBySig,
+                    module.ImportReference(method.ReturnType));
+                var il = forward.Body.GetILProcessor();
+                foreach (var parameter in method.Parameters)
+                {
+                    var copy = new ParameterDefinition(parameter.Name, parameter.Attributes & ~ParameterAttributes.HasDefault,
+                                                       module.ImportReference(parameter.ParameterType));
+                    forward.Parameters.Add(copy);
+                    il.Emit(OpCodes.Ldarg, copy);
+                }
+                il.Emit(OpCodes.Call, module.ImportReference(method));
+                il.Emit(OpCodes.Ret);
+                holder.Methods.Add(forward);
+            }
+
+            if (holder.Methods.Count == 0) { refusal = $"{target.FullName} has no public static methods"; return null; }
+            return holder;
         }
 
         /// <summary>An enum that moved, written back under its old name with the same members.</summary>
