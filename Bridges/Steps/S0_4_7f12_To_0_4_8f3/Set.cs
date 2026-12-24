@@ -201,7 +201,7 @@ namespace Polyfill.Bridges.Steps.S0_4_7f12_To_0_4_8f3
                         + "(Property.cs:58, :138 on 0.4.7f12); 0.4.8's PropertyName is _localizedName.Value "
                         + "(Property.cs:59, :133 on 0.4.8f4), so the name is written as a non-localized "
                         + "LocalizableString, which answers the string as given",
-                Emit = EmitPropertyName,
+                Emit = (module, type) => Text.EmitLocalizableSetter(module, type, "set_propertyName", "_localizedName"),
             };
             yield return new Bridge
             {
@@ -508,52 +508,6 @@ namespace Polyfill.Bridges.Steps.S0_4_7f12_To_0_4_8f3
             il.Emit(setFlag.IsVirtual ? OpCodes.Callvirt : OpCodes.Call, setFlag);
             il.Emit(OpCodes.Ret);
             return method;
-        }
-
-        // ---------------------------------------------------------------- property
-
-        /// <summary>
-        /// <c>propertyName = value</c> as a fresh non-localized LocalizableString holding the value.
-        /// </summary>
-        /// <remarks>
-        /// A new instance rather than a write into the existing one, so a name a mod sets on one property
-        /// never reaches another that shares the serialized value.
-        /// </remarks>
-        private static MethodDefinition EmitPropertyName(ModuleDefinition module, TypeDefinition property)
-        {
-            var setName = Method(property, "set__localizedName", 1);
-            TypeDefinition localizable = null;
-            try { localizable = setName?.Parameters[0].ParameterType.Resolve(); } catch { }
-            MethodDefinition create = null;
-            foreach (var candidate in localizable?.Methods ?? new Mono.Collections.Generic.Collection<MethodDefinition>())
-                if (candidate.IsConstructor && !candidate.IsStatic && candidate.Parameters.Count == 0) create = candidate;
-            var setText = Method(localizable, "SetNonLocalizedString", 1);
-            var setMode = Method(localizable, "SetMode", 1);
-            if (setName == null || create == null || setText == null || setMode == null) return null;
-
-            var method = new MethodDefinition("set_propertyName",
-                MethodAttributes.Public | MethodAttributes.HideBySig | MethodAttributes.SpecialName, module.TypeSystem.Void);
-            method.Parameters.Add(new ParameterDefinition("value", ParameterAttributes.None, module.TypeSystem.String));
-            var name = new VariableDefinition(module.ImportReference(localizable));
-            method.Body.Variables.Add(name);
-            method.Body.InitLocals = true;
-
-            var il = method.Body.GetILProcessor();
-            // var n = new LocalizableString(); n.SetNonLocalizedString(value); n.SetMode(EMode.NonLocalized);
-            il.Emit(OpCodes.Newobj, module.ImportReference(create));
-            il.Emit(OpCodes.Stloc, name);
-            il.Emit(OpCodes.Ldloc, name);
-            il.Emit(OpCodes.Ldarg_1);
-            il.Emit(OpCodes.Callvirt, module.ImportReference(setText));
-            il.Emit(OpCodes.Ldloc, name);
-            il.Emit(OpCodes.Ldc_I4_0);                               // EMode.NonLocalized
-            il.Emit(OpCodes.Callvirt, module.ImportReference(setMode));
-            // _localizedName = n;
-            il.Emit(OpCodes.Ldarg_0);
-            il.Emit(OpCodes.Ldloc, name);
-            il.Emit(setName.IsVirtual ? OpCodes.Callvirt : OpCodes.Call, setName);
-            il.Emit(OpCodes.Ret);
-            return Forwards.AsProperty(property, method);
         }
 
         // ---------------------------------------------------------------- saves and menu

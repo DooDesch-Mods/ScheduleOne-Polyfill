@@ -233,6 +233,7 @@ namespace Polyfill.Bridges.Steps.S0_4_6f13_To_0_4_7f5
             il.Emit(OpCodes.Ret);
             il.Append(asked);
             il.Emit(OpCodes.Ldarg_1);
+            if (value.IsValueType) il.Emit(OpCodes.Box, module.ImportReference(value));
             il.Emit(OpCodes.Callvirt, invoke);
             il.Emit(OpCodes.Ret);
             return Forwards.AsProperty(type, method);
