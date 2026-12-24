@@ -62,6 +62,15 @@ namespace Polyfill.Report
             }
         }
 
+        /// <summary>Mods with this verdict, by name.</summary>
+        internal static List<ModReport> WithVerdict(string verdict)
+        {
+            var hits = new List<ModReport>();
+            foreach (var mod in Mods) if (mod.Verdict == verdict) hits.Add(mod);
+            hits.Sort((a, b) => string.Compare(a.Display, b.Display, StringComparison.OrdinalIgnoreCase));
+            return hits;
+        }
+
         /// <summary>Mods whose name or file contains <paramref name="term"/>, case-insensitively.</summary>
         internal static List<ModReport> Find(string term)
         {
