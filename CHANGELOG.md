@@ -2,6 +2,21 @@
 
 All notable changes to this project are documented here.
 
+## [0.16.0] - 2026-12-24
+
+### Added
+- Click the main menu card to see which mods Polyfill repaired and which need an update.
+
+### Fixed
+- Chassis and Rollin work on 0.4.8 again.
+- More mods made for 0.4.7 run on 0.4.8, among them mods that read the wanted level, list products or react to leaving
+  to the menu.
+- Vehicles, NPCs and delivery shops from 0.4.7 mods keep their names on 0.4.8.
+
+### Known issues
+- Use the S1API 3.3.0 beta on 0.4.8. With S1API 3.2.5, mods with custom NPCs stay broken and Based blocks saving.
+- Some 0.4.7 mods still need their own update.
+
 ## [0.15.0] - 2026-12-23
 
 ### Added

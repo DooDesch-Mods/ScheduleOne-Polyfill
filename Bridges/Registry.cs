@@ -27,6 +27,7 @@ namespace Polyfill.Bridges
         {
             new Steps.S0_4_7f12_To_0_4_8f3.Set(),
             new Steps.S0_4_7f12_To_0_4_8f3.Carried(),
+            new Steps.S0_4_7f12_To_0_4_8f3.Reshaped(),
             new Steps.S0_4_6f13_To_0_4_7f5.Production(),
             new Steps.S0_4_6f13_To_0_4_7f5.Set(),
             new Steps.S0_4_6f13_To_0_4_7f5.Forwards(),

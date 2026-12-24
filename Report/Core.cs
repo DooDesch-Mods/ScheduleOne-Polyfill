@@ -106,6 +106,7 @@ namespace Polyfill.Report
         {
             LogCheck.OnUpdate();
             MenuCard.OnUpdate();
+            ModListWindow.OnUpdate();
             if (_fixesRun) return;
             var live = PrefabLookup.Names();
             if (live == null || live.Count == 0) return;

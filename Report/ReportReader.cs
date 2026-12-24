@@ -62,6 +62,29 @@ namespace Polyfill.Report
             }
         }
 
+        /// <summary>
+        /// The player's mods, without Polyfill itself. Its own repairs name members one game version lacks, so the
+        /// report lists it as broken, which the card and the list must not show.
+        /// </summary>
+        internal static List<ModReport> PlayerMods
+        {
+            get
+            {
+                var mods = new List<ModReport>();
+                foreach (var mod in Mods) if (mod.Name != "Polyfill") mods.Add(mod);
+                return mods;
+            }
+        }
+
+        /// <summary>The player's mods with this verdict, by name.</summary>
+        internal static List<ModReport> WithVerdict(string verdict)
+        {
+            var hits = new List<ModReport>();
+            foreach (var mod in PlayerMods) if (mod.Verdict == verdict) hits.Add(mod);
+            hits.Sort((a, b) => string.Compare(a.Display, b.Display, StringComparison.OrdinalIgnoreCase));
+            return hits;
+        }
+
         /// <summary>Mods whose name or file contains <paramref name="term"/>, case-insensitively.</summary>
         internal static List<ModReport> Find(string term)
         {

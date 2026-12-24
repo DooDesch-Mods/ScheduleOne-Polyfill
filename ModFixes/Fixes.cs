@@ -108,6 +108,7 @@ namespace Polyfill.ModFixes
             new GenericDialoguePerNpc(),
             new ConsumeDoneEvent(),
             new LocalizedTextOverrides(),
+            new NpcNameOverrides(),
             new WeatherLostEnclosures(),
             new PostOfficeLostSave(),
             new SpeedControlUpdatesById(),

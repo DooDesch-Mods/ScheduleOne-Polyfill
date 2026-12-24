@@ -6,15 +6,16 @@ using MelonLoader;
 namespace Polyfill.ModFixes
 {
     /// <summary>
-    /// Give an item definition or an effect the name a mod wrote to it, now that the game reads names from its
+    /// Give an item definition, an effect or a vehicle the name a mod wrote to it, now that the game reads names from its
     /// localization tables.
     /// </summary>
     /// <remarks>
     /// THE HALF OF THE BRIDGE THAT HOLDS THE VALUE. 0.4.7 had public string fields <c>Name</c> and
     /// <c>Description</c> on every item definition and <c>Name</c> on every effect, and a mod that made its own
     /// item wrote them. 0.4.8 answers all three from a <c>LocalizedString</c> (BaseItemDefinition.cs:50, :62 and
-    /// Effect.cs:49-58 on 0.4.8f4), and a LocalizedString has no way to hold a plain string. The plugin puts the
-    /// setters back as a doorway (Bridges/Steps/S0_4_7f12_To_0_4_8f3/Set.cs); this keeps the string per object,
+    /// Effect.cs:49-58 on 0.4.8f4), and a LocalizedString has no way to hold a plain string. A vehicle's
+    /// vehicleName went the same way (LandVehicle.cs:262 on 0.4.8f4). The plugin puts the setters back as a
+    /// doorway (Set.cs and Reshaped.cs in Bridges/Steps/S0_4_7f12_To_0_4_8f3); this keeps the string per object,
     /// keyed by the native pointer, and a prefix on the game's getter answers it.
     ///
     /// The prefix goes on the native getter, so the game's own item lists, tooltips and shop entries see the
@@ -32,10 +33,10 @@ namespace Polyfill.ModFixes
         internal override string GameVersions => ">=0.4.8";
         internal override bool Early => true;
 
-        internal override string What => "items and effects a mod makes show the name the mod gave them";
+        internal override string What => "items, effects and vehicles a mod makes show the name the mod gave them";
 
         internal override string StandsDownBecause
-            => "an item or effect a mod makes shows an empty name, or none at all.";
+            => "an item, effect or vehicle a mod makes shows an empty name, or none at all.";
 
         private sealed class Kept
         {
@@ -47,6 +48,7 @@ namespace Polyfill.ModFixes
         {
             internal Type Type;
             internal string Member;
+            internal string Setter;              // the 0.4.7 member, when it is not Member
             internal Dictionary<IntPtr, Kept> Texts;
             internal string Prefix;
         }
@@ -54,6 +56,7 @@ namespace Polyfill.ModFixes
         private static readonly Dictionary<IntPtr, Kept> ItemNames = new();
         private static readonly Dictionary<IntPtr, Kept> ItemDescriptions = new();
         private static readonly Dictionary<IntPtr, Kept> EffectNames = new();
+        private static readonly Dictionary<IntPtr, Kept> VehicleNames = new();
         private static MelonLogger.Instance _log;
         private static readonly HashSet<string> Said = new();
 
@@ -67,6 +70,11 @@ namespace Polyfill.ModFixes
                 new Target { Type = item, Member = "Name", Texts = ItemNames, Prefix = nameof(ItemName) },
                 new Target { Type = item, Member = "Description", Texts = ItemDescriptions, Prefix = nameof(ItemDescription) },
                 new Target { Type = effect, Member = "Name", Texts = EffectNames, Prefix = nameof(EffectName) },
+                new Target
+                {
+                    Type = typeof(Il2CppScheduleOne.Vehicles.LandVehicle), Member = "VehicleName", Setter = "vehicleName",
+                    Texts = VehicleNames, Prefix = nameof(VehicleName),
+                },
             };
 
             bool any = false;
@@ -76,7 +84,7 @@ namespace Polyfill.ModFixes
                 string label = target.Type.Name + "." + target.Member;
 
                 // The slot exists only when a mod on this machine names the setter; absent means nobody asks.
-                var slot = target.Type.GetField("<polyfill>set_" + target.Member, BindingFlags.Public | BindingFlags.Static);
+                var slot = target.Type.GetField("<polyfill>set_" + (target.Setter ?? target.Member), BindingFlags.Public | BindingFlags.Static);
                 if (slot == null) continue;
 
                 var getter = AccessTools.PropertyGetter(target.Type, target.Member);
@@ -125,6 +133,7 @@ namespace Polyfill.ModFixes
         private static bool ItemName(object __instance, ref string __result) => Answer(ItemNames, __instance, ref __result);
         private static bool ItemDescription(object __instance, ref string __result) => Answer(ItemDescriptions, __instance, ref __result);
         private static bool EffectName(object __instance, ref string __result) => Answer(EffectNames, __instance, ref __result);
+        private static bool VehicleName(object __instance, ref string __result) => Answer(VehicleNames, __instance, ref __result);
 
         /// <summary>The kept text for this object, or the game's own getter when there is none.</summary>
         private static bool Answer(Dictionary<IntPtr, Kept> texts, object instance, ref string result)
