@@ -68,7 +68,9 @@ that need the running game and adds the console commands. MelonLoader ignores th
 ## Main menu card
 
 Once per start, a short card in the main menu shows how many of your mods Polyfill repaired and how many still
-need an update. Switch it off with `ShowMenuCard = false` under `[Polyfill]` in `UserData/MelonPreferences.cfg`.
+need an update. Click it to see which ones.
+
+Switch it off with `ShowMenuCard = false` under `[Polyfill]` in `UserData/MelonPreferences.cfg`.
 
 ## Console
 
