@@ -197,6 +197,42 @@ namespace Polyfill.Core
             return NameOnlyTargets.Bare(generic.ElementType.Name) + "<" + string.Join(",", spelled) + ">";
         }
 
+        /// <summary>
+        /// Asks for the bridge that writes this old form back and reports the patch as repaired by it. False
+        /// when no bridge writes one of that arity.
+        /// </summary>
+        private static bool PutsBack(TypeDefinition declaring, string under, string name, int arity, string site,
+                                     ModReport report)
+        {
+            string scope = declaring.Module?.Assembly?.Name?.Name ?? "";
+            string owner = under ?? declaring.FullName;
+            var bridge = Bridges.Registry.FindByName(scope, owner, name, arity);
+            if (bridge == null) return false;
+
+            string key = Triage.Request(new InteropAugmentor.MemberForward
+            {
+                InAssembly = bridge.Assembly,
+                DeclaringType = bridge.DeclaringType,
+                OldName = bridge.OldName,
+                NewName = null,
+                ParameterCount = bridge.ParameterCount,
+                ParameterTypes = bridge.ParameterTypes,
+                Rule = "curated",
+            });
+
+            report.Findings.Add(new Finding
+            {
+                Kind = "harmony-target",
+                Scope = scope,
+                Symbol = owner + "::" + name,
+                Reason = "the patched method was rebuilt under the same name",
+                Hint = "hand-written rule: " + bridge.Because,
+                RepairKey = key,
+                Site = site,
+            });
+            return true;
+        }
+
         /// <summary>The method half of the check, once the type it is on has been settled.</summary>
         /// <param name="under">The name the mod used, when that is not the type being searched.</param>
         private static void Verify(Spec spec, string site, InteropIndex index, ModReport report,
@@ -270,6 +306,10 @@ namespace Polyfill.Core
                     foreach (var method in declaring.Methods)
                         if (method.Name == name && Takes(method, meant.Parameters))
                         { Names(method, patches, site, report); return; }
+
+                // The one meant can be an old form that only exists once a bridge puts it back. No mod has to
+                // call it, so the patch is what asks for it.
+                if (meant != null && PutsBack(declaring, under, name, meant.Parameters.Length, site, report)) return;
             }
 
             // A NAME THE GAME KEPT AND REBUILT UNDER. Two methods of it, a patch that names neither, and a
@@ -279,35 +319,8 @@ namespace Polyfill.Core
             // TryGetPlayerData postfix was thrown out with its class on 0.4.7.
             if (matches > 1 && argumentCount < 0)
             {
-                string scopeName = declaring.Module?.Assembly?.Name?.Name ?? "";
-                string ownerName = under ?? declaring.FullName;
-                int standIn = ReshapedMethods.StandIn(ownerName, name);
-                var reshaped = standIn >= 0 ? Bridges.Registry.FindByName(scopeName, ownerName, name, standIn) : null;
-                if (reshaped != null)
-                {
-                    string key = Triage.Request(new InteropAugmentor.MemberForward
-                    {
-                        InAssembly = reshaped.Assembly,
-                        DeclaringType = reshaped.DeclaringType,
-                        OldName = reshaped.OldName,
-                        NewName = null,
-                        ParameterCount = reshaped.ParameterCount,
-                        ParameterTypes = reshaped.ParameterTypes,
-                        Rule = "curated",
-                    });
-
-                    report.Findings.Add(new Finding
-                    {
-                        Kind = "harmony-target",
-                        Scope = scopeName,
-                        Symbol = ownerName + "::" + name,
-                        Reason = "the patched method was rebuilt under the same name",
-                        Hint = "hand-written rule: " + reshaped.Because,
-                        RepairKey = key,
-                        Site = site,
-                    });
-                    return;
-                }
+                int standIn = ReshapedMethods.StandIn(under ?? declaring.FullName, name);
+                if (standIn >= 0 && PutsBack(declaring, under, name, standIn, site, report)) return;
             }
 
             if (matches > 1 && argumentCount < 0)
