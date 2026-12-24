@@ -1,0 +1,15 @@
+# polyfill-versiondb 1
+# from=0.4.8f4
+# to=0.4.8f5
+# counts=R:1 -:9 ?:0
+# op|kind|type|from|to|arity|origin|rule|confidence|note
+R|F|ScheduleOne.Vehicles.LandVehicle|wheels|Wheels|0|derived|name-case|high|
+-|M|ScheduleOne.Math.PathSmoothingUtility|EnsureSplineInitialized||0|derived|removed|high|
+-|F|ScheduleOne.Math.PathSmoothingUtility|_spline||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.LandVehicle|driveWheels||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.LandVehicle|handbrakeWheels||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.LandVehicle|onHandbrakeApplied||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.LandVehicle|steerWheels||0|derived|removed|high|
+-|M|ScheduleOne.Vehicles.Sound.VehicleSound|HandbrakeApplied||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.Wheel|defaultForwardStiffness||0|derived|removed|high|
+-|F|ScheduleOne.Vehicles.Wheel|defaultSidewaysStiffness||0|derived|removed|high|
