@@ -143,7 +143,7 @@ namespace Polyfill.Report
 
         private static void Build()
         {
-            var mods = ReportReader.Mods;
+            var mods = ReportReader.PlayerMods;
             if (mods.Count == 0)
             {
                 Core.Log.Msg("[card] no mods in the report, so there is nothing to show.");

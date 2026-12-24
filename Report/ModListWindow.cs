@@ -49,7 +49,7 @@ namespace Polyfill.Report
                 Build(repaired, blocked);
                 ListenForEscape();
                 Core.Log.Msg($"[card] list open: {repaired.Count} repaired, {blocked.Count} need an update, "
-                           + $"{ReportReader.Mods.Count} checked.");
+                           + $"{ReportReader.PlayerMods.Count} checked.");
             }
             catch (Exception e)
             {
@@ -152,7 +152,7 @@ namespace Polyfill.Report
             float inner = Width - 2f * Pad;
             Line("Name", "POLYFILL", 15f, accent, Pad, 22f, inner - 60f, 22f);
             Line("Title", "Your mods", 27f, Color.white, Pad, 42f, inner - 60f, 38f);
-            int count = ReportReader.Mods.Count;
+            int count = ReportReader.PlayerMods.Count;
             Line("Detail", $"{count} {(count == 1 ? "mod" : "mods")} checked on Schedule I {ReportReader.GameVersion}",
                  17f, Quiet, Pad, 78f, inner, 26f);
 
