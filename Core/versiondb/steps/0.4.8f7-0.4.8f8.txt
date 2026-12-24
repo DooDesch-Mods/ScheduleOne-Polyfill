@@ -1,0 +1,16 @@
+# polyfill-versiondb 1
+# from=0.4.8f7
+# to=0.4.8f8
+# counts=R:0 -:11 ?:0
+# op|kind|type|from|to|arity|origin|rule|confidence|note
+-|F|ScheduleOne.Vision.EntityVisibility|ColliderCacheLimit||0|derived|removed|high|
+-|M|ScheduleOne.Vision.EntityVisibility|GetColliderOwners||1|derived|removed|high|
+-|F|ScheduleOne.Vision.EntityVisibility|MaxExposureHits||0|derived|removed|high|
+-|F|ScheduleOne.Vision.EntityVisibility|_visibilityPointBuffer||0|derived|removed|high|
+-|F|ScheduleOne.Vision.EntityVisibility|s_colliderOwners||0|derived|removed|high|
+-|F|ScheduleOne.Vision.EntityVisibility|s_exposureHits||0|derived|removed|high|
+-|F|ScheduleOne.Vision.EntityVisibility|s_obscurers||0|derived|removed|high|
+-|F|ScheduleOne.Vision.EntityVisibility.ColliderOwners|Npc||0|derived|removed|high|
+-|F|ScheduleOne.Vision.EntityVisibility.ColliderOwners|Obscurer||0|derived|removed|high|
+-|F|ScheduleOne.Vision.EntityVisibility.ColliderOwners|Vehicle||0|derived|removed|high|
+-|F|ScheduleOne.Vision.EntityVisibility.ColliderOwners|Visibility||0|derived|removed|high|
