@@ -153,7 +153,6 @@ namespace Polyfill.Core
             report.Findings.Add(new Contract.Finding
             {
                 Kind = "shape-coupled",
-                Note = true,
                 Symbol = app ?? Shorten(mark),
                 Reason = covered
                     ? reason
