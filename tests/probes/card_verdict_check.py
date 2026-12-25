@@ -1,8 +1,8 @@
-"""Which mods the main menu card calls "not fully fixed", for a slot running at the main menu.
+"""Which mods the main menu card calls "might work", for a slot running at the main menu.
 
     session.ps1 -Slot <slot> -KeepSlot -Save 0 -NoApp -Check tests/probes/card_verdict_check.py
 
-PASS when the card counts no mod as not fully fixed. The slot is meant to hold mods that only clone a piece
+PASS when the card counts no mod under "might work". The slot is meant to hold mods that only clone a piece
 of the game's interface (Mod Manager & Phone App) or guard a removed type themselves (RVRepairVan).
 """
 
@@ -34,6 +34,6 @@ if line is None:
     print("FAIL: no [card] shown line in", log)
     sys.exit(1)
 print(line)
-ok = " 0 not fully fixed" in line
-print("PASS" if ok else "FAIL", "- card counts no mod as not fully fixed")
+ok = " 0 might work" in line
+print("PASS" if ok else "FAIL", '- card counts no mod under "might work"')
 sys.exit(0 if ok else 1)

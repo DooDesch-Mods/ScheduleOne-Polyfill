@@ -67,8 +67,8 @@ that need the running game and adds the console commands. MelonLoader ignores th
 
 ## Main menu card
 
-Once per start, a short card in the main menu shows how many of your mods Polyfill repaired and how many still
-are not fully fixed. Click it to see which ones. Those need a fix from their author.
+Once per start, a short card in the main menu shows how many of your mods Polyfill repaired and how many
+might work. Click it to see which ones. A full fix for those is up to their author.
 
 Switch it off with `ShowMenuCard = false` under `[Polyfill]` in `UserData/MelonPreferences.cfg`.
 
