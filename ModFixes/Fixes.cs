@@ -105,6 +105,7 @@ namespace Polyfill.ModFixes
             new TrackerFixKeepsSavedTracking(),
             new Section97DealPopup(),
             new SavesPlusButtonLabels(),
+            new StreetVendPrompts(),
             new VisualAssetsSweepSurvivesSceneChange(),
             new GenericDialoguePerNpc(),
             new ConsumeDoneEvent(),
