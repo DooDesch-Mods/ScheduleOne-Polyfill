@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Test-only mod for a 0.4.8 game copy with Custom Brands installed. Never shipped.
+       Build: dotnet build -p:GameRoot=<test copy>\Schedule I -p:DeployVerifyDisable=true -->
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <IsPackable>false</IsPackable>
+    <AssemblyName>CustomBrands048Probe</AssemblyName>
+    <NoWarn>$(NoWarn);MSB3277;MSB3245;CS0436</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="$(GameRoot)/MelonLoader/Il2CppAssemblies/*.dll"><Private>false</Private></Reference>
+    <Reference Include="MelonLoader"><HintPath>$(GameRoot)/MelonLoader/net6/MelonLoader.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(GameRoot)/MelonLoader/net6/0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppInterop.Runtime"><HintPath>$(GameRoot)/MelonLoader/net6/Il2CppInterop.Runtime.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+</Project>
