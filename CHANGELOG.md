@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [0.16.4] - 2026-12-25
+
+### Fixed
+- Quests keep working on 0.4.8 when another mod adds a quest without a title.
+- Custom Brands names its label printer again on 0.4.8.
+
 ## [0.16.3] - 2026-12-25
 
 ### Fixed
