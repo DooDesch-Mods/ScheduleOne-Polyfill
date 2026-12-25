@@ -160,13 +160,13 @@ namespace Polyfill.Report
             {
                 _count = repaired;
                 _sentence = n => n == 1 ? "1 mod repaired" : n + " mods repaired";
-                if (blocked > 0) detail = blocked == 1 ? "1 mod not fully fixed" : blocked + " mods not fully fixed";
+                if (blocked > 0) detail = blocked == 1 ? "1 mod might work" : blocked + " mods might work";
             }
             else if (blocked > 0)
             {
                 accent = Attention;
                 _count = blocked;
-                _sentence = n => n == 1 ? "1 mod not fully fixed" : n + " mods not fully fixed";
+                _sentence = n => n == 1 ? "1 mod might work" : n + " mods might work";
             }
             else
             {
@@ -199,7 +199,7 @@ namespace Polyfill.Report
             Line("Detail", detail, font, 17f, Quiet, 24f);
 
             _chimed = false;
-            Core.Log.Msg($"[card] shown: {repaired} repaired, {blocked} not fully fixed, {mods.Count} checked.");
+            Core.Log.Msg($"[card] shown: {repaired} repaired, {blocked} might work, {mods.Count} checked.");
         }
 
         private static void Click()

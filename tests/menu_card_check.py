@@ -77,14 +77,14 @@ def main():
                                               screens[-1].group(0) if screens else "no menu screen line"))
     shot("menu after Escape")
 
-    check("long", send("polyfillcard open long"), r"\[card\] list open: 20 repaired, 12 need")
+    check("long", send("polyfillcard open long"), r"\[card\] list open: 20 repaired, 12 might work")
     shot("long list, top")
     check("long scrolls", send("polyfillcard scroll 100", 1.0), r"\[card\] list scrolls to [1-9]\d* of [1-9]")
     send("polyfillcard hover close")
     shot("long list, end, close button highlighted")
     check("long closes", send("polyfillcard close"), r"\[card\] list closed \(console\)")
 
-    check("fine", send("polyfillcard open fine"), r"\[card\] list open: 0 repaired, 0 need")
+    check("fine", send("polyfillcard open fine"), r"\[card\] list open: 0 repaired, 0 might work")
     shot("nothing to repair")
     check("fine closes", send("polyfillcard close"), r"\[card\] list closed \(console\)")
 
