@@ -104,6 +104,7 @@ namespace Polyfill.ModFixes
             new TimeNeverStopsSleep(),
             new TrackerFixKeepsSavedTracking(),
             new Section97DealPopup(),
+            new SavesPlusButtonLabels(),
             new VisualAssetsSweepSurvivesSceneChange(),
             new GenericDialoguePerNpc(),
             new ConsumeDoneEvent(),
