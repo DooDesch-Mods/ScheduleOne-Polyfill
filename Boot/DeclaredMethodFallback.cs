@@ -61,12 +61,14 @@ namespace Polyfill.Boot
                     postfix: new HarmonyMethod(typeof(DeclaredMethodFallback), nameof(Fallback)));
 
                 // A mod that patches by hand looks the method up with AccessTools.Method, which throws on a
-                // doubled name the same way. Only the name-only answer is added there: Method already walks
-                // the base chain, so the stand-in fallback has nothing to add.
+                // doubled name the same way. It gets the name-only answer and the renames marked for it:
+                // Method already walks the base chain, so the stand-in fallback has nothing to add.
                 var method = AccessTools.Method(typeof(AccessTools), nameof(AccessTools.Method),
                     new[] { typeof(Type), typeof(string), typeof(Type[]), typeof(Type[]) });
                 if (method != null)
-                    harmony.Patch(method, prefix: new HarmonyMethod(typeof(DeclaredMethodFallback), nameof(Unambiguous)));
+                    harmony.Patch(method,
+                        prefix: new HarmonyMethod(typeof(DeclaredMethodFallback), nameof(Unambiguous)),
+                        postfix: new HarmonyMethod(typeof(DeclaredMethodFallback), nameof(RenamedByHand)));
                 else
                     log.Warning("[harmony] AccessTools.Method is not where it was, so a hand-written patch naming a "
                               + "doubled method without parameters still meets two methods.");
@@ -92,6 +94,26 @@ namespace Polyfill.Boot
             catch (Exception e)
             {
                 log.Warning("[harmony] could not install the lookup fallback: " + e.Message);
+            }
+        }
+
+        /// <summary>A method the build renamed, for a lookup through <c>AccessTools.Method</c>.</summary>
+        private static void RenamedByHand(Type type, string name, Type[] parameters, Type[] generics,
+                                          ref MethodInfo __result)
+        {
+            if (__result != null || type == null || name == null) return;
+            string renamed = RenamedMethods.ByHandSuccessor(type.FullName, name);
+            if (renamed == null) return;
+
+            try
+            {
+                __result = AccessTools.Method(type, renamed, parameters, generics);
+                if (__result != null) _log?.Msg($"[harmony] {type.Name}.{name} is answered with {renamed}.");
+                else _log?.Warning($"[harmony] {type.Name}.{renamed} is not there, so {name} stays unfound.");
+            }
+            catch (Exception e)
+            {
+                _log?.Warning($"[harmony] could not look up {type.Name}.{renamed} for {name}: " + e.Message);
             }
         }
 

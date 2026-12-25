@@ -30,6 +30,8 @@ namespace Polyfill.Contract
             internal string OldName;
             internal string NewName;
             internal string Because;
+            /// <summary>Also answer <c>AccessTools.Method</c>, for a mod that patches by hand with it.</summary>
+            internal bool ByHand;
         }
 
         internal static readonly Entry[] All =
@@ -219,6 +221,7 @@ namespace Polyfill.Contract
                 Type = "Il2CppScheduleOne.Management.ConfigurableType",
                 OldName = "GetTypeName",
                 NewName = "GetName",
+                ByHand = true,
                 Because = "0.4.7f12 GetTypeName(EConfigurableType) returned the name of an assignable object "
                         + "(ConfigurableType.cs:5); 0.4.8f10 GetName(EConfigurableType) takes the same "
                         + "argument and returns the same string",
@@ -231,6 +234,17 @@ namespace Polyfill.Contract
             if (type == null || oldName == null) return null;
             foreach (var entry in All)
                 if (string.Equals(entry.Type, type, StringComparison.Ordinal)
+                    && string.Equals(entry.OldName, oldName, StringComparison.Ordinal))
+                    return entry.NewName;
+            return null;
+        }
+
+        /// <summary>The successor for a lookup through <c>AccessTools.Method</c>, or null.</summary>
+        internal static string ByHandSuccessor(string type, string oldName)
+        {
+            if (type == null || oldName == null) return null;
+            foreach (var entry in All)
+                if (entry.ByHand && string.Equals(entry.Type, type, StringComparison.Ordinal)
                     && string.Equals(entry.OldName, oldName, StringComparison.Ordinal))
                     return entry.NewName;
             return null;
