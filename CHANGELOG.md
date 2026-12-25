@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## [0.16.3] - 2026-12-25
+
+### Fixed
+- SavesPlus: the delete button no longer reads "Export", and its dialog shows its own words again on 0.4.8.
+- StreetVend: vending machines load again on 0.4.8, and their "E" prompt is back so you can open them.
+- Custom Brands: the deal popup shows the branding bonus again on 0.4.8, without its name.
+
 ## [0.16.2] - 2026-12-25
 
 ### Fixed (not tested in game)
