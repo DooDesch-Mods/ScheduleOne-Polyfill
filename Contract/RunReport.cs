@@ -29,8 +29,9 @@ namespace Polyfill.Contract
         /// would print blocked over a mod whose names are all present, which is a worse lie than the
         /// silence it replaces.
         /// </remarks>
-        /// Derived from the kind, so a report read back from the file says the same as the one written.
-        internal bool Note => Kind == "shape-coupled";
+        /// Derived from what the file holds, so a report read back says the same as the one written. A clone
+        /// a fix covers carries that fix as its hint and counts until the fix has repaired it.
+        internal bool Note => Kind == "shape-coupled" && string.IsNullOrEmpty(Hint);
         internal string Scope;    // the game assembly it was expected in
         internal string Symbol;   // what the mod asks for
         internal string Reason;   // why it is not there
