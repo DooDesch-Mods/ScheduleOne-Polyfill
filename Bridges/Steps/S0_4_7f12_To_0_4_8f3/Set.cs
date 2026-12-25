@@ -191,6 +191,24 @@ namespace Polyfill.Bridges.Steps.S0_4_7f12_To_0_4_8f3
                         + "as 0.4.8's InteractionMask, renamed with its field (_interactionMask on 0.4.8f4)",
                 Emit = (module, type) => Forwards.EmitGetterRename(module, type, "get_Interaction_SearchMask", "InteractionMask"),
             };
+            yield return new Bridge
+            {
+                Assembly = "Assembly-CSharp", DeclaringType = "Il2CppScheduleOne.Interaction.InteractionManager",
+                OldName = "get_interaction_SearchMask", ParameterCount = 0,
+                Because = "0.4.7's interaction_SearchMask was the field behind Interaction_SearchMask "
+                        + "(InteractionManager.cs:22, :63 on 0.4.7f12); 0.4.8 reads the same mask through InteractionMask",
+                Emit = (module, type) => Forwards.EmitGetterRename(module, type, "get_interaction_SearchMask", "InteractionMask"),
+            };
+            yield return new Bridge
+            {
+                Assembly = "Assembly-CSharp", DeclaringType = "Il2CppScheduleOne.Quests.Contract/BonusPayment",
+                OldName = ".ctor", ParameterCount = 2, AllowOverload = true,
+                ParameterTypes = new[] { "System.String", "System.Single" },
+                Because = "0.4.7's BonusPayment(title, amount) took the text shown in the deal popup "
+                        + "(Contract.cs:29-33 on 0.4.7f12); 0.4.8 takes one of its own five bonus types instead "
+                        + "(Contract.cs:36-40 on 0.4.8), so the amount is kept and the popup shows it without a text",
+                Emit = EmitBonusPayment,
+            };
 
             // ---- property ----
             yield return new Bridge
@@ -556,6 +574,31 @@ namespace Polyfill.Bridges.Steps.S0_4_7f12_To_0_4_8f3
             il.Emit(OpCodes.Ldarg_1);
             il.Emit(OpCodes.Ldarg_3);
             il.Emit(target.IsVirtual ? OpCodes.Callvirt : OpCodes.Call, target);
+            il.Emit(OpCodes.Ret);
+            return method;
+        }
+
+        /// <summary>BonusPayment(title, amount) as BonusPayment(no type, amount).</summary>
+        private static MethodDefinition EmitBonusPayment(ModuleDefinition module, TypeDefinition bonus)
+        {
+            MethodDefinition target = null;
+            foreach (var candidate in bonus.Methods)
+                if (candidate.IsConstructor && !candidate.IsStatic && candidate.Parameters.Count == 2
+                    && candidate.Parameters[0].ParameterType.Name == "EType")
+                    target = candidate;
+            if (target == null) return null;
+
+            var method = new MethodDefinition(".ctor",
+                MethodAttributes.Public | MethodAttributes.HideBySig | MethodAttributes.SpecialName
+                | MethodAttributes.RTSpecialName, module.TypeSystem.Void);
+            method.Parameters.Add(new ParameterDefinition("title", ParameterAttributes.None, module.TypeSystem.String));
+            method.Parameters.Add(new ParameterDefinition("amount", ParameterAttributes.None, module.TypeSystem.Single));
+            var il = method.Body.GetILProcessor();
+            // -1 is none of the game's types, so the popup finds no text for it and shows the amount alone.
+            il.Emit(OpCodes.Ldarg_0);
+            il.Emit(OpCodes.Ldc_I4_M1);
+            il.Emit(OpCodes.Ldarg_2);
+            il.Emit(OpCodes.Call, target);
             il.Emit(OpCodes.Ret);
             return method;
         }
