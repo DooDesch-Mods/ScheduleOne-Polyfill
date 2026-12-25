@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [0.16.2] - 2026-12-25
+
+### Fixed (not tested in game)
+- Mods that patch the dialogue bubble above an NPC bind that patch again on 0.4.8.
+- Mods that fade compass markers no longer fail on the missing group.
+
 ## [0.16.1] - 2026-12-25
 
 ### Fixed

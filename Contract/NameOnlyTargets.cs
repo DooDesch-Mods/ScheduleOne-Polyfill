@@ -97,6 +97,14 @@ namespace Polyfill.Contract
                 Because = "0.4.8's CreateSendableMessage(ResolvableText) is the game's (MSGConversation.cs:728 on "
                         + "0.4.8f4); the string form beside it is the one Polyfill puts back for callers",
             },
+            new Entry
+            {
+                Type = "Il2CppScheduleOne.Dialogue.DialogueHandler",
+                Name = "ShowWorldspaceDialogue",
+                Parameters = new[] { "String", "Single" },
+                Because = "0.4.7 had one ShowWorldspaceDialogue(string, float) (DialogueHandler.cs:503 on 0.4.7f12); "
+                        + "0.4.8 has ShowWorldspaceDialogue(string dialogueKey) beside the form with the duration",
+            },
         };
 
         /// <summary>The entry for this name on this type, or null.</summary>

@@ -73,6 +73,16 @@ namespace Polyfill.Bridges.Steps.S0_4_7f12_To_0_4_8f3
                 Emit = (module, type) => Held.EmitHeldSetter(module, type, "set_vehicleName", module.TypeSystem.String),
             };
 
+            // ---- compass ----
+            yield return new Bridge
+            {
+                Assembly = "Assembly-CSharp", DeclaringType = "Il2CppScheduleOne.UI.Compass.CompassManager/Element",
+                OldName = "get_Group", ParameterCount = 0,
+                Because = "0.4.7's Element.Group was the CanvasGroup on the element's rect (CompassManager.cs:40-50 on "
+                        + "0.4.7f12); 0.4.8 keeps only the rect, so the group is read from it and added when it has none",
+                Emit = EmitCompassGroupGet,
+            };
+
             // ---- delivery shops ----
             yield return new Bridge
             {
@@ -435,6 +445,59 @@ namespace Polyfill.Bridges.Steps.S0_4_7f12_To_0_4_8f3
             });
             il.Append(none);
             return true;
+        }
+
+        private static MethodDefinition EmitCompassGroupGet(ModuleDefinition module, TypeDefinition element)
+        {
+            var rect = Getter(element, "Rect");
+            var group = TypeOfProperty(module, "UnityEngine.CanvasGroup");
+            MethodDefinition owner = null;
+            for (var at = rect?.ReturnType.Resolve(); at != null && owner == null; at = at.BaseType?.Resolve())
+                owner = Getter(at, "gameObject");
+            if (rect == null || group == null || owner == null) return null;
+            var target = owner.ReturnType.Resolve();
+            var get = GenericUp(module, target, "GetComponent", group);
+            var add = GenericUp(module, target, "AddComponent", group);
+            if (get == null || add == null) return null;
+
+            var method = Accessor(module, "get_Group", group);
+            var host = Local(module, method, owner.ReturnType);
+            var found = Local(module, method, group);
+            var il = method.Body.GetILProcessor();
+            var there = il.Create(OpCodes.Nop);
+            var done = il.Create(OpCodes.Ldloc, found);
+            // if (Rect == null) return null;
+            il.Emit(OpCodes.Ldarg_0);
+            il.Emit(OpCodes.Call, rect);
+            il.Emit(OpCodes.Brtrue, there);
+            il.Emit(OpCodes.Ldnull);
+            il.Emit(OpCodes.Ret);
+            il.Append(there);
+            // return Rect.gameObject.GetComponent<CanvasGroup>() ?? Rect.gameObject.AddComponent<CanvasGroup>();
+            il.Emit(OpCodes.Ldarg_0);
+            il.Emit(OpCodes.Call, rect);
+            il.Emit(OpCodes.Callvirt, module.ImportReference(owner));
+            il.Emit(OpCodes.Stloc, host);
+            il.Emit(OpCodes.Ldloc, host);
+            il.Emit(OpCodes.Callvirt, get);
+            il.Emit(OpCodes.Stloc, found);
+            il.Emit(OpCodes.Ldloc, found);
+            il.Emit(OpCodes.Brtrue, done);
+            il.Emit(OpCodes.Ldloc, host);
+            il.Emit(OpCodes.Callvirt, add);
+            il.Emit(OpCodes.Stloc, found);
+            il.Append(done);
+            il.Emit(OpCodes.Ret);
+            return Forwards.AsProperty(element, method);
+        }
+
+        /// <summary>A type from another assembly, taken from a property of the game that answers it.</summary>
+        private static TypeReference TypeOfProperty(ModuleDefinition module, string fullName)
+        {
+            foreach (var type in module.GetTypes())
+                foreach (var property in type.Properties)
+                    if (property.PropertyType.FullName == fullName) return property.PropertyType;
+            return null;
         }
 
         private static MethodDefinition EmitShopNameGet(ModuleDefinition module, TypeDefinition delivery)
