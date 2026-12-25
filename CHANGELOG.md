@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## [0.16.5] - 2026-12-25
+
+### Fixed
+- The main menu card no longer lists Mod Manager & Phone App, ProductManager or RVRepairVan as not fully fixed on 0.4.8.
+
 ## [0.16.4] - 2026-12-25
 
 ### Fixed
