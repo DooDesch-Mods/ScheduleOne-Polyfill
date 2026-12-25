@@ -46,6 +46,7 @@ namespace Polyfill.Contract
             C("polyfillpanel",   "open an employee's management panel, to look at a UI repair", "polyfillpanel packager"),
             C("polyfillrack",    "list, fill or empty a storage-rack slot, to watch a restock mod", "polyfillrack fill pseudo 5 largestoragerack"),
             C("polyfillstack",   "log an item's stack limit and the inventory slots that hold it", "polyfillstack pseudo"),
+            C("polyfillquest",   "put a quest without a title in front of the list and look up another", "polyfillquest"),
 #endif
             C("polyfillhelp",    "list the polyfill commands", "polyfillhelp"),
         };

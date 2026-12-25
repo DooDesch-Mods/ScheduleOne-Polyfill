@@ -106,6 +106,7 @@ namespace Polyfill.ModFixes
             new Section97DealPopup(),
             new SavesPlusButtonLabels(),
             new StreetVendPrompts(),
+            new UntitledQuestLookup(),
             new VisualAssetsSweepSurvivesSceneChange(),
             new GenericDialoguePerNpc(),
             new ConsumeDoneEvent(),
