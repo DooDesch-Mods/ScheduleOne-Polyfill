@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [0.16.1] - 2026-12-25
+
+### Fixed
+- The main menu card no longer tells you to update mods that are already on their latest version. It now says
+  "not fully fixed": those need a fix from their author.
+
 ## [0.16.0] - 2026-12-24
 
 ### Added

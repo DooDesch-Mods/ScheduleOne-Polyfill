@@ -9,7 +9,7 @@ using static Polyfill.Report.CardParts;
 namespace Polyfill.Report
 {
     /// <summary>
-    /// The list behind the main menu card: which mods Polyfill repaired and which need an update.
+    /// The list behind the main menu card: which mods Polyfill repaired and which it could not fully fix.
     /// </summary>
     /// <remarks>
     /// It covers the whole menu while it is open, so a click beside it closes it and reaches nothing under
@@ -48,7 +48,7 @@ namespace Polyfill.Report
             {
                 Build(repaired, blocked);
                 ListenForEscape();
-                Core.Log.Msg($"[card] list open: {repaired.Count} repaired, {blocked.Count} need an update, "
+                Core.Log.Msg($"[card] list open: {repaired.Count} repaired, {blocked.Count} not fully fixed, "
                            + $"{ReportReader.PlayerMods.Count} checked.");
             }
             catch (Exception e)
@@ -178,7 +178,7 @@ namespace Polyfill.Report
             {
                 float y = Group("Repaired by Polyfill", repaired, Good, Icon.Check, 0f, font);
                 if (y > 0f) y += GroupGap;
-                Group("Needs an update", blocked, Attention, Icon.ArrowUp, y, font);
+                Group("Not fully fixed", blocked, Attention, Icon.Alert, y, font);
             }
             if (_overflow > 0f) Scrollable(list, viewHeight);
 
