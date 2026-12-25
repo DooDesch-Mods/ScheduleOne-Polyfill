@@ -214,6 +214,15 @@ namespace Polyfill.Contract
                         + "JoinGame(string joinCode) has the same body, and Lobby calls it with the lobby owner's "
                         + "Steam ID (LoadManager.cs:691, Lobby.cs:308)",
             },
+            new Entry
+            {
+                Type = "Il2CppScheduleOne.Management.ConfigurableType",
+                OldName = "GetTypeName",
+                NewName = "GetName",
+                Because = "0.4.7f12 GetTypeName(EConfigurableType) returned the name of an assignable object "
+                        + "(ConfigurableType.cs:5); 0.4.8f10 GetName(EConfigurableType) takes the same "
+                        + "argument and returns the same string",
+            },
         };
 
         /// <summary>What this name became on the type, or null when nothing is on record.</summary>
