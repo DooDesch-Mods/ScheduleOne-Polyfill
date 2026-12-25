@@ -50,6 +50,7 @@ namespace Polyfill.Report
             ["polyfillpanel"] = ManagementPanel.Open,
             ["polyfillrack"] = RackSlot.Run,
             ["polyfillstack"] = StackCheck.Run,
+            ["polyfillquest"] = ModFixes.UntitledQuestLookup.Command,
 #endif
             ["polyfillhelp"] = _ => Help(),
         };
