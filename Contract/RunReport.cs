@@ -29,7 +29,9 @@ namespace Polyfill.Contract
         /// would print blocked over a mod whose names are all present, which is a worse lie than the
         /// silence it replaces.
         /// </remarks>
-        internal bool Note;
+        /// Derived from what the file holds, so a report read back says the same as the one written. A clone
+        /// a fix covers carries that fix as its hint and counts until the fix has repaired it.
+        internal bool Note => Kind == "shape-coupled" && string.IsNullOrEmpty(Hint);
         internal string Scope;    // the game assembly it was expected in
         internal string Symbol;   // what the mod asks for
         internal string Reason;   // why it is not there
@@ -85,6 +87,19 @@ namespace Polyfill.Contract
         internal readonly List<Finding> Findings = new();
 
         /// <summary>
+        /// A name the mod carries and never runs on a build without it, so it is no gap.
+        /// </summary>
+        /// <remarks>
+        /// RVRepairVan 4.5.0 and later adds VehicleHumanoidCollider behind its own version check, and the
+        /// type is gone from 0.4.8. A reference in the assembly cannot show that guard.
+        /// </remarks>
+        private bool GuardedByTheMod(Finding finding)
+            => AssemblyName == "RVRepairVan"
+            && finding.Symbol != null
+            && finding.Symbol.EndsWith("ScheduleOne.Vehicles.VehicleHumanoidCollider", System.StringComparison.Ordinal)
+            && System.Version.TryParse(Version, out var version) && version >= new System.Version(4, 5, 0);
+
+        /// <summary>
         /// The ids of the per-mod fixes that applied to this mod in this run.
         /// </summary>
         /// <remarks>
@@ -131,6 +146,7 @@ namespace Polyfill.Contract
                 foreach (var finding in Findings)
                 {
                     if (finding.Note) continue;          // a note is not a missing name
+                    if (GuardedByTheMod(finding)) continue;
                     any = true;
 
                     // A CANDIDATE IS NOT A REPAIR, and treating it as one is the worst thing this file
