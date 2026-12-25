@@ -19,7 +19,7 @@ namespace Polyfill.Report
         internal static readonly Color Attention = new(0.96f, 0.70f, 0.24f, 1f);
         internal static readonly Color Quiet = new(0.66f, 0.70f, 0.75f, 1f);
 
-        internal enum Icon { Check, ArrowUp, Close, ChevronRight }
+        internal enum Icon { Check, Alert, Close, ChevronRight }
 
         /// <summary>Whether the pointer is on something, and how far its highlight has faded in.</summary>
         internal sealed class Hover
@@ -200,8 +200,7 @@ namespace Polyfill.Report
             // The paths in Lucide's 24 unit box, y pointing down.
             var lines = icon switch
             {
-                Icon.ArrowUp => new[] { (new Vector2(12, 19), new Vector2(12, 5)), (new Vector2(5, 12), new Vector2(12, 5)),
-                                        (new Vector2(12, 5), new Vector2(19, 12)) },
+                Icon.Alert => new[] { (new Vector2(12, 6), new Vector2(12, 13)), (new Vector2(12, 17.8f), new Vector2(12, 18)) },
                 Icon.Close => new[] { (new Vector2(18, 6), new Vector2(6, 18)), (new Vector2(6, 6), new Vector2(18, 18)) },
                 Icon.ChevronRight => new[] { (new Vector2(9, 18), new Vector2(15, 12)), (new Vector2(15, 12), new Vector2(9, 6)) },
                 _ => new[] { (new Vector2(20, 6), new Vector2(9, 17)), (new Vector2(9, 17), new Vector2(4, 12)) },

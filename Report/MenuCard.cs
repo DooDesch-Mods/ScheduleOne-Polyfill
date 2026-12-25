@@ -160,13 +160,13 @@ namespace Polyfill.Report
             {
                 _count = repaired;
                 _sentence = n => n == 1 ? "1 mod repaired" : n + " mods repaired";
-                if (blocked > 0) detail = blocked == 1 ? "1 mod needs an update" : blocked + " mods need an update";
+                if (blocked > 0) detail = blocked == 1 ? "1 mod not fully fixed" : blocked + " mods not fully fixed";
             }
             else if (blocked > 0)
             {
                 accent = Attention;
                 _count = blocked;
-                _sentence = n => n == 1 ? "1 mod needs an update" : n + " mods need an update";
+                _sentence = n => n == 1 ? "1 mod not fully fixed" : n + " mods not fully fixed";
             }
             else
             {
@@ -185,7 +185,7 @@ namespace Polyfill.Report
 
             _badge = Box("Badge", _card, accent, Rounded(28));
             Place(_badge, new Vector2(50f, Height / 2f), new Vector2(56f, 56f));
-            var mark = Box("Mark", _badge, Color.white, Drawn(repaired == 0 && blocked > 0 ? Icon.ArrowUp : Icon.Check, 36f));
+            var mark = Box("Mark", _badge, Color.white, Drawn(repaired == 0 && blocked > 0 ? Icon.Alert : Icon.Check, 36f));
             Place(mark, new Vector2(28f, 28f), new Vector2(36f, 36f));
             _badge.localScale = Vector3.zero;
 
@@ -199,7 +199,7 @@ namespace Polyfill.Report
             Line("Detail", detail, font, 17f, Quiet, 24f);
 
             _chimed = false;
-            Core.Log.Msg($"[card] shown: {repaired} repaired, {blocked} need an update, {mods.Count} checked.");
+            Core.Log.Msg($"[card] shown: {repaired} repaired, {blocked} not fully fixed, {mods.Count} checked.");
         }
 
         private static void Click()
