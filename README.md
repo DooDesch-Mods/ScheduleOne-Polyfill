@@ -11,7 +11,7 @@
 ![MelonLoader](https://img.shields.io/badge/MelonLoader-0.7.3+-green)
 [![Discord](https://mods.doodesch.de/img/badge.svg)](https://mods.doodesch.de) [![Polyfill](https://polyfill.doomods.com/badge/polyfill.svg)](https://polyfill.doomods.com/mod/polyfill)
 
-[![MLVScan Polyfill.Boot.dll](https://mlvscan.com/attestations/att__EAGKc2QLgUKbhXpx_Q5Bx2D/badge.svg)](https://mlvscan.com/attestations/att__EAGKc2QLgUKbhXpx_Q5Bx2D) [![MLVScan Polyfill.dll](https://mlvscan.com/attestations/att_MtavGy0ulDWK2zHPG3i-qo9s/badge.svg)](https://mlvscan.com/attestations/att_MtavGy0ulDWK2zHPG3i-qo9s)
+[![MLVScan Polyfill.Boot.dll](https://mlvscan.com/attestations/att_MFw3V2G3a4ZA1GgnyxA-VaVJ/badge.svg)](https://mlvscan.com/attestations/att_MFw3V2G3a4ZA1GgnyxA-VaVJ) [![MLVScan Polyfill.dll](https://mlvscan.com/attestations/att_tfTpfYbSup4vnh4rtsJ8FQLv/badge.svg)](https://mlvscan.com/attestations/att_tfTpfYbSup4vnh4rtsJ8FQLv)
 
 ![Polyfill](https://raw.githubusercontent.com/DooDesch-Mods/ScheduleOne-Polyfill/main/docs/img/header.jpg)
 
