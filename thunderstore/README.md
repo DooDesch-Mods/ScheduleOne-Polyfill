@@ -56,7 +56,7 @@ Switch the developer console on in the game's settings.
 
 ## Good to know
 
-- Made for Schedule I 0.4.6 and 0.4.7
+- Made for Schedule I 0.4.6 to 0.4.9
 - Asks once if it may send anonymous reports: your mods, what broke, how long you played. Never your name,
   your save or your folders
 - Only changes things on your own PC. Your save is untouched

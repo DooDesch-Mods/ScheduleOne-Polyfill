@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here.
 
+## [1.0.0] - 2026-12-28
+
+### Added
+- Support for Schedule I 0.4.9.
+- A Polyfill button in the main menu and the pause menu opens your list of mods.
+- Create report writes one file with your errors and copies it, so you can paste it in Discord.
+
+### Fixed
+- Interaction prompts that mods add to objects no longer stay switched off.
+- Opioid Expansion registers its effects again, and its NPC speech bubbles and employee messages are back (not tested with the mod in game).
+
+### Changed
+- The main menu card calls mods Polyfill could not fully repair "might work" instead of "not fully fixed".
+
 ## [0.16.5] - 2026-12-25
 
 ### Fixed
