@@ -1,0 +1,174 @@
+# polyfill-versiondb 1
+# from=0.4.8f10
+# to=0.4.9f4
+# counts=R:1 -:152 ?:16
+# op|kind|type|from|to|arity|origin|rule|confidence|note
+R|F|ScheduleOne.DevUtilities.OptimizedLight|_Light|Light|0|derived|name-underscore|high|
+-|M|ScheduleOne.DevUtilities.LightFader|RemoveDistance||1|derived|removed|high|
+-|M|ScheduleOne.DevUtilities.LightFader|RemoveDistanceAt||1|derived|removed|high|
+-|M|ScheduleOne.DevUtilities.LightFader|TickDistance||1|derived|removed|high|
+-|M|ScheduleOne.DevUtilities.LightFader|TrackDistance||3|derived|removed|high|
+-|P|ScheduleOne.DevUtilities.OptimizedLight|Band||0|derived|removed|high|
+-|F|ScheduleOne.DevUtilities.OptimizedLight|MovedSqr||0|derived|removed|high|
+-|F|ScheduleOne.DevUtilities.OptimizedLight|TrackMarginMetres||0|derived|removed|high|
+-|M|ScheduleOne.DevUtilities.OptimizedLight|UpdateCullFadeWithDistance||2|derived|removed|high|
+-|F|ScheduleOne.DevUtilities.OptimizedLight|_band||0|derived|removed|high|
+-|F|ScheduleOne.DevUtilities.OptimizedLight|_lastCoarsePosition||0|derived|removed|high|
+-|V|ScheduleOne.DevUtilities.OptimizedLight.ECullMode|FadeWithDistance||0|derived|removed|high|
+-|P|ScheduleOne.DevUtilities.Settings|ChristmasEventActive||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.GenerateRaysJob|CellSize||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.GenerateRaysJob|CellsX||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.GenerateRaysJob|CellsY||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.GenerateRaysJob|Commands||0|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.GenerateRaysJob|Execute||1|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.GenerateRaysJob|LayerMask||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.GenerateRaysJob|MaxDistance||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.GenerateRaysJob|ObjectCenters||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.GenerateRaysJob|ObjectCount||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.GenerateRaysJob|Origin||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.GenerateRaysJob|RaysPerObject||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionData|Data||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|Bounds||0|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|CalculateCells||0|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|CheckData||0|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|DebugCellRays||0|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|DebugSpecifiedObjectState||0|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|DoOcclusionBakeRoutine||0|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|GetObjectVisiblityState||2|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|GetStateAtWorldPosition||2|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|IsObjectCornersVisible||2|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|IsObjectFaceVisible||9|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|IsObjectVisible||2|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|IsPointVisible||2|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|OnDrawGizmos||0|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|RunOcclusionBake||0|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|SetActive||1|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|SetObjectStateBasedOnPosition||1|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|WorldPositionToOcclusionIndex||1|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|WorldToCellIndex||3|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|_bakeRoutine||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|_boundsColor||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|_cellColor||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|_cellLocation||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|_cellSize||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|_debugCellCount||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|_debugDrawCells||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|_debugDrawGizmos||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|_debugDrawRays||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|_debugRayCount||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|_debugSpecifiedObjectIndex||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|_debugSphereSize||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|_inclusionZoneColor||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|_inclusionZones||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|_isActive||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|_maxDistance||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|_occlusionDataAsset||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|_occlusionLayerMask||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|_occlusionObjects||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|_showCellStateForSpecifiedObject||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|_stopwatch||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|_treeLayer||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|_treeLayerMask||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|_visibilityThreshold||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager|hits||0|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager2|DoOcclusionBakeRoutine||0|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager2|RunOcclusionBake||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager2|_bakeRoutine||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager2|_bounds||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager2|_cellSize||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager2|_cellsX||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager2|_cellsY||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager2|_cellsZ||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager2|_inclusionZones||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager2|_maxDistance||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager2|_occlusionLayerMask||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager2|_occlusionObjects||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager2|_totalCells||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionManager2|_visibilityData||0|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|CalculateNumberOfVertices||0|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|DrawFaceChunks||7|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|GetCornerPositions||0|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|GetNumberOfVertices||1|derived|removed|high|
+-|P|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|IncludeBack||0|derived|removed|high|
+-|P|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|IncludeBottom||0|derived|removed|high|
+-|P|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|IncludeFront||0|derived|removed|high|
+-|P|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|IncludeLeft||0|derived|removed|high|
+-|P|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|IncludeRight||0|derived|removed|high|
+-|P|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|IncludeTop||0|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|OnDrawGizmos||0|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|SetActive||1|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|SetObjectOcclusion||1|derived|removed|high|
+-|P|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|Size||0|derived|removed|high|
+-|P|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|Subdivisions||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|_includeBack||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|_includeBottom||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|_includeFront||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|_includeLeft||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|_includeRight||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|_includeTop||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|_isActive||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|_lodGroups||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|_meshRenderers||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|boundsColor||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|centerColor||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|cubeSize||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|gizmoSphereRadius||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.OcclusionObject|subdivisions||0|derived|removed|high|
+-|M|ScheduleOne.Development.Experimental.OcclusionCulling.ProcessHitsJob|Execute||1|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.ProcessHitsJob|Hits||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.ProcessHitsJob|ObjectCount||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.ProcessHitsJob|RaysPerObject||0|derived|removed|high|
+-|F|ScheduleOne.Development.Experimental.OcclusionCulling.ProcessHitsJob|VisibilityData||0|derived|removed|high|
+-|M|ScheduleOne.Lighting.ShadowLODController|RecalculateDistances||0|derived|removed|high|
+-|F|ScheduleOne.Lighting.ShadowLODController|RefreshMovementThreshold||0|derived|removed|high|
+-|M|ScheduleOne.Lighting.ShadowLODController|UpdateShadows||0|derived|removed|high|
+-|F|ScheduleOne.Lighting.ShadowLODController|_appliedShadowsMode||0|derived|removed|high|
+-|F|ScheduleOne.Lighting.ShadowLODController|_hardShadowDistance||0|derived|removed|high|
+-|F|ScheduleOne.Lighting.ShadowLODController|_hardShadowDistanceSqr||0|derived|removed|high|
+-|F|ScheduleOne.Lighting.ShadowLODController|_lights||0|derived|removed|high|
+-|F|ScheduleOne.Lighting.ShadowLODController|_softShadowDistance||0|derived|removed|high|
+-|F|ScheduleOne.Lighting.ShadowLODController|_softShadowDistanceSqr||0|derived|removed|high|
+-|F|ScheduleOne.Lighting.ShadowLODController|_softShadowEnabled||0|derived|removed|high|
+-|M|ScheduleOne.PlayerScripts.PlayerCamera|SetFreeCam||2|derived|removed|high|
+-|M|ScheduleOne.Reflections.ReflectionProbeManager|GetOffset24HourTime||2|derived|removed|high|
+-|P|ScheduleOne.Reflections.ReflectionProbeManager|ReflectionProbe||0|derived|removed|high|
+-|F|ScheduleOne.Reflections.ReflectionProbeManager|_probe||0|derived|removed|high|
+-|M|ScheduleOne.Reflections.SSRFeature|AddRenderPasses||2|derived|removed|high|
+-|M|ScheduleOne.Reflections.SSRFeature|Create||0|derived|removed|high|
+-|M|ScheduleOne.Reflections.SSRFeature|Dispose||1|derived|removed|high|
+-|M|ScheduleOne.Reflections.SSRFeature|SetupRenderPasses||2|derived|removed|high|
+-|F|ScheduleOne.Reflections.SSRFeature|_ssrPass||0|derived|removed|high|
+-|F|ScheduleOne.Reflections.SSRFeature|settings||0|derived|removed|high|
+-|F|ScheduleOne.Reflections.SSRFeature.SSRSettings|BlurSize||0|derived|removed|high|
+-|F|ScheduleOne.Reflections.SSRFeature.SSRSettings|EnvironmentReplacement||0|derived|removed|high|
+-|F|ScheduleOne.Reflections.SSRFeature.SSRSettings|Intensity||0|derived|removed|high|
+-|F|ScheduleOne.Reflections.SSRFeature.SSRSettings|Material||0|derived|removed|high|
+-|F|ScheduleOne.Reflections.SSRFeature.SSRSettings|MaxDistance||0|derived|removed|high|
+-|F|ScheduleOne.Reflections.SSRFeature.SSRSettings|MaxRoughnessBlurScale||0|derived|removed|high|
+-|F|ScheduleOne.Reflections.SSRFeature.SSRSettings|MaxSteps||0|derived|removed|high|
+-|F|ScheduleOne.Reflections.SSRFeature.SSRSettings|MinSmoothness||0|derived|removed|high|
+-|F|ScheduleOne.Reflections.SSRFeature.SSRSettings|RefinementSteps||0|derived|removed|high|
+-|F|ScheduleOne.Reflections.SSRFeature.SSRSettings|RenderPassEvent||0|derived|removed|high|
+-|F|ScheduleOne.Reflections.SSRFeature.SSRSettings|Stride||0|derived|removed|high|
+-|F|ScheduleOne.Reflections.SSRFeature.SSRSettings|Thickness||0|derived|removed|high|
+-|M|ScheduleOne.Reflections.SSRPass|.ctor||1|derived|removed|high|
+-|F|ScheduleOne.Reflections.SSRPass|_profilingSampler||0|derived|removed|high|
+-|M|ScheduleOne.UI.ConsoleUI|SetIsOpen||1|derived|removed|high|
+-|M|ScheduleOne.Weather.DayNightController|SetLights||1|derived|removed|high|
+-|P|ScheduleOne.Weather.EnvironmentManager|ReflectionProbe||0|derived|removed|high|
+?|F|ScheduleOne.DevUtilities.GraphicsSettings|SSAO||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|M|ScheduleOne.DevUtilities.OptimizedLight|SetDistanceFade||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|F|ScheduleOne.DevUtilities.OptimizedLight|_moving||0|derived|ambiguous|high|1->1 of that shape moved at once
+?|F|ScheduleOne.Instancing.InstancingManager.InstanceBuffer|Args||0|derived|ambiguous|high|2->4 of that shape moved at once
+?|F|ScheduleOne.Instancing.InstancingManager.InstanceBuffer|Buffer||0|derived|ambiguous|high|2->4 of that shape moved at once
+?|F|ScheduleOne.Reflections.SSRPass|PassBlurH||0|derived|ambiguous|high|4->7 of that shape moved at once
+?|F|ScheduleOne.Reflections.SSRPass|PassBlurV||0|derived|ambiguous|high|4->7 of that shape moved at once
+?|F|ScheduleOne.Reflections.SSRPass|PassComposite||0|derived|ambiguous|high|4->7 of that shape moved at once
+?|F|ScheduleOne.Reflections.SSRPass|PassRaymarch||0|derived|ambiguous|high|4->7 of that shape moved at once
+?|F|ScheduleOne.Reflections.SSRPass|_blurResultHandle||0|derived|ambiguous|high|2->2 of that shape moved at once
+?|F|ScheduleOne.Reflections.SSRPass|_compositeHandle||0|derived|ambiguous|high|2->2 of that shape moved at once
+?|F|ScheduleOne.Reflections.SSRPass.ShaderIDs|BlurOffset||0|derived|ambiguous|high|4->29 of that shape moved at once
+?|F|ScheduleOne.Reflections.SSRPass.ShaderIDs|EnvironmentReplacement||0|derived|ambiguous|high|4->29 of that shape moved at once
+?|F|ScheduleOne.Reflections.SSRPass.ShaderIDs|MaxRoughnessBlurScale||0|derived|ambiguous|high|4->29 of that shape moved at once
+?|F|ScheduleOne.Reflections.SSRPass.ShaderIDs|SSRIntensity||0|derived|ambiguous|high|4->29 of that shape moved at once
+?|M|ScheduleOne.UI.ConsoleUI|Deselected||0|derived|ambiguous|high|1->1 of that shape moved at once
