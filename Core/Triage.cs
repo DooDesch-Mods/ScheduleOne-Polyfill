@@ -554,6 +554,23 @@ namespace Polyfill.Core
                     if (same) return;                            // the stand-in answers this call
                 }
 
+                // A bridge may be written for the old name itself, and lands on the stand-in once that is made.
+                var authored = kindPrefix.Length == 0
+                    ? Bridges.Registry.Find(scope, oldFullName, call.Name, call.Parameters.Count, ParameterTypes(call))
+                    : null;
+                if (authored != null)
+                {
+                    report.Findings.Add(new Finding
+                    {
+                        Kind = "member", Scope = scope,
+                        Symbol = oldFullName + "::" + call.Name + "(" + Shape(call) + ")",
+                        Reason = "the type it was on is gone, and the class in its place carries what a rule puts there",
+                        Hint = "hand-written rule: " + authored.Because,
+                        RepairKey = Ask(authored),
+                    });
+                    return;
+                }
+
                 report.Findings.Add(new Finding
                 {
                     Kind = kindPrefix + "member", Scope = scope,
@@ -572,6 +589,18 @@ namespace Polyfill.Core
                        + "'s native class, and a stand-in of that kind carries no fields",
             });
         }
+
+        /// <summary>Asks for a bridge, under the bridge's own signature so one bridge has one key.</summary>
+        private static string Ask(Bridges.Bridge bridge) => Collect(new InteropAugmentor.MemberForward
+        {
+            InAssembly = bridge.Assembly,
+            DeclaringType = bridge.DeclaringType,
+            OldName = bridge.OldName,
+            NewName = null,
+            ParameterCount = bridge.ParameterCount,
+            ParameterTypes = bridge.ParameterTypes,
+            Rule = "curated",
+        });
 
         /// <summary>The parameter type list of a call, as the report spells one.</summary>
         private static string Shape(MethodReference call)
@@ -765,6 +794,23 @@ namespace Polyfill.Core
                 // resolve and this check called it present. Only ever raised for a type Polyfill itself put
                 // back, which is the one case where the two names are known to mean the same thing.
                 string returns = wanted.ReturnType?.FullName;
+                if (kindPrefix.Length == 0 && returns != null
+                    && !string.Equals(returns, method.ReturnType?.FullName, StringComparison.Ordinal)
+                    && Bridges.Registry.Find(scope, declaring.FullName, wanted.Name, wanted.Parameters?.Count ?? 0,
+                                             ParameterTypes(wanted)) is { AllowOverload: true } retyped
+                    && string.Equals(returns, retyped.Returns, StringComparison.Ordinal))
+                {
+                    report.Findings.Add(new Finding
+                    {
+                        Kind = "member", Scope = scope,
+                        Symbol = declaring.FullName + "::" + wanted.Name + Signature(wanted),
+                        Reason = "the method is here and hands back " + (method.ReturnType?.Name ?? "something else")
+                               + " where the mod asks for " + wanted.ReturnType.Name,
+                        Hint = "hand-written rule: " + retyped.Because,
+                        RepairKey = Ask(retyped),
+                    });
+                    return;
+                }
                 bool renamedArgument = ReturnsRenamedArgument(wanted.ReturnType, method.ReturnType, repaired);
                 if (returns != null && (repaired.ContainsKey(returns) || renamedArgument)
                     && !string.Equals(returns, method.ReturnType?.FullName, StringComparison.Ordinal))

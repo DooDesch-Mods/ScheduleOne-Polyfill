@@ -131,6 +131,16 @@ namespace Polyfill.Bridges
         internal bool AllowOverload;
 
         /// <summary>
+        /// What the old signature handed back, by full name, when that is the only part that changed.
+        /// </summary>
+        /// <remarks>
+        /// A compiled call names the return type too, so a getter whose label became another component is
+        /// missing for the mod while a method of that name and those parameters is there. The check takes such
+        /// a member for present, and this is what tells it otherwise. Needs <see cref="AllowOverload"/>.
+        /// </remarks>
+        internal string Returns;
+
+        /// <summary>
         /// Put this one back whether or not a mod is seen asking for it.
         /// </summary>
         /// <remarks>

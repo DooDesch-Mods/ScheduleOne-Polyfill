@@ -70,6 +70,9 @@ namespace Polyfill.Check
         internal static bool Answers(Bridges.TypeRename standIn, MemberReference wanted)
         {
             if (wanted is not MethodReference call || standIn.Answers == null) return false;
+            if (Bridges.Registry.Find(standIn.Assembly, standIn.OldFullName, call.Name, call.Parameters.Count,
+                                      call.Parameters.Select(p => p.ParameterType?.FullName ?? "?").ToArray()) != null)
+                return true;
             foreach (var answer in standIn.Answers)
             {
                 if (answer.Name != call.Name) continue;
