@@ -17,6 +17,9 @@ namespace Polyfill.Report
         private static readonly Regex Folders = new(@"(?:(?<![A-Z])[A-Z]:|<user>)[\\/](?:[^\\/|\r\n""<>:*?]+[\\/])*", Flags);
         private static readonly Regex SteamId = new(@"(?<!\d)7656119\d{10}(?!\d)", Flags);
 
+        // "at Namespace.Type.Method(": a code identifier, even where a namespace equals a user or PC name.
+        private static readonly Regex Frame = new(@"^\s*at [\w.`+<>\[\],]+\.[\w<>`\[\],]+\s*\(", Flags);
+
         // Kept for the rest of the session: an error from the world is still cleaned back in the main menu.
         private static readonly HashSet<string> Players = new(StringComparer.OrdinalIgnoreCase);
         private static bool _namesFailed;
@@ -46,6 +49,14 @@ namespace Polyfill.Report
             text = UserFolder.Replace(text, "<user>");
             text = Folders.Replace(text, "<path>/");
             text = SteamId.Replace(text, "<steam id>");
+            var lines = text.Split('\n');
+            for (int i = 0; i < lines.Length; i++)
+                if (!Frame.IsMatch(lines[i])) lines[i] = Names(lines[i]);
+            return string.Join("\n", lines);
+        }
+
+        private static string Names(string text)
+        {
             text = Word(text, Environment.MachineName, "<pc>");
             text = Word(text, Environment.UserName, "<user>");
             text = Word(text, Path.GetFileName(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)), "<user>");

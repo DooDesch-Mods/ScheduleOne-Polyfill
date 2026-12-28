@@ -256,10 +256,10 @@ namespace Polyfill.Report
             var hover = Clickable(box, () =>
             {
                 ClickSound();
-                string said = PlayerReport.Create(mod);
+                string said = PlayerReport.Create(mod, out bool written);
                 if (_detail == null) return;
                 _detail.text = said;
-                _detail.color = Good;
+                _detail.color = written ? Good : Attention;
             });
             Buttons.Add((box.GetComponent<Image>(), hover));
             ReportButtons[mod?.Display ?? ""] = box.GetComponent<Button>();
