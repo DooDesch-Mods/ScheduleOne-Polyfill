@@ -81,6 +81,7 @@ namespace Polyfill.ModFixes
             new PhoneAppIconWithoutFile(),
             new S1ApiPortraitFraming(),
             new S1ApiCustomCustomersSave(),
+            new S1ApiDealerRestore(),
             new OverTheCounterMugshots(),
             new ChemicalPlantListingPoster(),
             new CashStackLimitSlotRefresh(),
