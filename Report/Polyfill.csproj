@@ -97,6 +97,8 @@
     <Reference Include="UnityEngine.UIModule"><HintPath>$(GameManagedPath)/UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
     <!-- Input, for the wheel over the mod list. See ModListWindow. -->
     <Reference Include="UnityEngine.InputLegacyModule"><HintPath>$(GameManagedPath)/UnityEngine.InputLegacyModule.dll</HintPath><Private>false</Private></Reference>
+    <!-- The player's Steam name, which the report takes out. See Redactor. -->
+    <Reference Include="Il2Cppcom.rlabrecque.steamworks.net"><HintPath>$(GameManagedPath)/Il2Cppcom.rlabrecque.steamworks.net.dll</HintPath><Private>false</Private></Reference>
     <!-- Font is here, not in UI. See MoreRealisticSleepingPhoneFonts. -->
     <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(GameManagedPath)/UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
     <!-- GUI and ScaleMode are here, not in CoreModule. See GuiDrawTexture. -->

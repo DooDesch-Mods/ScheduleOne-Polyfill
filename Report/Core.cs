@@ -20,12 +20,20 @@ namespace Polyfill.Report
     {
         internal static MelonLogger.Instance Log { get; private set; }
 
+        // Before any mod initialises, so what throws there is in the report too.
+        public override void OnEarlyInitializeMelon()
+        {
+            Log = LoggerInstance;
+            Journal.Start();
+        }
+
         public override void OnInitializeMelon()
         {
             Log = LoggerInstance;
             // The mod is loaded in its own right on a machine where the plugin may have been removed,
             // so it installs the store itself rather than assuming somebody else already did.
             Polyfill.Boot.MelonConsentStore.Install();
+            Journal.AttachUnity();
             ConsoleCommands.DeclareForTools();
 
             // Two readings of one number. The plugin cannot ask Unity that early and the version it used is
@@ -100,6 +108,7 @@ namespace Polyfill.Report
             {
             ModFixes.MainSceneLatch.Note(sceneName);
             MenuCard.OnScene(sceneName);
+            MenuEntry.OnScene(sceneName);
         }
 
         public override void OnUpdate()
@@ -107,6 +116,8 @@ namespace Polyfill.Report
             LogCheck.OnUpdate();
             MenuCard.OnUpdate();
             ModListWindow.OnUpdate();
+            MenuEntry.OnUpdate();
+            Journal.OnUpdate();
             if (_fixesRun) return;
             var live = PrefabLookup.Names();
             if (live == null || live.Count == 0) return;
@@ -139,6 +150,7 @@ namespace Polyfill.Report
         /// </remarks>
         public override void OnApplicationQuit()
         {
+            Journal.Save();
             Watch.End();
             Share.Run(ReportReader.Report, Watch.Minutes, Watch.Troubles);
         }
