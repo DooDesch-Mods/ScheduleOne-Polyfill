@@ -24,6 +24,15 @@ namespace Polyfill.ModFixes
     /// NOTHING IS WIRED FOR NOBODY. A stand-in nothing patched gets no postfixes, because two reflected
     /// calls on every close is a cost with no reader.
     ///
+    /// A FORWARDING STAND-IN RUNS ITS PATCHES ONCE. When a mod calls one, its patches run there and the body
+    /// calls the game's method, whose relay would run them a second time. So the relay stays out while a
+    /// stand-in is running.
+    ///
+    /// A PREFIX THAT CAN SAY NO IS ASKED FIRST. Hash up to 1.3.2 keeps the console shut that way. Where a mod
+    /// has such a prefix, the game's call goes through the stand-in as a whole: its prefixes run, its body
+    /// calls the game's method unless one of them said no, and its postfixes follow. The cost is that a
+    /// postfix another mod has on the game's new method runs twice, so everybody else gets the plain relay.
+    ///
     /// AND NOTHING FAILS QUIETLY. Every refusal below says which entry and why, because the whole point
     /// of this fix is that a mod stops failing silently - doing that silently ourselves would be the
     /// same bug one level down.
@@ -36,7 +45,7 @@ namespace Polyfill.ModFixes
         internal override string GameVersions => ">=0.4.6";
 
         internal override string What
-            => "a patch on a method 0.4.6 renamed into two runs again, from both of the methods that "
+            => "a patch on a method the game renamed into two runs again, from both of the methods that "
              + "replaced it";
 
         internal override string StandsDownBecause
@@ -48,9 +57,13 @@ namespace Polyfill.ModFixes
         {
             internal MethodInfo StandIn;
             internal object[] Arguments;
+            internal bool Reached;      // the stand-in's body got to the game's method
         }
 
         private static readonly Dictionary<MethodBase, Relay> Relays = new();
+
+        /// <summary>The forwarding stand-in a mod is calling right now, if any.</summary>
+        private static MethodBase _running;
         private static MelonLogger.Instance _log;
         private static readonly HashSet<string> Complained = new();
 
@@ -60,10 +73,14 @@ namespace Polyfill.ModFixes
             int wired = 0;
             var harmony = new HarmonyLib.Harmony("doodesch.polyfill.replacedmethods");
 
-            foreach (var entry in ReplacedMethods.All)
+            foreach (var entry in ReplacedMethods.All.Concat(ReplacedMethods.Forwarding))
             {
                 var type = AccessTools.TypeByName(entry.Type);
                 if (type == null) continue;               // the type is not on this build; not our business
+
+                bool forwards = Array.IndexOf(ReplacedMethods.Forwarding, entry) >= 0;
+                // Neither half is there: this build still has the old method, and the game calls it.
+                if (forwards && !entry.Replacements.Any(half => HasMethod(type, half.Name))) continue;
 
                 var wanted = Types(entry.Parameters);
                 if (wanted == null)
@@ -86,6 +103,23 @@ namespace Polyfill.ModFixes
 
                 if (!IsPatchedByAnybodyElse(standIn)) continue;
 
+                if (forwards)
+                {
+                    try
+                    {
+                        harmony.Patch(standIn,
+                            prefix: new HarmonyMethod(typeof(PatchesOnReplacedMethods), nameof(Enter))
+                                { priority = Priority.First },
+                            finalizer: new HarmonyMethod(typeof(PatchesOnReplacedMethods), nameof(Leave)));
+                    }
+                    catch (Exception e)
+                    {
+                        Complain(entry.Type, $"{entry.OldName} could not be watched, so patches on it are not "
+                                           + $"carried over: {e.Message}");
+                        continue;
+                    }
+                }
+
                 foreach (var replacement in entry.Replacements)
                 {
                     var takes = Types(replacement.Parameters);
@@ -107,8 +141,12 @@ namespace Polyfill.ModFixes
                     try
                     {
                         Relays[real] = new Relay { StandIn = standIn, Arguments = replacement.Arguments };
-                        harmony.Patch(real, postfix: new HarmonyMethod(
-                            typeof(PatchesOnReplacedMethods), nameof(After)));
+                        if (replacement.Stoppable && CanSayNo(standIn))
+                            harmony.Patch(real, prefix: new HarmonyMethod(
+                                typeof(PatchesOnReplacedMethods), nameof(Instead)) { priority = Priority.Last });
+                        else
+                            harmony.Patch(real, postfix: new HarmonyMethod(
+                                typeof(PatchesOnReplacedMethods), nameof(After)));
                         wired++;
                     }
                     catch (Exception e)
@@ -164,11 +202,52 @@ namespace Polyfill.ModFixes
             }
         }
 
+        private static bool HasMethod(Type type, string name)
+            => type.GetMethods(AccessTools.all).Any(method => method.Name == name);
+
+        private static void Enter(MethodBase __originalMethod, out MethodBase __state)
+        {
+            __state = _running;
+            _running = __originalMethod;
+        }
+
+        private static void Leave(MethodBase __state) => _running = __state;
+
+        /// <summary>Has a mod a prefix on it that returns whether the method may run?</summary>
+        private static bool CanSayNo(MethodBase standIn)
+            => HarmonyLib.Harmony.GetPatchInfo(standIn).Prefixes.Any(patch
+                => patch.PatchMethod.ReturnType == typeof(bool)
+                   && !(patch.owner ?? "").StartsWith("doodesch.polyfill", StringComparison.Ordinal));
+
+        /// <summary>Send the game's call through the stand-in, which calls back here when no prefix objects.</summary>
+        private static bool Instead(object __instance, MethodBase __originalMethod)
+        {
+            if (__instance == null || __originalMethod == null) return true;
+            if (!Relays.TryGetValue(__originalMethod, out var relay)) return true;
+            if (_running == relay.StandIn)
+            {
+                relay.Reached = true;
+                return true;
+            }
+
+            relay.Reached = false;
+            try { relay.StandIn.Invoke(__instance, relay.Arguments); }
+            catch (Exception e)
+            {
+                Complain(relay.StandIn.DeclaringType?.FullName ?? "?",
+                         $"calling {relay.StandIn.Name} for {__originalMethod.Name} threw "
+                       + $"{e.GetBaseException().GetType().Name}: {e.GetBaseException().Message}");
+                return !relay.Reached;      // a broken patch must not cost the player the console
+            }
+            return false;
+        }
+
         /// <summary>Run the old method now, with what this path would have handed it.</summary>
         private static void After(object __instance, MethodBase __originalMethod)
         {
             if (__instance == null || __originalMethod == null) return;
             if (!Relays.TryGetValue(__originalMethod, out var relay)) return;
+            if (_running == relay.StandIn) return;
 
             try { relay.StandIn.Invoke(__instance, relay.Arguments); }
             catch (Exception e)
