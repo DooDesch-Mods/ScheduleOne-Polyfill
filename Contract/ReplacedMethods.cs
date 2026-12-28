@@ -49,6 +49,12 @@ namespace Polyfill.Contract
             /// - is why <see cref="SplitScreens"/> still exists separately rather than being folded in.
             /// </remarks>
             internal object[] Arguments = new object[0];
+
+            /// <summary>
+            /// A prefix on the old name may still stop this half. Only for the way in: the way out is a
+            /// handler that runs when the state is already gone, and skipping it would leave it half open.
+            /// </summary>
+            internal bool Stoppable;
         }
 
         internal sealed class Entry
@@ -132,7 +138,7 @@ namespace Polyfill.Contract
                 ParameterNames = new[] { "open" },
                 Replacements = new[]
                 {
-                    new Replacement { Name = "Open", Arguments = new object[] { true } },
+                    new Replacement { Name = "Open", Arguments = new object[] { true }, Stoppable = true },
                     new Replacement { Name = "OnClose", Arguments = new object[] { false } },
                 },
                 Because = "ConsoleUI.cs:31 on 0.4.8f10; :36, :40 on 0.4.9f5",
@@ -145,7 +151,7 @@ namespace Polyfill.Contract
                 ParameterNames = new[] { "enable", "reenableLook" },
                 Replacements = new[]
                 {
-                    new Replacement { Name = "EnterFreeCam", Arguments = new object[] { true, true } },
+                    new Replacement { Name = "EnterFreeCam", Arguments = new object[] { true, true }, Stoppable = true },
                     new Replacement { Name = "OnFreeCamExit", Arguments = new object[] { false, true } },
                 },
                 Because = "PlayerCamera.cs:159 on 0.4.8f10; :162, :164 on 0.4.9f5. reenableLook defaulted to true",

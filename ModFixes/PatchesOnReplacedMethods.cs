@@ -26,8 +26,12 @@ namespace Polyfill.ModFixes
     ///
     /// A FORWARDING STAND-IN RUNS ITS PATCHES ONCE. When a mod calls one, its patches run there and the body
     /// calls the game's method, whose relay would run them a second time. So the relay stays out while a
-    /// stand-in is running. A prefix that returns false still stops a mod's own call, but not the game's: the
-    /// relay runs after the switch.
+    /// stand-in is running.
+    ///
+    /// A PREFIX THAT CAN SAY NO IS ASKED FIRST. Hash up to 1.3.2 keeps the console shut that way. Where a mod
+    /// has such a prefix, the game's call goes through the stand-in as a whole: its prefixes run, its body
+    /// calls the game's method unless one of them said no, and its postfixes follow. The cost is that a
+    /// postfix another mod has on the game's new method runs twice, so everybody else gets the plain relay.
     ///
     /// AND NOTHING FAILS QUIETLY. Every refusal below says which entry and why, because the whole point
     /// of this fix is that a mod stops failing silently - doing that silently ourselves would be the
@@ -53,6 +57,7 @@ namespace Polyfill.ModFixes
         {
             internal MethodInfo StandIn;
             internal object[] Arguments;
+            internal bool Reached;      // the stand-in's body got to the game's method
         }
 
         private static readonly Dictionary<MethodBase, Relay> Relays = new();
@@ -136,8 +141,12 @@ namespace Polyfill.ModFixes
                     try
                     {
                         Relays[real] = new Relay { StandIn = standIn, Arguments = replacement.Arguments };
-                        harmony.Patch(real, postfix: new HarmonyMethod(
-                            typeof(PatchesOnReplacedMethods), nameof(After)));
+                        if (replacement.Stoppable && CanSayNo(standIn))
+                            harmony.Patch(real, prefix: new HarmonyMethod(
+                                typeof(PatchesOnReplacedMethods), nameof(Instead)) { priority = Priority.Last });
+                        else
+                            harmony.Patch(real, postfix: new HarmonyMethod(
+                                typeof(PatchesOnReplacedMethods), nameof(After)));
                         wired++;
                     }
                     catch (Exception e)
@@ -203,6 +212,35 @@ namespace Polyfill.ModFixes
         }
 
         private static void Leave(MethodBase __state) => _running = __state;
+
+        /// <summary>Has a mod a prefix on it that returns whether the method may run?</summary>
+        private static bool CanSayNo(MethodBase standIn)
+            => HarmonyLib.Harmony.GetPatchInfo(standIn).Prefixes.Any(patch
+                => patch.PatchMethod.ReturnType == typeof(bool)
+                   && !(patch.owner ?? "").StartsWith("doodesch.polyfill", StringComparison.Ordinal));
+
+        /// <summary>Send the game's call through the stand-in, which calls back here when no prefix objects.</summary>
+        private static bool Instead(object __instance, MethodBase __originalMethod)
+        {
+            if (__instance == null || __originalMethod == null) return true;
+            if (!Relays.TryGetValue(__originalMethod, out var relay)) return true;
+            if (_running == relay.StandIn)
+            {
+                relay.Reached = true;
+                return true;
+            }
+
+            relay.Reached = false;
+            try { relay.StandIn.Invoke(__instance, relay.Arguments); }
+            catch (Exception e)
+            {
+                Complain(relay.StandIn.DeclaringType?.FullName ?? "?",
+                         $"calling {relay.StandIn.Name} for {__originalMethod.Name} threw "
+                       + $"{e.GetBaseException().GetType().Name}: {e.GetBaseException().Message}");
+                return !relay.Reached;      // a broken patch must not cost the player the console
+            }
+            return false;
+        }
 
         /// <summary>Run the old method now, with what this path would have handed it.</summary>
         private static void After(object __instance, MethodBase __originalMethod)
