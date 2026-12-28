@@ -5,7 +5,7 @@ All notable changes to this project are documented here.
 ## [1.0.1] - 2026-12-28
 
 ### Fixed
-- Hired dealers added by mods keep their customers, cash, deals and items when you load a save on 0.4.8 or 0.4.9.
+- Hired dealers added by mods keep their customers, cash, deals and items when you load a save.
 - Those dealers let you trade, collect cash and assign customers again after loading.
 
 ## [1.0.0] - 2026-12-28
