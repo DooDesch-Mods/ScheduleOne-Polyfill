@@ -147,6 +147,14 @@ namespace Polyfill.Contract
                         + "on 0.4.7f6); unlisted, a patch naming no parameters (S1API's packaging-icon patches) "
                         + "found two methods and lost its whole patch class",
             },
+            new Entry
+            {
+                Type = "Il2CppScheduleOne.Weather.DayNightController",
+                Name = "SetLights",
+                OldParameters = new[] { "System.Boolean" },
+                Because = "0.4.9 gave SetLights a trailing forceRenderSettingChange defaulting to true "
+                        + "(DayNightController.cs:70 on 0.4.9f5)",
+            },
         };
 
         /// <summary>Has Polyfill put a second signature under this name?</summary>

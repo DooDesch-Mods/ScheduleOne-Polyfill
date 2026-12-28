@@ -25,6 +25,7 @@ namespace Polyfill.Bridges
     {
         private static readonly BridgeSet[] Sets =
         {
+            new Steps.S0_4_8f10_To_0_4_9f4.Set(),
             new Steps.S0_4_7f12_To_0_4_8f3.Set(),
             new Steps.S0_4_7f12_To_0_4_8f3.Carried(),
             new Steps.S0_4_7f12_To_0_4_8f3.Reshaped(),
