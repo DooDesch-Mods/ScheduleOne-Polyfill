@@ -277,11 +277,31 @@ namespace Polyfill.Report
                     else Core.Log.Warning("[card] say how far, `polyfillcard scroll 100`.");
                     return;
                 case "escape": Escape(); return;
+                case "entry": MenuEntry.Press(); return;
+                case "report": ModListWindow.PressReport(parts.Length > 1 ? string.Join(" ", parts, 1, parts.Length - 1) : ""); return;
+                case "pause": Il2CppScheduleOne.DevUtilities.Singleton<Il2CppScheduleOne.UI.PauseMenu>.Instance.Pause(); return;
+                case "resume": Il2CppScheduleOne.DevUtilities.Singleton<Il2CppScheduleOne.UI.PauseMenu>.Instance.Resume(); return;
+                case "fault": Fault(which); return;
                 case "close": ModListWindow.Close("console"); return;
                 default:
-                    Core.Log.Warning("[card] use hover on|off|close, click, open [long|fine], scroll <percent>, escape or close.");
+                    Core.Log.Warning("[card] use hover on|off|close, click, open [long|fine], scroll <percent>, escape, close, entry, report [mod], pause, resume or fault <mod>.");
                     return;
             }
+        }
+
+        /// <summary>
+        /// Log an error in the name of an installed mod, carrying everything the report has to take out.
+        /// </summary>
+        private static void Fault(string mod)
+        {
+            var hit = ReportReader.Find(mod);
+            if (hit.Count == 0) { Core.Log.Warning($"[card] no mod matches '{mod}'."); return; }
+            var players = Il2CppScheduleOne.PlayerScripts.Player.PlayerList;
+            string player = players != null && players.Count > 0 ? players[0].PlayerName : "";
+            Core.Log.Msg($"[card] fault names player '{player}'.");
+            string personal = $@"C:\Users\{Environment.UserName}\AppData\save.json on {Environment.MachineName} for 76561198000000001, player {player}";
+            try { throw new InvalidOperationException("test fault reading " + personal); }
+            catch (Exception e) { new MelonLogger.Instance(hit[0].Display).Error(e.ToString()); }
         }
 
         private static void HoverFor(string which)

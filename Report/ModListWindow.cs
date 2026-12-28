@@ -18,6 +18,7 @@ namespace Polyfill.Report
     internal static class ModListWindow
     {
         private const float Width = 640f, Pad = 28f, Header = 118f, MaxList = 560f;
+        private const float ReportWidth = 80f, CreateWidth = 150f;
         private const float GroupHeight = 44f, RowHeight = 36f, GroupGap = 16f, FineHeight = 150f;
         private const float FadeTime = 0.14f, WheelStep = 90f;
         // Above every listener of the menu's own screens: the game asks the highest first.
@@ -31,13 +32,28 @@ namespace Polyfill.Report
         private static float _shown, _overflow, _scrollTo;
         private static bool _closing, _scrolling;
         private static GameInput.ExitDelegate _exit;
+        private static TextMeshProUGUI _detail;
+        private static readonly List<(Image Image, Hover Hover)> Buttons = new();
+        private static readonly Dictionary<string, Button> ReportButtons = new(StringComparer.OrdinalIgnoreCase);
 
         internal static bool IsOpen => _root != null;
 
         internal static void Open()
-            => Open(ReportReader.WithVerdict("adaptable"), ReportReader.WithVerdict("blocked"));
+            => Open(ReportReader.WithVerdict("adaptable"), ReportReader.WithVerdict("blocked"), Threw());
 
-        private static void Open(List<ModReport> repaired, List<ModReport> blocked)
+        /// <summary>Mods that fit the game and threw this session, at the start or while playing.</summary>
+        private static List<ModReport> Threw()
+        {
+            var names = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var trouble in Watch.Troubles) names.Add(trouble.Mod);
+            // Watch starts with the world, so what threw before it is only in the journal.
+            foreach (var entry in Journal.Current()) names.Add(entry.Owner);
+            var hits = ReportReader.WithVerdict("clean");
+            hits.RemoveAll(mod => !names.Contains(mod.Display));
+            return hits;
+        }
+
+        private static void Open(List<ModReport> repaired, List<ModReport> blocked, List<ModReport> threw)
         {
             if (_root != null)
             {
@@ -46,10 +62,10 @@ namespace Polyfill.Report
             }
             try
             {
-                Build(repaired, blocked);
+                Build(repaired, blocked, threw);
                 ListenForEscape();
                 Core.Log.Msg($"[card] list open: {repaired.Count} repaired, {blocked.Count} might work, "
-                           + $"{ReportReader.PlayerMods.Count} checked.");
+                           + $"{threw.Count} with errors, {ReportReader.PlayerMods.Count} checked.");
             }
             catch (Exception e)
             {
@@ -91,6 +107,11 @@ namespace Polyfill.Report
                 _closeHover.Step();
                 _close.color = new Color(1f, 1f, 1f, 0.10f * _closeHover.Level);
                 _closeMark.color = Color.Lerp(Quiet, Color.white, _closeHover.Level);
+                foreach (var (image, hover) in Buttons)
+                {
+                    hover.Step();
+                    image.color = new Color(1f, 1f, 1f, 0.10f + 0.12f * hover.Level);
+                }
                 Scroll();
             }
             catch (Exception e)
@@ -123,16 +144,20 @@ namespace Polyfill.Report
             _content.anchoredPosition = new Vector2(0f, y);
         }
 
-        private static void Build(List<ModReport> repaired, List<ModReport> blocked)
+        private static void Build(List<ModReport> repaired, List<ModReport> blocked, List<ModReport> threw)
         {
             _closing = _scrolling = false;
             _shown = 0f;
             var font = CardParts.Font();
-            bool fine = repaired.Count == 0 && blocked.Count == 0;
+            bool fine = repaired.Count == 0 && blocked.Count == 0 && threw.Count == 0;
+            Buttons.Clear();
+            ReportButtons.Clear();
             var accent = repaired.Count > 0 || fine ? Good : Attention;
 
-            float listHeight = fine ? FineHeight : GroupSize(repaired) + GroupSize(blocked)
-                             + (repaired.Count > 0 && blocked.Count > 0 ? GroupGap : 0f);
+            float listHeight = 0f;
+            foreach (var group in new[] { repaired, blocked, threw })
+                if (group.Count > 0) listHeight += GroupSize(group) + (listHeight > 0f ? GroupGap : 0f);
+            if (fine) listHeight = FineHeight;
             float viewHeight = Mathf.Min(listHeight, MaxList);
             _overflow = listHeight - viewHeight;
 
@@ -153,8 +178,10 @@ namespace Polyfill.Report
             Line("Name", "POLYFILL", 15f, accent, Pad, 22f, inner - 60f, 22f);
             Line("Title", "Your mods", 27f, Color.white, Pad, 42f, inner - 60f, 38f);
             int count = ReportReader.PlayerMods.Count;
-            Line("Detail", $"{count} {(count == 1 ? "mod" : "mods")} checked on Schedule I {ReportReader.GameVersion}",
-                 17f, Quiet, Pad, 78f, inner, 26f);
+            _detail = Label("Detail", _panel, $"{count} {(count == 1 ? "mod" : "mods")} checked on Schedule I {ReportReader.GameVersion}",
+                            font, 17f, Quiet, TextAlignmentOptions.Left);
+            PlaceTop(_detail.rectTransform, Pad, 78f, inner, 26f);
+            SmallButton("Create report", _panel, Width - 16f - 40f - 12f - CreateWidth, 18f, CreateWidth, 36f, 17f, null, font);
 
             var close = Box("Close", _panel, Color.clear, Rounded(8));
             PlaceTop(close, Width - 16f - 40f, 16f, 40f, 40f);
@@ -177,8 +204,10 @@ namespace Polyfill.Report
             else
             {
                 float y = Group("Repaired by Polyfill", repaired, Good, Icon.Check, 0f, font);
-                if (y > 0f) y += GroupGap;
-                Group("Might work", blocked, Attention, Icon.Alert, y, font);
+                if (y > 0f && blocked.Count > 0) y += GroupGap;
+                y = Group("Might work", blocked, Attention, Icon.Alert, y, font);
+                if (y > 0f && threw.Count > 0) y += GroupGap;
+                Group("Had errors", threw, Attention, Icon.Alert, y, font);
             }
             if (_overflow > 0f) Scrollable(list, viewHeight);
 
@@ -209,12 +238,32 @@ namespace Polyfill.Report
                 var rule = Box("Rule", _content, new Color(1f, 1f, 1f, 0.06f), null);
                 PlaceTop(rule, Pad, y, Width - 2f * Pad, 1f);
                 PlaceTop(Label("Mod", _content, mod.Display, font, 18f, Color.white, TextAlignmentOptions.Left).rectTransform,
-                         Pad, y, 420f, RowHeight);
+                         Pad, y, 350f, RowHeight);
                 PlaceTop(Label("Version", _content, mod.Version ?? "", font, 16f, Quiet, TextAlignmentOptions.Right).rectTransform,
-                         Width - Pad - 150f, y, 150f, RowHeight);
+                         Width - Pad - ReportWidth - 12f - 130f, y, 130f, RowHeight);
+                SmallButton("Report", _content, Width - Pad - ReportWidth, y + 4f, ReportWidth, RowHeight - 8f, 15f, mod, font);
                 y += RowHeight;
             }
             return y;
+        }
+
+        /// <summary>A report button: for every mod without <paramref name="mod"/>, else for that one.</summary>
+        private static void SmallButton(string text, Transform parent, float x, float y, float width, float height,
+                                        float size, ModReport mod, TMP_FontAsset font)
+        {
+            var box = Box(text, parent, new Color(1f, 1f, 1f, 0.10f), Rounded(6));
+            PlaceTop(box, x, y, width, height);
+            var hover = Clickable(box, () =>
+            {
+                ClickSound();
+                string said = PlayerReport.Create(mod);
+                if (_detail == null) return;
+                _detail.text = said;
+                _detail.color = Good;
+            });
+            Buttons.Add((box.GetComponent<Image>(), hover));
+            ReportButtons[mod?.Display ?? ""] = box.GetComponent<Button>();
+            Fill(Label("Text", box, text, font, size, Color.white, TextAlignmentOptions.Center).rectTransform);
         }
 
         private static void Fine(TMP_FontAsset font)
@@ -302,7 +351,7 @@ namespace Polyfill.Report
         internal static void OpenSample(string which)
         {
             var none = new List<ModReport>();
-            if (which == "fine") { Open(none, none); return; }
+            if (which == "fine") { Open(none, none, none); return; }
 
             var mods = ReportReader.Mods;
             if (mods.Count == 0) { Core.Log.Warning("[card] no mods in the report to repeat."); return; }
@@ -310,7 +359,19 @@ namespace Polyfill.Report
             var blocked = new List<ModReport>();
             for (int i = 0; i < 20; i++) repaired.Add(mods[i % mods.Count]);
             for (int i = 0; i < 12; i++) blocked.Add(mods[i % mods.Count]);
-            Open(repaired, blocked);
+            Open(repaired, blocked, none);
+        }
+
+        /// <summary>Press "Create report", or the button of the mod with this name.</summary>
+        internal static void PressReport(string mod)
+        {
+            if (_root == null || !ReportButtons.TryGetValue(mod, out var button))
+            {
+                Core.Log.Warning($"[card] no report button for '{mod}' on screen.");
+                return;
+            }
+            button.onClick.Invoke();
+            Core.Log.Msg($"[card] list says: {_detail.text}");
         }
 
         internal static void ScrollTo(float percent)
