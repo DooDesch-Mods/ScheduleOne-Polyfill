@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text;
+using System.Text.RegularExpressions;
 using Polyfill.Contract;
 
 namespace Polyfill.Report
@@ -12,13 +13,20 @@ namespace Polyfill.Report
     {
         private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
 
+        // The summary names this many mods, the rest is in the errors below.
+        private const int SummaryMods = 8;
+        private const int LineCap = 100;
+
+        private static readonly Regex ExceptionName = new(@"\b(?:\w+\.)*(\w+Exception)\b", RegexOptions.CultureInvariant);
+
         /// <summary>
         /// "Create report": write the file, copy it, show it. Returns the sentence the player reads.
         /// A null <paramref name="only"/> covers every mod, otherwise its errors and findings only.
         /// </summary>
-        internal static string Create(ModReport only)
+        internal static string Create(ModReport only, out bool written)
         {
             string path = Write(only);
+            written = path != null;
             if (path == null) return "The report could not be written, see the MelonLoader log.";
 
             bool copied = FileClipboard.Copy(path);
@@ -103,11 +111,10 @@ namespace Polyfill.Report
             text.AppendLine("===============");
 
             Head(text, "Summary");
-            text.AppendLine("Errors this session   " + Totals(current));
-            text.AppendLine("Errors last session   " + Totals(previous));
-            text.AppendLine($"Mods                  {mods.Count}: {clean} need nothing, {adaptable} repaired, {blocked} might work");
+            Summary(text, mods, only, current, previous);
+            text.AppendLine($"- {mods.Count} mods: {clean} need nothing, {adaptable} repaired, {blocked} might work");
             if (only != null)
-                text.AppendLine("Covers                errors and findings of " + only.Display + ", and the whole mod list");
+                text.AppendLine("- Covers errors and findings of " + only.Display + ", and the whole mod list");
 
             Head(text, "Game");
             text.AppendLine("Created      " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss zzz", Inv));
@@ -115,6 +122,8 @@ namespace Polyfill.Report
             text.AppendLine("Polyfill     " + DooDesch.ModVersion.Current);
             text.AppendLine("MelonLoader  " + Read("MelonLoader version", () => MelonLoader.Properties.BuildInfo.Version));
             text.AppendLine("System       " + Read("operating system", () => UnityEngine.SystemInfo.operatingSystem));
+            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "Main")
+                text.AppendLine("Mode         " + Read("co-op state", Mode));
 
             Errors(text, "Errors this session", current);
             if (only == null && Journal.Dropped > 0)
@@ -135,11 +144,118 @@ namespace Polyfill.Report
             Errors(text, "Errors last session", previous);
 
             Head(text, "Mods");
+            text.AppendLine("| name | version | author | type | file | Polyfill |");
+            text.AppendLine("|---|---|---|---|---|---|");
             foreach (var mod in mods)
-                text.AppendLine($"{mod.Display}  {mod.Version}"
-                              + (string.IsNullOrEmpty(mod.Author) ? "" : "  by " + mod.Author)
-                              + $"  [{mod.Verdict}]  {Path.GetFileName(mod.Path ?? "")}");
+                text.AppendLine($"| {Cell(mod.Display)} | {Cell(mod.Version)} | {Cell(mod.Author)} | {Type(mod)} | "
+                              + $"{Cell(Path.GetFileName(mod.Path ?? ""))} | {mod.Verdict} |");
             return text.ToString();
+        }
+
+        private static string Cell(string value) => (value ?? "").Replace('|', '/').Replace('\n', ' ').Replace("\r", "");
+
+        private static string Type(ModReport mod)
+            => string.Equals(Path.GetFileName(Path.GetDirectoryName(mod.Path ?? "")), "Plugins", StringComparison.OrdinalIgnoreCase)
+                ? "plugin" : "mod";
+
+        private static string Mode()
+        {
+            var lobby = Il2CppScheduleOne.DevUtilities.PersistentSingleton<Il2CppScheduleOne.Networking.Lobby>.Instance;
+            if (lobby == null || !lobby.IsInLobby || lobby.PlayerCount <= 1) return "solo";
+            return $"co-op, {(lobby.IsHost ? "host" : "guest")}, {lobby.PlayerCount} players";
+        }
+
+        /// <summary>The errors of one mod, or of the game or MelonLoader, which have no <see cref="Mod"/>.</summary>
+        private sealed class Group
+        {
+            internal string Name;
+            internal ModReport Mod;
+            internal int Times;
+            internal readonly List<Journal.Entry> Entries = new();
+        }
+
+        /// <summary>By mod, the most errors first; the game and MelonLoader after every mod.</summary>
+        private static List<Group> Grouped(List<Journal.Entry> entries)
+        {
+            var groups = new List<Group>();
+            foreach (var entry in entries)
+            {
+                var group = groups.Find(g => g.Name == entry.Owner);
+                if (group == null)
+                {
+                    group = new Group { Name = entry.Owner };
+                    foreach (var mod in ReportReader.Mods)
+                        if (mod.Display == entry.Owner) { group.Mod = mod; break; }
+                    groups.Add(group);
+                }
+                group.Entries.Add(entry);
+                group.Times += entry.Count;
+            }
+            groups.Sort((a, b) => Last(a) != Last(b) ? Last(a).CompareTo(Last(b)) : b.Times.CompareTo(a.Times));
+            return groups;
+
+            static bool Last(Group g) => g.Name == Journal.Game || g.Name == "MelonLoader";
+        }
+
+        private static void Summary(StringBuilder text, List<ModReport> mods, ModReport only,
+                                    List<Journal.Entry> current, List<Journal.Entry> previous)
+        {
+            var threw = Grouped(current);
+            threw.RemoveAll(g => g.Name == Journal.Game || g.Name == "MelonLoader" || g.Name == "Polyfill");
+            text.AppendLine($"- {threw.Count} of {mods.Count} mods threw errors this session");
+
+            int lines = 0;
+            foreach (var group in threw)
+            {
+                if (lines == SummaryMods) break;
+                lines++;
+                var top = group.Entries[0];
+                foreach (var entry in group.Entries) if (entry.Count > top.Count) top = entry;
+
+                var type = ExceptionName.Match(top.Text);
+                string what = type.Success ? type.Groups[1].Value : top.Text.Split('\n')[0];
+                if (what.Length > LineCap) what = what.Substring(0, LineCap);
+                string frame = group.Mod == null ? null : FirstFrame(top.Text, group.Mod);
+                text.AppendLine($"- {Title(group)}: {Redactor.Clean(what)} {top.Count}x" + (frame == null ? "" : ", first in " + frame));
+            }
+
+            foreach (var mod in mods)
+            {
+                if (lines >= SummaryMods) break;
+                if (mod.Verdict != "blocked" || (only != null && mod.Display != only.Display)) continue;
+                int gone = 0;
+                foreach (var finding in mod.Findings)
+                    if (!finding.Note && finding.Outcome != Outcome.Applied) gone++;
+                if (gone == 0) continue;
+                lines++;
+                text.AppendLine($"- {mod.Display} {mod.Version}: asks for {gone} {(gone == 1 ? "thing" : "things")} "
+                              + "this game version no longer has");
+            }
+
+            var before = Grouped(previous);
+            before.RemoveAll(g => g.Name == Journal.Game || g.Name == "MelonLoader" || g.Name == "Polyfill");
+            text.AppendLine(previous.Count == 0 ? "- Last session: no errors"
+                          : $"- Last session: {before.Count} {(before.Count == 1 ? "mod" : "mods")} threw errors (see below)");
+        }
+
+        private static string Title(Group group)
+            => group.Mod == null ? group.Name : $"{group.Mod.Display} {group.Mod.Version}";
+
+        /// <summary>The topmost frame in the mod's own namespaces, without arguments; null when there is none.</summary>
+        private static string FirstFrame(string stack, ModReport mod)
+        {
+            foreach (string line in stack.Split('\n'))
+            {
+                string frame = line.Trim();
+                if (frame.StartsWith("at ", StringComparison.Ordinal)) frame = frame.Substring(3);
+                foreach (string space in mod.Namespaces)
+                {
+                    if (!frame.StartsWith(space + ".", StringComparison.Ordinal)) continue;
+                    int end = frame.IndexOfAny(new[] { '(', ' ' });
+                    return end < 0 ? frame : frame.Substring(0, end);
+                }
+            }
+            return null;
         }
 
         private static void Head(StringBuilder text, string title)
@@ -149,25 +265,24 @@ namespace Polyfill.Report
             text.AppendLine();
         }
 
-        private static string Totals(List<Journal.Entry> entries)
-        {
-            int times = 0;
-            foreach (var entry in entries) times += entry.Count;
-            return entries.Count == 0 ? "none" : $"{entries.Count} different, {times} in total";
-        }
-
         private static void Errors(StringBuilder text, string title, List<Journal.Entry> entries)
         {
             Head(text, title);
             if (entries.Count == 0) { text.AppendLine("None."); return; }
-            foreach (var entry in entries)
+            foreach (var group in Grouped(entries))
             {
-                text.Append("--- ").Append(entry.Owner).Append("   x").Append(entry.Count).Append("   ")
-                    .Append(entry.First.ToString("yyyy-MM-dd HH:mm:ss", Inv));
-                if (entry.Count > 1) text.Append(" to ").Append(entry.Last.ToString("HH:mm:ss", Inv));
+                string author = group.Mod == null || string.IsNullOrEmpty(group.Mod.Author) ? "" : " by " + group.Mod.Author;
+                text.AppendLine("### " + Title(group) + author);
                 text.AppendLine();
-                text.AppendLine(Redactor.Clean(entry.Text));
-                text.AppendLine();
+                foreach (var entry in group.Entries)
+                {
+                    text.Append("--- x").Append(entry.Count).Append("   ")
+                        .Append(entry.First.ToString("yyyy-MM-dd HH:mm:ss", Inv));
+                    if (entry.Count > 1) text.Append(" to ").Append(entry.Last.ToString("HH:mm:ss", Inv));
+                    text.AppendLine();
+                    text.AppendLine(Redactor.Clean(entry.Text));
+                    text.AppendLine();
+                }
             }
         }
 

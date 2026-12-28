@@ -301,7 +301,11 @@ namespace Polyfill.Report
             Core.Log.Msg($"[card] fault names player '{player}'.");
             string personal = $@"C:\Users\{Environment.UserName}\AppData\save.json on {Environment.MachineName} for 76561198000000001, player {player}";
             try { throw new InvalidOperationException("test fault reading " + personal); }
-            catch (Exception e) { new MelonLogger.Instance(hit[0].Display).Error(e.ToString()); }
+            catch (Exception e)
+            {
+                string own = hit[0].Namespaces.Count == 0 ? "" : $"\n   at {hit[0].Namespaces[0]}.Machine.Refresh()";
+                new MelonLogger.Instance(hit[0].Display).Error(e + own);
+            }
         }
 
         private static void HoverFor(string which)
