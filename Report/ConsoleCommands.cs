@@ -442,118 +442,12 @@ namespace Polyfill.Report
             }
         }
 
-        /// <summary>
-        /// Write one file covering every mod, ready to send without editing it first.
-        /// </summary>
-        /// <remarks>
-        /// The alternative was asking people to run `polyfillunfixed` per mod and paste the console
-        /// output, which nobody does past the second mod - and the mods worth hearing about are exactly
-        /// the ones on a machine with twenty of them.
-        ///
-        /// It is NOT `last-run.txt` renamed. That file carries the full path of every mod, which on a
-        /// player's machine reads `C:\Users\&lt;their real name&gt;\...`. A file written to be sent to a
-        /// stranger must not carry that, so only file names go in here. Nothing else identifying is in
-        /// the report to begin with.
-        ///
-        /// Both halves are written per mod: what Polyfill matched, and what it could not. The matches
-        /// matter as much as the gaps - a wrong match is the failure mode that looks like success, and
-        /// it is only visible by reading what it claimed.
-        /// </remarks>
+        /// <summary>Write the report "Create report" writes, without touching the clipboard.</summary>
         private static void Export()
         {
-            var mods = ReportReader.Mods;
-            if (mods.Count == 0) { Missing(); return; }
-
-            var text = new System.Text.StringBuilder();
-            int clean = 0, adaptable = 0, blocked = 0;
-            foreach (var mod in mods)
-                switch (mod.Verdict)
-                { case "clean": clean++; break; case "adaptable": adaptable++; break; default: blocked++; break; }
-
-            text.AppendLine("Polyfill report");
-            text.AppendLine("===============");
-            text.AppendLine();
-            text.AppendLine("Generated  " + DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss") + " UTC");
-            text.AppendLine("Game       Schedule I " + ReportReader.GameVersion);
-            text.AppendLine("Polyfill   " + DooDesch.ModVersion.Current);
-            text.AppendLine($"Mods       {mods.Count} checked - {clean} need nothing, "
-                          + $"{adaptable} could be adapted, {blocked} {(blocked == 1 ? "asks" : "ask")} "
-                          + "for something that is gone");
-            text.AppendLine();
-            text.AppendLine("Send this file to https://support.doodesch.de/polyfill");
-            text.AppendLine("It holds no file paths and nothing that identifies you.");
-
-            foreach (var mod in mods)
-            {
-                if (mod.Verdict == "clean") continue;            // nothing to say about a mod that fits
-
-                text.AppendLine();
-                text.AppendLine(new string('-', 78));
-                text.AppendLine($"{mod.Display}  {mod.Version}"
-                              + (string.IsNullOrEmpty(mod.Author) ? "" : $"  by {mod.Author}")
-                              + $"   [{mod.Verdict}]");
-                text.AppendLine($"  file {Path.GetFileName(mod.Path)}"
-                              + $"   {mod.TypeRefs} type refs, {mod.MemberRefs} member refs, "
-                              + $"{mod.HarmonyTargetsChecked} Harmony target{(mod.HarmonyTargetsChecked == 1 ? "" : "s")} checked");
-                if (mod.RepairedBy.Count > 0)
-                    text.AppendLine("  repaired by Polyfill fix " + string.Join(", ", mod.RepairedBy));
-
-                Section(text, mod, "REPAIRED - Polyfill put these back",
-                        f => f.Outcome == Outcome.Applied);
-
-                // The section that did not exist, and the most useful one there is for a mod author:
-                // Polyfill had a candidate and did not trust it. That decision reached the log and nothing
-                // else, so the one file anybody is asked to send never mentioned it.
-                Section(text, mod, "REFUSED - there was a candidate and Polyfill did not trust it",
-                        f => f.Outcome == Outcome.Refused);
-
-                Section(text, mod, "MATCHED - a candidate, not yet applied",
-                        f => f.Fixable && f.Outcome != Outcome.Applied && f.Outcome != Outcome.Refused);
-
-                Section(text, mod, "MISSING - nothing to point at",
-                        f => !f.Fixable && f.Outcome != Outcome.Refused);
-            }
-
-            string path = PolyfillPaths.Report(MelonLoader.Utils.MelonEnvironment.UserDataDirectory);
-            try
-            {
-                Directory.CreateDirectory(Path.GetDirectoryName(path));
-                File.WriteAllText(path, text.ToString());
-            }
-            catch (Exception e) { Core.Log.Error("could not write the report: " + e.Message); return; }
-
-            Core.Log.Msg($"written to {path}");
-            Core.Log.Msg("Send that file to https://support.doodesch.de/polyfill - it covers every mod at "
-                       + "once and holds no file paths.");
-        }
-
-        private static void Section(System.Text.StringBuilder text, ModReport mod, string title,
-                                    Func<Finding, bool> wanted)
-        {
-            var lines = new List<Finding>();
-            foreach (var finding in mod.Findings)
-                if (wanted(finding)) lines.Add(finding);
-            if (lines.Count == 0) return;
-
-            text.AppendLine();
-            text.AppendLine("  " + title);
-            foreach (var finding in lines)
-            {
-                text.AppendLine($"    {finding.Kind}  {finding.Symbol}");
-
-                // What was put back says everything the candidate said, so printing both is the same
-                // sentence twice - and for a hand-written rule that sentence is three lines long.
-                if (finding.Outcome == Outcome.Applied)
-                    text.AppendLine($"        -> {Detail(finding)}");
-                else if (finding.Outcome == Outcome.Refused)
-                {
-                    if (!string.IsNullOrEmpty(finding.Hint)) text.AppendLine($"        candidate  {finding.Hint}");
-                    text.AppendLine($"        refused    {finding.OutcomeDetail}");
-                }
-                else if (!string.IsNullOrEmpty(finding.Hint)) text.AppendLine($"        -> {finding.Hint}");
-                else text.AppendLine($"        {finding.Reason}");
-                if (!string.IsNullOrEmpty(finding.Site)) text.AppendLine($"        at {finding.Site}");
-            }
+            if (ReportReader.Mods.Count == 0) { Missing(); return; }
+            string path = PlayerReport.Write(null);
+            if (path != null) Core.Log.Msg("Paste that file in Discord. It holds no names and no file paths of yours.");
         }
 
         private static string Detail(Finding finding)

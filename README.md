@@ -72,6 +72,14 @@ might work. Click it to see which ones. A full fix for those is up to their auth
 
 Switch it off with `ShowMenuCard = false` under `[Polyfill]` in `UserData/MelonPreferences.cfg`.
 
+## Create report
+
+The **Polyfill** button in the main menu and the pause menu opens the list of mods. **Create report** writes
+one text file with the errors and what Polyfill found, and copies it, so Ctrl+V in Discord attaches it.
+**Report** beside a mod keeps the errors and findings to that mod.
+
+Your Windows name, PC name, player names, Steam ids and folder paths are taken out. Nothing is uploaded.
+
 ## Console
 
 Needs the developer console enabled in the game's settings.
