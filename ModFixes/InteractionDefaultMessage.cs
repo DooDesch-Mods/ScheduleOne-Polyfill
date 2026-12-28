@@ -10,7 +10,7 @@ namespace Polyfill.ModFixes
     /// From 0.4.8 on <c>InteractableObject.Awake</c> reads <c>_defaultMessage</c>, which only objects authored in the
     /// editor carry. On a component added at runtime it is null, Awake throws, and Unity leaves the component
     /// disabled: the prompt never shows. This gives such a component a default before Awake reads it - the prompt the
-    /// mod already set, or an empty one, which is what a new component had on 0.4.7.
+    /// mod already set, or an empty one (0.4.7 filled in a placeholder text).
     ///
     /// The members are looked up by name because the build references are older than 0.4.8.
     /// </remarks>

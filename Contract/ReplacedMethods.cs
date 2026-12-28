@@ -110,5 +110,46 @@ namespace Polyfill.Contract
             Selector("ObjectSelector"),
             Selector("TransitEntitySelector"),
         };
+
+        /// <summary>
+        /// Stand-ins that also forward calls, because mods call them as well as patch them.
+        /// </summary>
+        /// <remarks>
+        /// The bridge writes the body, not this list. It has to return without acting when the state already
+        /// matches: the relay runs it right after the game switched, only to reach the patches on it.
+        ///
+        /// The game never calls <c>ConsoleUI.Close</c> or <c>PlayerCamera.ExitFreeCam</c>. Its native code
+        /// removes the state directly at every exit, and both handlers below hang on that removal, so they see
+        /// every way out (read in the native code of 0.4.9f5).
+        /// </remarks>
+        internal static readonly Entry[] Forwarding =
+        {
+            new Entry
+            {
+                Type = "Il2CppScheduleOne.UI.ConsoleUI",
+                OldName = "SetIsOpen",
+                Parameters = new[] { Bool },
+                ParameterNames = new[] { "open" },
+                Replacements = new[]
+                {
+                    new Replacement { Name = "Open", Arguments = new object[] { true } },
+                    new Replacement { Name = "OnClose", Arguments = new object[] { false } },
+                },
+                Because = "ConsoleUI.cs:31 on 0.4.8f10; :36, :40 on 0.4.9f5",
+            },
+            new Entry
+            {
+                Type = "Il2CppScheduleOne.PlayerScripts.PlayerCamera",
+                OldName = "SetFreeCam",
+                Parameters = new[] { Bool, Bool },
+                ParameterNames = new[] { "enable", "reenableLook" },
+                Replacements = new[]
+                {
+                    new Replacement { Name = "EnterFreeCam", Arguments = new object[] { true, true } },
+                    new Replacement { Name = "OnFreeCamExit", Arguments = new object[] { false, true } },
+                },
+                Because = "PlayerCamera.cs:159 on 0.4.8f10; :162, :164 on 0.4.9f5. reenableLook defaulted to true",
+            },
+        };
     }
 }

@@ -54,18 +54,20 @@ namespace Polyfill.Bridges.Steps.S0_4_8f10_To_0_4_9f4
             {
                 Assembly = "Assembly-CSharp", DeclaringType = Console, OldName = "SetIsOpen", ParameterCount = 1,
                 Because = "0.4.8's ConsoleUI.SetIsOpen(bool open) (ConsoleUI.cs:31 on 0.4.8f10) is split into Open() "
-                        + "and Close() on 0.4.9 (ConsoleUI.cs:36, :39 on 0.4.9f5)",
-                Emit = (module, type) => EmitSplit(module, type, "SetIsOpen", "Open", "Close", "open"),
+                        + "and Close() on 0.4.9 (ConsoleUI.cs:36, :39 on 0.4.9f5). Both log an error when there is "
+                        + "nothing to change, so the state is asked first",
+                Emit = (module, type) => EmitSplit(module, type, "SetIsOpen", "Open", "Close", "IsOpen", null, "open"),
             };
             yield return new Bridge
             {
                 Assembly = "Assembly-CSharp", DeclaringType = Camera, OldName = "SetFreeCam", ParameterCount = 2,
                 Because = "0.4.8's SetFreeCam(bool enable, bool reenableLook) (PlayerCamera.cs:159 on 0.4.8f10) is split "
                         + "into EnterFreeCam() and ExitFreeCam() on 0.4.9 (PlayerCamera.cs:162-163 on 0.4.9f5). 0.4.9 "
-                        + "runs the free camera as a state, which gives the look back when it ends, so reenableLook "
-                        + "has nothing left to decide",
+                        + "always gives the look back on the way out, so reenableLook = false takes it away again. "
+                        + "Without a free camera to leave nothing happens; 0.4.8 still reset the HUD and the movement, "
+                        + "which 0.4.9 leaves to the active state",
                 Emit = (module, type) => EmitSplit(module, type, "SetFreeCam", "EnterFreeCam", "ExitFreeCam",
-                                                   "enable", "reenableLook"),
+                                                   "FreeCamEnabled", "SetCanLook", "enable", "reenableLook"),
             };
 
             yield return new Bridge
@@ -110,13 +112,20 @@ namespace Polyfill.Bridges.Steps.S0_4_8f10_To_0_4_9f4
         }
 
         /// <summary>One method with a flag, sent to whichever of the two halves the flag asks for.</summary>
+        /// <param name="active">The property that says which half ran last. Asking for that half again does nothing.</param>
+        /// <param name="look">Called with false after leaving when the second flag is false, or null.</param>
         /// <param name="parameters">The old parameter names, the deciding flag first. Harmony binds by name.</param>
         private static MethodDefinition EmitSplit(ModuleDefinition module, TypeDefinition type, string name,
-                                                  string on, string off, params string[] parameters)
+                                                  string on, string off, string active, string look,
+                                                  params string[] parameters)
         {
             var enter = Method(type, on, 0);
             var leave = Method(type, off, 0);
-            if (enter == null || leave == null || enter.IsStatic || leave.IsStatic) return null;
+            var state = Getter(type, active);
+            var setLook = look == null ? null : Method(type, look, 1);
+            if (enter == null || leave == null || state == null || enter.IsStatic || leave.IsStatic || state.IsStatic
+                || (look != null && (setLook == null || setLook.IsStatic)))
+                return null;
 
             var method = new MethodDefinition(name, MethodAttributes.Public | MethodAttributes.HideBySig,
                                               module.TypeSystem.Void);
@@ -126,14 +135,27 @@ namespace Polyfill.Bridges.Steps.S0_4_8f10_To_0_4_9f4
 
             var il = method.Body.GetILProcessor();
             var leaving = il.Create(OpCodes.Ldarg_0);
+            var done = il.Create(OpCodes.Ret);
+            il.Emit(OpCodes.Ldarg_0);
+            il.Emit(OpCodes.Callvirt, state);
             il.Emit(OpCodes.Ldarg_1);
-            il.Emit(OpCodes.Brfalse_S, leaving);
+            il.Emit(OpCodes.Beq, done);
+            il.Emit(OpCodes.Ldarg_1);
+            il.Emit(OpCodes.Brfalse, leaving);
             il.Emit(OpCodes.Ldarg_0);
             il.Emit(OpCodes.Callvirt, enter);
             il.Emit(OpCodes.Ret);
             il.Append(leaving);
             il.Emit(OpCodes.Callvirt, leave);
-            il.Emit(OpCodes.Ret);
+            if (setLook != null)
+            {
+                il.Emit(OpCodes.Ldarg_2);
+                il.Emit(OpCodes.Brtrue, done);
+                il.Emit(OpCodes.Ldarg_0);
+                il.Emit(OpCodes.Ldc_I4_0);
+                il.Emit(OpCodes.Callvirt, setLook);
+            }
+            il.Append(done);
             return method;
         }
 
