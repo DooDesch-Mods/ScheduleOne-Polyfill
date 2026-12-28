@@ -3,6 +3,7 @@ using HarmonyLib;
 using Il2CppFishNet.Connection;
 using Il2CppScheduleOne.Economy;
 using Il2CppScheduleOne.ItemFramework;
+using Il2CppScheduleOne.NPCs;
 using MelonLoader;
 using UnityEngine;
 
@@ -23,8 +24,9 @@ namespace Polyfill.ModFixes
     /// rest and a save made before the spawn still says recruited. Once the dealer is spawned, the flag is
     /// cleared and the game's own call runs.
     ///
-    /// <c>Dealer.Awake</c> also replaces the overflow slots S1API has filled by then, so their items are moved
-    /// into the new slots.
+    /// <c>Awake</c> also throws away the items S1API has loaded by then: <c>Dealer.Awake</c> replaces the overflow
+    /// slots, and <c>NPC.InitializeNPC</c> clears the inventory of an NPC that already has its data. Both are
+    /// written back after the spawn.
     /// </remarks>
     internal sealed class S1ApiDealerRestore : Fix
     {
@@ -37,7 +39,7 @@ namespace Polyfill.ModFixes
         internal override bool Armed => true;
 
         internal override string What
-            => "hired dealers added by mods keep their customers, cash and deals after a reload";
+            => "hired dealers added by mods keep their customers, cash, deals and items after a reload";
 
         internal override string StandsDownBecause
             => "a hired dealer added through S1API loses its customers and cash when a save is loaded.";
@@ -97,9 +99,10 @@ namespace Polyfill.ModFixes
         {
             var pointer = dealer.Pointer;
 
-            // S1API fills the overflow slots right after the held call, in the same frame.
+            // S1API loads both sets of items right after the held call, in the same frame.
             yield return null;
-            var loaded = Slots(dealer, id);
+            var overflow = Items(OverflowSlots(dealer, id));
+            var inventory = Items(InventorySlots(dealer, id));
 
             float deadline = Time.realtimeSinceStartup + SpawnWaitSeconds;
             while (dealer != null && !Spawned(dealer) && Time.realtimeSinceStartup < deadline)
@@ -118,14 +121,15 @@ namespace Polyfill.ModFixes
                 yield break;
             }
 
-            int moved = MoveOverflow(dealer, loaded, id);
+            int written = WriteBack(overflow, OverflowSlots(dealer, id), "overflow items", id)
+                        + WriteBack(inventory, InventorySlots(dealer, id), "inventory", id);
             try
             {
                 // The game's call does nothing while the flag is set.
                 dealer.IsRecruited = false;
                 dealer.SetIsRecruited(null);
                 _log?.Msg($"[fix] s1api-dealer-restore: '{id}' is hired again after the load "
-                        + $"({moved} overflow item(s) moved).");
+                        + $"({written} item stack(s) written back).");
             }
             catch (Exception e)
             {
@@ -140,43 +144,55 @@ namespace Polyfill.ModFixes
 
         private static bool Spawned(Dealer dealer) => dealer.DialogueHandler != null && dealer.IsServerInitialized;
 
-        private static ItemSlot[] Slots(Dealer dealer, string id)
+        private static ItemSlot[] OverflowSlots(Dealer dealer, string id)
+            => Read(() => dealer.overflowSlots?.ToArray(), "overflow slots", id);
+
+        private static ItemSlot[] InventorySlots(Dealer dealer, string id)
+            => Read(() => dealer.GetComponent<NPCInventory>()?.ItemSlots?.ToArray(), "inventory slots", id);
+
+        private static ItemSlot[] Read(Func<ItemSlot[]> read, string what, string id)
         {
             try
             {
-                return dealer == null || dealer.overflowSlots == null
-                    ? Array.Empty<ItemSlot>()
-                    : dealer.overflowSlots.ToArray();
+                return read() ?? Array.Empty<ItemSlot>();
             }
             catch (Exception e)
             {
-                _log?.Warning($"[fix] s1api-dealer-restore: the overflow slots of '{id}' could not be read "
-                            + $"({e.GetType().Name}: {e.Message}).");
+                _log?.Warning($"[fix] s1api-dealer-restore: the {what} of '{id}' could not be read "
+                            + $"({e.GetType().Name}: {e.Message}), so items in them may be lost.");
                 return Array.Empty<ItemSlot>();
             }
         }
 
-        private static int MoveOverflow(Dealer dealer, ItemSlot[] loaded, string id)
+        // The items themselves, because Awake empties or replaces the slots that hold them.
+        private static ItemInstance[] Items(ItemSlot[] slots) => slots.Select(s => s?.ItemInstance).ToArray();
+
+        /// <summary>Puts the loaded items back slot by slot, as the game's own load does.</summary>
+        private static int WriteBack(ItemInstance[] loaded, ItemSlot[] slots, string what, string id)
         {
-            int moved = 0;
+            int written = 0;
             try
             {
-                var now = Slots(dealer, id);
-                for (int i = 0; i < loaded.Length && i < now.Length; i++)
+                for (int i = 0; i < loaded.Length; i++)
                 {
-                    if (loaded[i] == null || now[i] == null || loaded[i].Pointer == now[i].Pointer) continue;
-                    var item = loaded[i].ItemInstance;
-                    if (item == null || now[i].ItemInstance != null) continue;
-                    now[i].SetStoredItem(item);
-                    moved++;
+                    if (loaded[i] == null) continue;
+                    if (i >= slots.Length || slots[i] == null)
+                    {
+                        _log?.Warning($"[fix] s1api-dealer-restore: '{id}' has no slot {i} for its {what} any more, "
+                                    + $"so {loaded[i].ID} is lost.");
+                        continue;
+                    }
+                    if (slots[i].ItemInstance?.Pointer == loaded[i].Pointer) continue;
+                    slots[i].SetStoredItem(loaded[i]);
+                    written++;
                 }
             }
             catch (Exception e)
             {
-                _log?.Error($"[fix] s1api-dealer-restore: moving the overflow items of '{id}' stopped after {moved} "
+                _log?.Error($"[fix] s1api-dealer-restore: writing back the {what} of '{id}' stopped after {written} "
                           + $"({e.GetType().Name}: {e.Message}).");
             }
-            return moved;
+            return written;
         }
     }
 }

@@ -7,7 +7,7 @@
   saves, goes back to the menu, loads the save, compares, and does the same a second time.
 
   -Mode repro      released S1API, the Polyfill fix switched off: customers and cash must be lost
-  -Mode polyfill   released S1API, the fix on: everything must be kept
+  -Mode polyfill   released S1API, the fix on: everything must be kept (-S1ApiDll picks another released build)
   -Mode s1api      the S1API build in -S1ApiDll: everything must be kept and the Polyfill fix must stand down
 .EXAMPLE
   pwsh -File tests/s1api_dealer_restore_check.ps1 -Slot mptest6 -Mode polyfill
@@ -26,7 +26,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 if ($Slot -eq 'main') { Write-Host 'FAIL setup - main is the real installation'; exit 2 }
-if (($Mode -eq 's1api') -ne [bool]$S1ApiDll) { Write-Host 'FAIL setup - -S1ApiDll belongs to -Mode s1api'; exit 2 }
+if ($Mode -eq 's1api' -and -not $S1ApiDll) { Write-Host 'FAIL setup - -Mode s1api needs -S1ApiDll'; exit 2 }
 if ($S1ApiDll) { $S1ApiDll = (Resolve-Path -LiteralPath $S1ApiDll).Path }
 
 $repo = (Resolve-Path "$PSScriptRoot\..").Path
@@ -125,11 +125,20 @@ function Close-Game {
 }
 
 try {
-    # The first start rebuilds the slot and copies the save template; it stays in the menu.
-    & pwsh -NoProfile -File $session -Slot $Slot -Build (Split-Path $repo -Leaf) -Mods 'Personnel,Polyfill' -NoApp -Save $save -IdleMinutes 0
-    if ($LASTEXITCODE -ne 0) { Stop-Setup "session.ps1 failed (exit $LASTEXITCODE)" }
+    # Rebuilds the slot and copies the save template without starting the game, so one start per run is enough.
+    $prepare = {
+        param($lib, $slotName, $source)
+        $ErrorActionPreference = 'Stop'
+        . $lib
+        $slot = (Get-StackSlotTable)[$slotName]
+        $src = Resolve-StackSource $source
+        $stack = Compose-Stack @($src.Mod, 'Personnel') ([ordered]@{ $src.Mod = $src.Dir }) 'Debug' -melonLoader (Join-Path $slot.root 'MelonLoader')
+        Apply-Stack $slotName $slot $stack
+        $null = Copy-StackTemplate ([string]$slot.steamid) $stack 'played'
+    }
     Close-Game
-
+    & pwsh -NoProfile -Command $prepare -args (Join-Path $root 'Workspace\tools\slots\stack.lib.ps1'), $Slot, (Split-Path $repo -Leaf) | Out-Host
+    if ($LASTEXITCODE -ne 0) { Stop-Setup "rebuilding $Slot failed (exit $LASTEXITCODE)" }
     New-Item -ItemType Directory -Force -Path $packDir | Out-Null
     @"
 { "schemaVersion": 3, "name": "Dealer Restore", "packId": "dealerrestore", "autoRegister": true,
@@ -147,7 +156,7 @@ try {
         Write-Host "  $n SHA256 $((Get-FileHash -LiteralPath (Join-Path $gameRoot "Mods\$n")).Hash.Substring(0, 16))"
     }
 
-    & pwsh -NoProfile -File $session -Slot $Slot -KeepSlot -NoApp -Save $save -IdleMinutes 0
+    & pwsh -NoProfile -File $session -Slot $Slot -KeepSlot -NoApp -Save $save -WaitMinutes 30
     if ($LASTEXITCODE -ne 0) { Stop-Setup "session.ps1 -KeepSlot failed (exit $LASTEXITCODE)" }
 
     $boot = ReadLogFrom 0
