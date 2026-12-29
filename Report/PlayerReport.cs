@@ -59,6 +59,29 @@ namespace Polyfill.Report
             }
         }
 
+        /// <summary>
+        /// Snitch's report measures and lists the mods itself, so it gets only what Polyfill alone knows: the errors
+        /// and what is missing. Asked for when a player creates that report, never before.
+        /// </summary>
+        internal static void OfferToSnitch()
+        {
+#if SNITCH_API
+            Snitch.Api.Profiler.RegisterReport("Polyfill", ForSnitch, "Errors and missing game parts, from Polyfill");
+#endif
+        }
+
+        private static string ForSnitch()
+        {
+            Redactor.NotePlayers();
+            var text = new StringBuilder(16384);
+            text.AppendLine("Polyfill " + DooDesch.ModVersion.Current);
+            Errors(text, "Errors this session", Journal.Current(), "### ");
+            if (Journal.Dropped > 0) text.AppendLine().AppendLine($"{Journal.Dropped} more error(s) did not fit.");
+            Errors(text, "Errors last session", Journal.Previous(), "### ");
+            Found(text, null, "### ");
+            return text.ToString();
+        }
+
         private static string FileName(string name)
         {
             var safe = new StringBuilder();
@@ -129,17 +152,7 @@ namespace Polyfill.Report
             if (only == null && Journal.Dropped > 0)
                 text.AppendLine().AppendLine($"{Journal.Dropped} more error(s) did not fit.");
 
-            Head(text, "What Polyfill found");
-            int found = 0;
-            foreach (var mod in mods)
-            {
-                if (only != null ? mod.Display != only.Display : mod.Verdict == "clean") continue;
-                found++;
-                var one = new StringBuilder();
-                Findings(one, mod);
-                text.Append(Redactor.Clean(one.ToString()));
-            }
-            if (found == 0) text.AppendLine("Nothing.");
+            Found(text, only);
 
             Errors(text, "Errors last session", previous);
 
@@ -258,21 +271,36 @@ namespace Polyfill.Report
             return null;
         }
 
-        private static void Head(StringBuilder text, string title)
+        private static void Found(StringBuilder text, ModReport only, string level = "## ")
+        {
+            Head(text, "What Polyfill found", level);
+            int found = 0;
+            foreach (var mod in ReportReader.PlayerMods)
+            {
+                if (only != null ? mod.Display != only.Display : mod.Verdict == "clean") continue;
+                found++;
+                var one = new StringBuilder();
+                Findings(one, mod);
+                text.Append(Redactor.Clean(one.ToString()));
+            }
+            if (found == 0) text.AppendLine("Nothing.");
+        }
+
+        private static void Head(StringBuilder text, string title, string level = "## ")
         {
             text.AppendLine();
-            text.AppendLine("## " + title);
+            text.AppendLine(level + title);
             text.AppendLine();
         }
 
-        private static void Errors(StringBuilder text, string title, List<Journal.Entry> entries)
+        private static void Errors(StringBuilder text, string title, List<Journal.Entry> entries, string level = "## ")
         {
-            Head(text, title);
+            Head(text, title, level);
             if (entries.Count == 0) { text.AppendLine("None."); return; }
             foreach (var group in Grouped(entries))
             {
                 string author = group.Mod == null || string.IsNullOrEmpty(group.Mod.Author) ? "" : " by " + group.Mod.Author;
-                text.AppendLine("### " + Title(group) + author);
+                text.AppendLine("#" + level + Title(group) + author);
                 text.AppendLine();
                 foreach (var entry in group.Entries)
                 {

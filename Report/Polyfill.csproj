@@ -76,6 +76,16 @@
     <Compile Condition="'$(HashShimPath)' != ''" Include="$(HashShimPath)" Link="Hash.Api.cs" />
   </ItemGroup>
 
+  <!-- Snitch's shim, so its "Create report" file holds the errors Polyfill kept. Reflection-bound and a no-op
+       when Snitch is not installed. Optional: no shim, no section. -->
+  <PropertyGroup Condition="Exists('$(WorkspaceLibPath)/snitch-api/Snitch.cs')">
+    <SnitchShimPath>$(WorkspaceLibPath)/snitch-api/Snitch.cs</SnitchShimPath>
+    <DefineConstants>$(DefineConstants);SNITCH_API</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Condition="'$(SnitchShimPath)' != ''" Include="$(SnitchShimPath)" Link="Snitch.Api.cs" />
+  </ItemGroup>
+
   <ItemGroup>
     <Reference Include="MelonLoader"><HintPath>$(MelonLoaderPath)/MelonLoader.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="0Harmony"><HintPath>$(MelonLoaderPath)/0Harmony.dll</HintPath><Private>false</Private></Reference>
