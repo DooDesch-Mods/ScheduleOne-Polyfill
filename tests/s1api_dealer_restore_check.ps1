@@ -174,6 +174,7 @@ try {
     Report 'start: dealer hired with cash, customers and items' `
         ($want.recruited -eq 'True' -and $want.cash -eq '1234' -and $want.customers -ne '-' -and $want.inventory -ne '-' -and $want.overflow -ne '-') `
         'the start state is incomplete'
+    if ($script:failed) { Stop-Setup 'nothing to compare against' }
     Report 'start: dealer has a deal' ($want.contracts -ne '-') 'no deal, so the contract check proves nothing'
 
     foreach ($round in 'load 1:', 'load 2:') {
