@@ -35,6 +35,7 @@ namespace Polyfill.Report
             Polyfill.Boot.MelonConsentStore.Install();
             Journal.AttachUnity();
             ConsoleCommands.DeclareForTools();
+            PlayerReport.OfferToSnitch();
 
             // Two readings of one number. The plugin cannot ask Unity that early and the version it used is
             // the one every decision was made against, so a disagreement is worth a line and not a change of
