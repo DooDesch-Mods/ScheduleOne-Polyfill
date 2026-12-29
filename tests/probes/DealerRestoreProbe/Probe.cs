@@ -78,7 +78,8 @@ namespace DealerRestoreProbe
         private static void Setup(Dealer dealer, float cash)
         {
             if (!dealer.IsRecruited) dealer.InitialRecruitment();
-            dealer.SetCash(cash);
+            // SetCash is a server call, which the game drops while a fresh dealer's client side is not up yet.
+            dealer.RpcLogic___SetCash_431000436(cash);
 
             var free = UnityEngine.Object.FindObjectsOfType<Customer>()
                 .Where(c => c.NPC != null && c.AssignedDealer == null && c.NPC.RelationData.Unlocked)
