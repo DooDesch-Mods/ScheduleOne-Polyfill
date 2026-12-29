@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## [1.1.0] - 2026-12-29
+
+### Added
+- With Snitch 2.4.0 or newer installed, its Create report file also has your errors and what your mods are missing.
+
 ## [1.0.1] - 2026-12-28
 
 ### Fixed
