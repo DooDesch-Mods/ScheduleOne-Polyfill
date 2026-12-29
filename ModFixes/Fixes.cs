@@ -115,6 +115,7 @@ namespace Polyfill.ModFixes
             new LocalizedTextOverrides(),
             new NpcNameOverrides(),
             new WeatherLostEnclosures(),
+            new WeatherEmptyZones(),
             new PostOfficeLostSave(),
             new SpeedControlUpdatesById(),
             new ClonedAvatarAttachments(),
