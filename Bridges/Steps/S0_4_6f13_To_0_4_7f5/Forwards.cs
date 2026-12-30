@@ -1720,6 +1720,7 @@ namespace Polyfill.Bridges.Steps.S0_4_6f13_To_0_4_7f5
             var il = method.Body.GetILProcessor();
             var r = returns.MetadataType;
             if (r == MetadataType.Boolean || r == MetadataType.Int32) il.Emit(OpCodes.Ldc_I4_0);
+            else if (r == MetadataType.Single) il.Emit(OpCodes.Ldc_R4, 0f);
             else if (r != MetadataType.Void && !returns.IsValueType) il.Emit(OpCodes.Ldnull);
             else if (r != MetadataType.Void) return null;   // no struct defaults here
             il.Emit(OpCodes.Ret);

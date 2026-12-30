@@ -106,6 +106,14 @@ namespace Polyfill.Bridges.Steps.S0_4_7f12_To_0_4_8f3
                 + "on 0.4.7f12); 0.4.8 has neither (ShopListing.cs:192-199 on 0.4.8f4), and a listing that asks to be "
                 + "enforced is named in the console by that setter", m => m.TypeSystem.Single);
 
+            // A mod that copies a vanilla listing reads both before it writes them (Crew Lockers 1.0.5): the
+            // answer is the one the setters above already behave as, not enforced and no minimum.
+            yield return Shared.Empty(Listing, "get_EnforceMinimumGameCreationVersion", 0, m => m.TypeSystem.Boolean,
+                "0.4.8 shows every listing in every save (ShopListing.cs:192-199 on 0.4.8f4), which is the flag "
+                + "switched off");
+            yield return Shared.Empty(Listing, "get_MinimumGameCreationVersion", 0, m => m.TypeSystem.Single,
+                "0.4.8 has no minimum version on a listing (ShopListing.cs:192-199 on 0.4.8f4), so none is asked");
+
             // ---- messages, quests, hints ----
             yield return new Bridge
             {
