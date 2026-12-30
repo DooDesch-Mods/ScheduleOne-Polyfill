@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## [1.1.4] - 2026-12-30
+
+### Fixed
+- Crew Lockers 1.0.5 can set up its shop listing at Hank's again on 0.4.9.
+
 ## [1.1.3] - 2026-12-30
 
 ### Fixed
