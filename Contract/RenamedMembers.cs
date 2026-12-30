@@ -63,6 +63,14 @@ namespace Polyfill.Contract
                 Because = "both hold HipBone.localPosition read when the avatar awakes and restored when the ragdoll "
                         + "ends (Avatar.cs:113, :144, :151 on 0.4.6f13; Avatar.cs:127 on 0.4.7f12)",
             },
+            new Entry
+            {
+                Type = "Il2CppScheduleOne.Product.ProductManager",
+                OldName = "ProductPrices",
+                NewName = "_productPrices",
+                Because = "the price per product, the same Dictionary<ProductDefinition, float> under the new name "
+                        + "(ProductManager.cs:106 on 0.4.7f12; the 0.4.9f5 interop assembly)",
+            },
         };
 
         /// <summary>The member that took over, or null when this rename is not on record.</summary>
