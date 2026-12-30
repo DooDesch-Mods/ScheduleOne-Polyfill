@@ -32,7 +32,7 @@ All notable changes to this project are documented here.
 
 ### Fixed
 - Interaction prompts that mods add to objects no longer stay switched off.
-- Opioid Expansion registers its effects again, and its NPC speech bubbles and employee messages are back (not tested with the mod in game).
+- Opioid Expansion registers its effects again, and its NPC speech bubbles and employee messages are back.
 
 ### Changed
 - The main menu card calls mods Polyfill could not fully repair "might work" instead of "not fully fixed".
