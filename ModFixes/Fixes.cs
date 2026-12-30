@@ -106,6 +106,7 @@ namespace Polyfill.ModFixes
             new TrackerFixKeepsSavedTracking(),
             new Section97DealPopup(),
             new SavesPlusButtonLabels(),
+            new SkillTreeTextMeshPro(),
             new StreetVendPrompts(),
             new InteractionDefaultMessage(),
             new UntitledQuestLookup(),
