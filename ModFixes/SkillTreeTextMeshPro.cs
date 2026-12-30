@@ -39,10 +39,12 @@ namespace Polyfill.ModFixes
             var harmony = new HarmonyLib.Harmony("doodesch.polyfill.fixes");
             const string mod = "SkillTree.Core.";
 
-            _multiplier = AccessTools.Method(AccessTools.TypeByName(mod + "Utilities.SkillModifiers"), "GetInventoryStackSizeMultiplier");
-            _maxCustomers = AccessTools.Method(AccessTools.TypeByName(mod + "Utilities.SkillModifiers"), "GetMaxCustomers");
+            var modifiers = AccessTools.TypeByName(mod + "Skills.SkillModifiers");
+            var cache = AccessTools.TypeByName(mod + "Cache");
+            _multiplier = modifiers == null ? null : AccessTools.Method(modifiers, "GetInventoryStackSizeMultiplier");
+            _maxCustomers = modifiers == null ? null : AccessTools.Method(modifiers, "GetMaxCustomers");
             _expand = AccessTools.Method(AccessTools.TypeByName(mod + "Patches.Logistician.DealerPatches"), "CheckAndExpandUI");
-            _stacks = AccessTools.Field(AccessTools.TypeByName(mod + "Utilities.Cache"), "OriginalItemStackSize");
+            _stacks = cache == null ? null : AccessTools.Field(cache, "OriginalItemStackSize");
 
             var atm = AccessTools.TypeByName(mod + "Patches.Hustler.ATMPatches");
             var supplier = AccessTools.TypeByName(mod + "Patches.Logistician.SupplierPatches");
@@ -55,8 +57,12 @@ namespace Polyfill.ModFixes
             done += Patch(harmony, supplier, "Patch_CartChanged", postfix: nameof(AfterCart));
             if (_expand != null && _maxCustomers != null)
                 done += Patch(harmony, dealer, "SetDisplayedDealer_Postfix", prefix: nameof(ShowDealer));
+            else
+                log.Warning($"[fix] {Id}: SkillTree's customer limit or its dealer screen setup is not there; the dealer screen is left as it is.");
             if (_multiplier != null && _stacks != null)
                 done += Patch(harmony, stacks, "SetItemStackSize", prefix: nameof(SetStackSizes));
+            else
+                log.Warning($"[fix] {Id}: SkillTree's stack multiplier or its original stack sizes are not there; its stack size pass is left as it is.");
             return done > 0;
         }
 
