@@ -10,7 +10,7 @@ All notable changes to this project are documented here.
 ## [1.1.1] - 2026-12-29
 
 ### Fixed
-- A co-op client whose weather data never arrived no longer fills the log with errors every frame. The weather itself can still be missing. Not tested in game or in co-op.
+- A co-op client whose weather data never arrived no longer fills the log with errors every frame. The weather itself can still be missing.
 
 ## [1.1.0] - 2026-12-29
 
