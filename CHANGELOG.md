@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## [1.1.3] - 2026-12-30
+
+### Fixed
+- SkillTree 3.4.1: the ATM works again, dead drop orders can be confirmed, stack size skills apply and the dealer screen lists your customers on 0.4.9.
+
 ## [1.1.2] - 2026-12-30
 
 ### Fixed

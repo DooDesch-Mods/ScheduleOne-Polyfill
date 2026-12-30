@@ -165,7 +165,27 @@ namespace Polyfill.Bridges.Steps.S0_4_7f12_To_0_4_8f3
             yield return StandIn("Il2CppScheduleOne.UI.Phone.PhoneShopInterface", "get_ItemLimitLabel",
                 "0.4.7's ItemLimitLabel showed how many items a dead drop order held; 0.4.8 has no such label. "
                 + "SkillTree writes to it while working out whether the order can be confirmed");
+
+            yield return Retyped("Il2CppScheduleOne.UI.ATMInterface", "get_amountLabelText");
+            yield return Retyped("Il2CppScheduleOne.UI.ATMInterface", "get_depositLimitText");
+            yield return Retyped("Il2CppScheduleOne.UI.Phone.PhoneShopInterface", "get_OrderTotalLabel");
         }
+
+        /// <summary>
+        /// A label a mod writes to, whose name stayed and whose UI.Text became a TextMeshProUGUI.
+        /// </summary>
+        /// <remarks>
+        /// Not null as with <see cref="Label"/>: SkillTree writes OrderTotalLabel without checking, and what it
+        /// writes to all three is copied to the game's label by the skilltree-labels fix.
+        /// </remarks>
+        private static Bridge Retyped(string type, string getter) => new()
+        {
+            Assembly = "Assembly-CSharp", DeclaringType = type, OldName = getter, ParameterCount = 0,
+            AllowOverload = true, Returns = "UnityEngine.UI.Text",
+            Because = getter.Substring(4) + " was a UI.Text label on 0.4.7 and is a TextMeshProUGUI on 0.4.8. It gets "
+                    + "an inactive UI.Text, and the label keeps the game's own text unless a fix copies it over",
+            Emit = (module, owner) => EmitStandIn(module, owner, getter),
+        };
 
         /// <summary>
         /// A UI.Text nobody sees, for a label that is gone and that a caller writes to without checking.
