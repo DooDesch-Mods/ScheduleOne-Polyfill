@@ -7,13 +7,16 @@ namespace Polyfill.Bridges.Steps.S0_4_7f12_To_0_4_8f3
 {
     /// <summary>
     /// 0.4.7 types and members 0.4.8 took apart: the effect lookup, the free-text speech bubble and work
-    /// report, and labels that changed their component.
+    /// report, labels that changed their component, and fields that are gone.
     /// </summary>
     /// <remarks>
     /// Read out of Opioid Expansion 1.0.0, which names all of them. PropertyUtility is the one that costs a
     /// mod its content: a method that mentions a type the game has not got does not compile, so the exception
     /// comes from the call to it and passes the try block inside it. Opioid Expansion registers none of its 30
     /// effects that way.
+    ///
+    /// The deaddrop limit, the bed's intObj and the three phone app labels were read out of SkillTree 3.4.1, with
+    /// SkillTree 1.1.3 for how the labels are used.
     /// </remarks>
     internal sealed class Dissolved : BridgeSet
     {
@@ -132,6 +135,130 @@ namespace Polyfill.Bridges.Steps.S0_4_7f12_To_0_4_8f3
             yield return Label("Il2CppScheduleOne.UI.Phone.Messages.MessagesApp", "get_dialoguePageNameText");
             yield return Label("Il2CppScheduleOne.UI.Phone.Delivery.DeliveryStatusDisplay", "get_ShopLabel");
             yield return Label("Il2CppScheduleOne.UI.Phone.Delivery.DeliveryReceiptDisplay", "get__shopLabel");
+
+            yield return new Bridge
+            {
+                Assembly = "Assembly-CSharp", DeclaringType = "Il2CppScheduleOne.Economy.Supplier",
+                OldName = "get_DeaddropItemLimit", ParameterCount = 0,
+                Because = "0.4.7's Supplier.DeaddropItemLimit was the constant 10 (Supplier.cs:58 on 0.4.7f12); 0.4.8 "
+                        + "dropped it, so it answers the number it had",
+                Emit = EmitDeaddropItemLimit,
+            };
+
+            yield return new Bridge
+            {
+                Assembly = "Assembly-CSharp", DeclaringType = "Il2CppScheduleOne.ObjectScripts.Bed",
+                OldName = "get_intObj", ParameterCount = 0,
+                Because = "0.4.7's Bed.intObj is the bed's InteractableObject (Bed.cs:18 on 0.4.7f12), held in "
+                        + "_interactable since 0.4.8",
+                Emit = (module, bed) => Forwards.EmitGetterRename(module, bed, "get_intObj", "_interactable"),
+            };
+
+            yield return Forwards.Empty("Il2CppScheduleOne.UI.Phone.Messages.DealerManagementApp",
+                "get_CustomerTitleLabel", 0, UiText,
+                "0.4.7's CustomerTitleLabel showed the assigned customer count; 0.4.8 has no such label. It answers "
+                + "null, which SkillTree checks for");
+
+            yield return StandIn("Il2CppScheduleOne.UI.Phone.CounterofferInterface", "get_FairPriceLabel",
+                "0.4.7's FairPriceLabel was a UI.Text; 0.4.8 writes the fair price into a TextMeshProUGUI. SkillTree "
+                + "copies the label to make one of its own and does not check for null");
+            yield return StandIn("Il2CppScheduleOne.UI.Phone.PhoneShopInterface", "get_ItemLimitLabel",
+                "0.4.7's ItemLimitLabel showed how many items a dead drop order held; 0.4.8 has no such label. "
+                + "SkillTree writes to it while working out whether the order can be confirmed");
+        }
+
+        /// <summary>
+        /// A UI.Text nobody sees, for a label that is gone and that a caller writes to without checking.
+        /// </summary>
+        /// <remarks>
+        /// One per screen, on an inactive child, so it draws nothing, takes no clicks and no room in a layout,
+        /// and every read answers the same object.
+        /// </remarks>
+        private static Bridge StandIn(string type, string getter, string because) => new()
+        {
+            Assembly = "Assembly-CSharp", DeclaringType = type, OldName = getter, ParameterCount = 0,
+            Because = because + ". It gets an inactive stand-in that is never drawn",
+            Emit = (module, owner) => EmitStandIn(module, owner, getter),
+        };
+
+        private static MethodDefinition EmitStandIn(ModuleDefinition module, TypeDefinition owner, string getter)
+        {
+            var text = UiText(module);
+            var ownObject = MethodUp(owner, "get_gameObject", 0);
+            var gameObject = ownObject?.ReturnType.Resolve();
+            var toTransform = Getter(gameObject, "transform");
+            var transform = toTransform?.ReturnType.Resolve();
+            var find = Method(transform, "Find", 1);
+            var toObject = MethodUp(transform, "get_gameObject", 0);
+            var setParent = Method(transform, "SetParent", 2);
+            var setActive = Method(gameObject, "SetActive", 1);
+            MethodDefinition create = null;
+            foreach (var candidate in gameObject?.Methods ?? new Mono.Collections.Generic.Collection<MethodDefinition>())
+                if (candidate.IsConstructor && !candidate.IsStatic && candidate.Parameters.Count == 1
+                    && candidate.Parameters[0].ParameterType.MetadataType == MetadataType.String)
+                    create = candidate;
+            if (text == null || find == null || toObject == null || setParent == null || setActive == null
+                || create == null) return null;
+            var get = GenericUp(module, gameObject, "GetComponent", text);
+            var add = GenericUp(module, gameObject, "AddComponent", text);
+            if (get == null || add == null) return null;
+
+            var method = new MethodDefinition(getter,
+                MethodAttributes.Public | MethodAttributes.HideBySig | MethodAttributes.SpecialName,
+                module.ImportReference(text));
+            var host = new VariableDefinition(module.ImportReference(toTransform.ReturnType));
+            var child = new VariableDefinition(module.ImportReference(toTransform.ReturnType));
+            var made = new VariableDefinition(module.ImportReference(ownObject.ReturnType));
+            foreach (var variable in new[] { host, child, made }) method.Body.Variables.Add(variable);
+            method.Body.InitLocals = true;
+
+            string name = "Polyfill " + getter.Substring(4);
+            var il = method.Body.GetILProcessor();
+            var make = il.Create(OpCodes.Ldstr, name);
+            // var child = gameObject.transform.Find(name);
+            il.Emit(OpCodes.Ldarg_0);
+            il.Emit(OpCodes.Callvirt, module.ImportReference(ownObject));
+            il.Emit(OpCodes.Callvirt, module.ImportReference(toTransform));
+            il.Emit(OpCodes.Stloc, host);
+            il.Emit(OpCodes.Ldloc, host);
+            il.Emit(OpCodes.Ldstr, name);
+            il.Emit(OpCodes.Callvirt, module.ImportReference(find));
+            il.Emit(OpCodes.Stloc, child);
+            il.Emit(OpCodes.Ldloc, child);
+            il.Emit(OpCodes.Brfalse, make);
+            // if (child != null) return child.gameObject.GetComponent<Text>();
+            il.Emit(OpCodes.Ldloc, child);
+            il.Emit(OpCodes.Callvirt, module.ImportReference(toObject));
+            il.Emit(OpCodes.Callvirt, get);
+            il.Emit(OpCodes.Ret);
+            // var made = new GameObject(name); made.SetActive(false); made.transform.SetParent(host, false);
+            il.Append(make);
+            il.Emit(OpCodes.Newobj, module.ImportReference(create));
+            il.Emit(OpCodes.Stloc, made);
+            il.Emit(OpCodes.Ldloc, made);
+            il.Emit(OpCodes.Ldc_I4_0);
+            il.Emit(OpCodes.Callvirt, module.ImportReference(setActive));
+            il.Emit(OpCodes.Ldloc, made);
+            il.Emit(OpCodes.Callvirt, module.ImportReference(toTransform));
+            il.Emit(OpCodes.Ldloc, host);
+            il.Emit(OpCodes.Ldc_I4_0);
+            il.Emit(OpCodes.Callvirt, module.ImportReference(setParent));
+            // return made.AddComponent<Text>();
+            il.Emit(OpCodes.Ldloc, made);
+            il.Emit(OpCodes.Callvirt, add);
+            il.Emit(OpCodes.Ret);
+            return Forwards.AsProperty(owner, method);
+        }
+
+        private static MethodDefinition EmitDeaddropItemLimit(ModuleDefinition module, TypeDefinition supplier)
+        {
+            var method = new MethodDefinition("get_DeaddropItemLimit",
+                MethodAttributes.Public | MethodAttributes.Static | MethodAttributes.HideBySig
+                    | MethodAttributes.SpecialName, module.TypeSystem.Int32);
+            var il = method.Body.GetILProcessor();
+            il.Emit(OpCodes.Ldc_I4, 10);
+            il.Emit(OpCodes.Ret);
+            return Forwards.AsProperty(supplier, method);
         }
 
         /// <summary>
