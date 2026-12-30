@@ -133,6 +133,15 @@ namespace Polyfill.ModFixes
                     assign.gameObject.SetActive(dealer.AssignedCustomers.Count < max);
                     assign.transform.SetSiblingIndex(1);
                 }
+                // The game's heading counts against its own limit of ten. Game versions without this heading have
+                // nothing to correct.
+                var heading = app.GetType().GetProperty("_assignedCustomers")?.GetValue(app);
+                if (heading != null)
+                {
+                    var replace = heading.GetType().GetMethod("SetReplacement");
+                    if (replace != null) replace.Invoke(heading, new object[] { "{Max}", max.ToString() });
+                    else _log.Warning("[fix] skilltree-labels: the dealer screen's heading cannot be changed; it shows the game's own limit.");
+                }
                 var entries = app.CustomerEntries;
                 for (int i = 0; i < entries.Length; i++)
                 {
@@ -143,8 +152,9 @@ namespace Polyfill.ModFixes
                     entry.Find("Mugshot").GetComponent<UnityEngine.UI.Image>().sprite = customer.NPC.MugshotSprite;
                     var name = entry.Find("Name");
                     var mesh = name.GetComponent<TMP_Text>();
-                    if (mesh != null) mesh.text = customer.NPC.FullName;
-                    else name.GetComponent<Text>().text = customer.NPC.FullName;
+                    if (mesh == null) name.GetComponent<Text>().text = customer.NPC.FullName;
+                    // The game's own label also names the district. Only a slot it has not filled gets the name.
+                    else if (mesh.text == null || !mesh.text.StartsWith(customer.NPC.FullName)) mesh.text = customer.NPC.FullName;
                     var remove = entry.Find("Remove").GetComponent<UnityEngine.UI.Button>();
                     remove.onClick.RemoveAllListeners();
                     remove.onClick.AddListener((Action)(() =>
