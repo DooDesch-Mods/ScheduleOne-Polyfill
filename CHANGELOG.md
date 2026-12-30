@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## [1.1.5] - 2026-12-30
+
+### Fixed
+- Recommended Price 1.1.2 can read and set product prices again on 0.4.9.
+
 ## [1.1.4] - 2026-12-30
 
 ### Fixed
