@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## [1.1.2] - 2026-12-30
+
+### Fixed
+- SkillTree 3.4.1 finds the five things it asked for again on 0.4.9, so its skill data loads. The counteroffer success chance text is not shown, and neither is the item count on dead drop orders.
+
 ## [1.1.1] - 2026-12-29
 
 ### Fixed
