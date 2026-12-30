@@ -339,6 +339,27 @@ namespace Polyfill.Boot
         private static void ForProperty(Type type, string name, ref PropertyInfo __result)
         {
             if (__result != null || type == null || name == null) return;
+
+            // A renamed member asked for on the type that declares it (Recommended Price, ProductPrices).
+            string renamed = RenamedMembers.Successor(type.FullName, name);
+            if (renamed != null)
+            {
+                try
+                {
+                    __result = AccessTools.DeclaredProperty(type, renamed);
+                    if (__result != null)
+                        _log?.Msg($"[harmony] a lookup of {type.Name}.{name} goes to {renamed}.");
+                    else
+                        _log?.Warning($"[harmony] {type.Name}.{renamed} is not there, so a lookup of {type.Name}.{name} "
+                                    + "finds nothing.");
+                }
+                catch (Exception e)
+                {
+                    _log?.Warning($"[harmony] could not look up {type.Name}.{renamed} for {name}: " + e.Message);
+                }
+                return;
+            }
+
             if (!RenamedTypes.IsStandIn(type.FullName)) return;
 
             try

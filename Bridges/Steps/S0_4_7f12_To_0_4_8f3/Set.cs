@@ -29,6 +29,12 @@ namespace Polyfill.Bridges.Steps.S0_4_7f12_To_0_4_8f3
         private const string Networking = "Il2CppScheduleOne.Networking.";
         private const string ItemDefinition = "Il2CppScheduleOne.Core.Items.Framework.BaseItemDefinition";
 
+        private const string ProductManager = "Il2CppScheduleOne.Product.ProductManager";
+
+        /// <summary><c>Action&lt;ProductDefinition&gt;</c>, read off the event the game still has.</summary>
+        private static TypeReference NewProductAction(ModuleDefinition module)
+            => Getter(module.GetType(ProductManager), "onProductDiscovered")?.ReturnType;
+
         /// <summary>Every type that lost <c>HasChanged</c> when ISaveable did (ISaveable.cs on 0.4.8f4).</summary>
         private static readonly string[] Saveables =
         {
@@ -51,6 +57,17 @@ namespace Polyfill.Bridges.Steps.S0_4_7f12_To_0_4_8f3
 
         internal override IEnumerable<Bridge> Declare()
         {
+            // ---- products ----
+            // Recommended Price 1.1.2 subscribes to this next to onProductDiscovered. Without the accessors
+            // its whole OnStartServer prefix fails, and with it the subscription that still works.
+            const string NewProduct =
+                "0.4.7 raised onNewProductCreated after a mix created a product (ProductManager.cs:84, :1817 on "
+                + "0.4.7f12); 0.4.8 removed it, so nothing is raised. The same creation reaches "
+                + "onProductDiscovered first (ProductManager.cs:1813 on 0.4.7f12)";
+            yield return Forwards.Empty(ProductManager, "get_onNewProductCreated", 0, NewProductAction, NewProduct);
+            yield return Forwards.Empty(ProductManager, "set_onNewProductCreated", 1, m => m.TypeSystem.Void,
+                NewProduct, NewProductAction);
+
             // ---- names ----
             yield return new Bridge
             {
